@@ -19,8 +19,10 @@ main{max-width:calc(var(--col) + 2*var(--pad));padding:clamp(28px,5vw,72px) var(
 @media(prefers-reduced-motion:reduce){main{transition:none}}
 
 /* top bar: link back to the list of posts, and the light/dark button */
-nav.back{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;margin:0 0 28px}
-.theme-toggle{margin-left:auto;min-height:32px;padding:0 12px;border-radius:999px;font-family:var(--sans);font-size:13px;color:var(--mute)}
+nav.back{display:flex;align-items:center;gap:12px;min-height:32px;font-family:var(--sans);font-size:14px;margin:0 0 28px}
+.theme-toggle{margin-left:auto;width:32px;height:32px;min-height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.theme-toggle:hover{color:var(--ink);background:var(--soft)}
+.theme-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 nav.back a{color:var(--mute);text-decoration:none}
 nav.back a:hover,nav.back a:focus-visible{color:var(--acc);text-decoration:underline}
 
