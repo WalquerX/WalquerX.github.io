@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Section 11 of the Bitcoin paper, annotated</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/refs.css">
+<link rel="stylesheet" href="../../assets/post.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/paper.css">
+<link rel="stylesheet" href="figures.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body><main>
+<header class="post">
+<p class="kicker">Annotated paper</p>
+<h1>Section 11 of the Bitcoin paper, annotated</h1>
+<p class="byline">The quoted text is section 11 of Satoshi Nakamoto, <a href="https://bitcoin.org/bitcoin.pdf">Bitcoin: A Peer-to-Peer Electronic Cash System</a> (2008)</p>
+</header>
+<p>Below is the text of section 11 as the paper gives it. Each equation has a button that colours it and explains it, with a derivation you can open. Underlined phrases open a short note. A quiz and flashcards are at the end.</p>
+
+<h2 class="sec">11. Calculations</h2>
+
+
+<p>We consider the scenario of an attacker trying to generate an alternate chain faster than the honest chain. Even if this is accomplished, it does not throw the system open to arbitrary changes, such as creating value out of thin air or taking money that never belonged to the attacker. Nodes are not going to accept an invalid transaction as payment, and honest nodes will never accept a block containing them. An attacker can only try to change one of his own transactions to <a class="note-ref" href="#" data-note="double-spend">take back money he recently spent</a>.</p>
+
+<p>The race between the honest chain and an attacker chain can be characterized as a Binomial Random Walk. The success event is the honest chain being extended by one block, increasing its lead by \(+1\), and the failure event is the attacker's chain being extended by one block, reducing the gap by \(-1\).</p>
+
+<p>The probability of an attacker catching up from a given deficit is analogous to a Gambler's Ruin problem. Suppose a gambler with unlimited credit starts at a deficit and plays potentially an infinite number of trials to try to reach breakeven. We can calculate the probability he ever reaches breakeven, or that an attacker ever catches up with the honest chain, as follows [8]:</p>
+
+<dl>
+<dt>\(p\)</dt><dd>probability an honest node finds the next block</dd>
+<dt>\(q\)</dt><dd>probability the attacker finds the next block</dd>
+<dt>\(q_z\)</dt><dd>probability the attacker will ever catch up from \(z\) blocks behind</dd>
+</dl>
+
+<section class="figure eqfig" id="fig-eq1" data-n="1">
+<h2>Equation (1) <small>chance to ever catch up from z blocks behind</small></h2>
+<div class="eq-plain">
+<div class="eqrow"><div class="math">\[q_z =
+\begin{cases}
+1 &amp; \text{if } p \le q \\
+\left( \dfrac{q}{p} \right)^{z} &amp; \text{if } p &gt; q
+\end{cases}\]</div><span class="num">(1)</span></div>
+<details class="src"><summary>LaTeX source</summary><div class="tex"><button type="button" data-copy="tex-1">Copy</button><pre id="tex-1">q_z =
+\begin{cases}
+1 &amp; \text{if } p \le q \\
+\left( \dfrac{q}{p} \right)^{z} &amp; \text{if } p &gt; q
+\end{cases}</pre></div></details>
+</div>
+<div class="cz" hidden>
+<p class="lead">The <span class="tw t-a">chance that the attacker ever catches up from <i>z</i> blocks behind</span> is <span class="tw t-b">certain</span> if <span class="tw t-c">he finds blocks at least as often as the honest nodes</span>. If <span class="tw t-f">the honest nodes are faster</span>, the total chance is <span class="tw t-d">his chance to ever win back one block</span>, <span class="tw t-e">once for each block he is behind</span>, all multiplied together.</p>
+
+<div class="eqrow"><div class="math">\[
+\class{t-a}{\color{#D6453D}{q_z}} =
+\begin{cases}
+\class{t-b}{\color{#1F9D6B}{1}} & \text{if } \class{t-c}{\color{#2F6FDB}{p \le q}} \\
+\class{t-d}{\color{#8A4FD1}{\left( \dfrac{q}{p} \right)}}^{\class{t-e}{\color{#C98A00}{z}}} & \text{if } \class{t-f}{\color{#0E8FA6}{p > q}}
+\end{cases}
+\]</div><span class="num">(1)</span></div>
+
+<p class="where">where <i>p</i> is the chance that an honest node finds the next block, and <i>q</i> is the chance that the attacker finds the next block (<i>p</i> + <i>q</i> = 1).</p>
+
+<dl class="why">
+<dt><span class="tw t-d">Why <i>q</i>/<i>p</i></span></dt>
+<dd>Each new block changes the gap by one. With chance <i>q</i> the attacker finds it, and the gap gets one block smaller. With chance <i>p</i> an honest node finds it, and the gap gets one block bigger. When <i>p</i> &gt; <i>q</i>, the gap tends to grow, so he can fail to close even one block, forever. The chance that he ever closes one block is <span class="tw t-d"><i>q</i>/<i>p</i></span>, which is less than 1. Open the derivation below to see why.</dd>
+<dt><span class="tw t-e">Why the power <i>z</i></span></dt>
+<dd>To close <i>z</i> blocks he must first close one, then the next, and so on. Each step is the same problem again, so the chances multiply: <i>q</i>/<i>p</i> &times; <i>q</i>/<i>p</i> &times; &hellip;, <i>z</i> times. This is why the chance falls exponentially with <i>z</i>.</dd>
+<dt><span class="tw t-b">Why 1</span></dt>
+<dd>If <span class="tw t-c">he is at least as fast</span>, nothing pushes the gap away from him. With unlimited time, he reaches the honest chain for certain.</dd>
+</dl>
+
+<details class="der">
+<summary><h2>Derivation of <span class="tw t-d"><i>q</i>/<i>p</i></span></h2></summary>
+<p>Let <span class="tw t-d"><i>x</i></span> be the chance that the attacker ever closes a gap of one block. Look only at the next block.</p>
+<ol>
+<li>With chance <i>q</i>, the attacker finds it. The gap is closed. Done.</li>
+<li>With chance <i>p</i>, an honest node finds it. Now the gap is two blocks. To close two blocks, he must close one block (chance <span class="tw t-d"><i>x</i></span>) and then one more block (chance <span class="tw t-d"><i>x</i></span> again, because it is the same problem). So the chance is <span class="tw t-d"><i>x</i></span>&sup2;.</li>
+</ol>
+<p>Now put the two cases together. For each case, multiply the chance that the case happens by the chance that he closes the gap in that case. Then add the two results.</p>
+<table class="cases">
+<thead><tr><th>Case</th><th>Chance of the case</th><th>Chance to close the gap after it</th><th>Product</th></tr></thead>
+<tbody>
+<tr><td>Attacker finds the block</td><td><i>q</i></td><td>1 (the gap is already closed)</td><td><i>q</i> &times; 1</td></tr>
+<tr><td>Honest node finds the block</td><td><i>p</i></td><td><span class="tw t-d"><i>x</i></span>&sup2; (now two blocks to close)</td><td><i>p</i> &times; <span class="tw t-d"><i>x</i></span>&sup2;</td></tr>
+</tbody></table>
+<p>The two cases are the only possible ones, and only one of them can happen. So the total chance <span class="tw t-d"><i>x</i></span> is the sum of the two products:</p>
+<div class="m2">\[ \color{#8A4FD1}{x} = q \cdot 1 + p \cdot \color{#8A4FD1}{x}^2 = q + p\,\color{#8A4FD1}{x}^2 \]</div>
+<p>Write it as a quadratic and solve:</p>
+<div class="m2">\[ p\,x^2 - x + q = 0 \qquad\Rightarrow\qquad x = \frac{1 \pm \sqrt{1 - 4pq}}{2p} \]</div>
+<p>Use <i>p</i> + <i>q</i> = 1. Then 1 &minus; 4<i>pq</i> = (<i>p</i> + <i>q</i>)&sup2; &minus; 4<i>pq</i> = (<i>p</i> &minus; <i>q</i>)&sup2;, so the square root is |<i>p</i> &minus; <i>q</i>|. The two roots are:</p>
+<div class="m2">\[ x = \frac{1 + (p-q)}{2p} = \frac{2p}{2p} = 1 \qquad\text{and}\qquad x = \frac{1 - (p-q)}{2p} = \frac{2q}{2p} = \color{#8A4FD1}{\frac{q}{p}} \]</div>
+<p>Which root is the answer?</p>
+<ul>
+<li>If <span class="tw t-f"><i>p</i> &gt; <i>q</i></span>, the answer is <span class="tw t-d"><i>q</i>/<i>p</i></span>. The gap tends to grow, so catching up cannot be certain, and the root 1 is wrong. (The exact rule: the probability is the smallest non-negative root.)</li>
+<li>If <span class="tw t-c"><i>p</i> &le; <i>q</i></span>, then <i>q</i>/<i>p</i> &ge; 1, and a probability cannot be more than 1. The answer is <span class="tw t-b">1</span>. This is the first line of equation (1).</li>
+</ul>
+<p>For a gap of <span class="tw t-e"><i>z</i></span> blocks, he must close one block <span class="tw t-e"><i>z</i></span> times in a row. Each time is the same problem, so the chances multiply: <span class="tw t-a"><i>q<sub>z</sub></i></span> = (<span class="tw t-d"><i>q</i>/<i>p</i></span>)<sup><span class="tw t-e"><i>z</i></span></sup>.</p>
+</details>
+
+<p class="hint">Point at or tap a coloured phrase or part of the formula to see the link.</p>
+</div>
+<div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
+</section>
+
+<p>Given our assumption that \(p &gt; q\), the probability drops exponentially as the number of blocks the attacker has to catch up with increases. With the odds against him, if he doesn't make a lucky lunge forward early on, his chances become vanishingly small as he falls further behind.</p>
+
+<p>We now consider how long the recipient of a new transaction needs to wait before being sufficiently certain the sender can't change the transaction. We assume the sender is an attacker who wants to make the recipient believe he paid him for a while, then switch it to pay back to himself after some time has passed. The receiver will be alerted when that happens, but the sender hopes it will be too late.</p>
+
+<p>The receiver generates a new key pair and gives the public key to the sender shortly before signing. This prevents the sender from preparing a chain of blocks ahead of time by working on it continuously until he is lucky enough to get far enough ahead, then executing the transaction at that moment. Once the transaction is sent, the dishonest sender starts working in secret on a parallel chain containing an alternate version of his transaction.</p>
+
+<p>The recipient waits until the transaction has been added to a block and \(z\) blocks have been linked after it. He doesn't know the exact amount of progress the attacker has made, but assuming the honest blocks took the average expected time per block, the attacker's potential progress will be a Poisson distribution with expected value:</p>
+
+<section class="figure eqfig" id="fig-eq2" data-n="2">
+<h2>Equation (2) <small>the attacker&#x27;s expected progress</small></h2>
+<div class="eq-plain">
+<div class="eqrow"><div class="math">\[\lambda = z \, \frac{q}{p}\]</div><span class="num">(2)</span></div>
+<details class="src"><summary>LaTeX source</summary><div class="tex"><button type="button" data-copy="tex-2">Copy</button><pre id="tex-2">\lambda = z \, \frac{q}{p}</pre></div></details>
+</div>
+<div class="cz" hidden>
+<p class="lead">The <span class="tw t-b">number of blocks the attacker is expected to have found by now</span> is <span class="tw t-e">the number of blocks the honest nodes have found</span>, times <span class="tw t-d">his odds of finding the next block</span>.</p>
+
+<div class="eqrow"><div class="math">\[
+\class{t-b}{\color{#1F9D6B}{\lambda}} = \class{t-e}{\color{#C98A00}{z}} \, \class{t-d}{\color{#8A4FD1}{\frac{q}{p}}}
+\]</div><span class="num">(2)</span></div>
+
+<p class="where">where <i>z</i> is the number of blocks added after the transaction, <i>p</i> is the chance that an honest node finds the next block, and <i>q</i> is the chance that the attacker finds it (<i>p</i> + <i>q</i> = 1).</p>
+
+<dl class="why">
+<dt><span class="tw t-e">Why <i>z</i></span></dt>
+<dd>The receiver waits until <i>z</i> blocks are added after his transaction. The paper assumes that each honest block took the average time. So the time that passed is the time the honest nodes need, on average, to find <i>z</i> blocks.</dd>
+<dt><span class="tw t-d">Why <i>q</i>/<i>p</i></span></dt>
+<dd><i>q</i>/<i>p</i> is the attacker's odds of finding the next block: his chance <i>q</i> divided by the chance that he does not find it, 1 &minus; <i>q</i> = <i>p</i>. The odds are also his mining speed divided by the honest nodes' mining speed (see the derivation). Example: with <i>q</i> = 0.1 and <i>p</i> = 0.9, the odds are 1 to 9. He is 9 times slower, so while the honest nodes find 9 blocks, he finds about 1. In equation (1) the same odds give his chance to ever win back one block.</dd>
+<dt><span class="tw t-b">Why "expected"</span></dt>
+<dd>The attacker finds blocks at random times, so his real number of blocks can be more or less than <span class="tw t-b">&lambda;</span>. The paper uses a Poisson distribution with mean <span class="tw t-b">&lambda;</span> for that number. This is why equation (3) adds up every possible number <i>k</i>.</dd>
+</dl>
+
+<details class="der">
+<summary><h2>Derivation of <span class="tw t-b">&lambda;</span></h2></summary>
+<ol class="steps">
+<li><p><b>Name the speeds.</b> Mining speed is the average number of blocks found per unit of time, for example per hour. We need two speeds, so we use a small letter under <i>r</i> (a subscript) to tell them apart. <i>r</i> stands for rate.</p>
+<ul>
+<li><i>r<sub>h</sub></i>: the speed of the <b>h</b>onest nodes.</li>
+<li><i>r<sub>a</sub></i>: the speed of the <b>a</b>ttacker.</li>
+</ul>
+<p>Example: <i>r<sub>h</sub></i> = 5.4 and <i>r<sub>a</sub></i> = 0.6 blocks per hour. Together they find 6 blocks per hour, the normal Bitcoin speed.</p></li>
+
+<li><p><b>Say what <i>p</i> and <i>q</i> are.</b> <i>p</i> is the chance that a block (the next one, or any one) is found by an honest node. <i>q</i> is the chance that it is found by the attacker. One of the two must find it, so <i>p</i> + <i>q</i> = 1.</p></li>
+
+<li><p><b>Get <i>p</i> and <i>q</i> from the speeds.</b> Watch for a long time <i>T</i>. The honest nodes find about <i>r<sub>h</sub></i>&middot;<i>T</i> blocks, and the attacker finds about <i>r<sub>a</sub></i>&middot;<i>T</i> blocks. So all blocks together are (<i>r<sub>h</sub></i> + <i>r<sub>a</sub></i>)&middot;<i>T</i>. The chance that a block is honest is the honest part divided by the whole. This is why we divide by the sum:</p>
+<div class="m2">\[ p = \frac{r_h \, T}{(r_h + r_a)\, T} = \frac{r_h}{r_h + r_a} \qquad\qquad q = \frac{r_a}{r_h + r_a} \]</div>
+<p>In the example: <i>p</i> = 5.4/6 = 0.9 and <i>q</i> = 0.6/6 = 0.1. Because mining has no memory (step 6), this is exactly true for the next block too, not only on average.</p></li>
+
+<li><p><b>Divide <i>q</i> by <i>p</i>.</b> The sum is the same in both, so it cancels. The odds are the ratio of the speeds:</p>
+<div class="m2">\[ \color{#8A4FD1}{\frac{q}{p}} = \frac{r_a / (r_h + r_a)}{r_h / (r_h + r_a)} = \frac{r_a}{r_h} \]</div>
+<p>In the example: 0.6/5.4 = 1/9.</p></li>
+
+<li><p><b>Count the attacker's blocks.</b> The honest nodes find <span class="tw t-e"><i>z</i></span> blocks. At speed <i>r<sub>h</sub></i>, this takes on average a time of <span class="tw t-e"><i>z</i></span>/<i>r<sub>h</sub></i>. In that time, the attacker finds on average his speed times the time:</p>
+<div class="m2">\[ \color{#1F9D6B}{\lambda} = r_a \cdot \frac{\color{#C98A00}{z}}{r_h} = \color{#C98A00}{z} \, \color{#8A4FD1}{\frac{r_a}{r_h}} = \color{#C98A00}{z} \, \color{#8A4FD1}{\frac{q}{p}} \]</div>
+<p>In the example, with <i>z</i> = 6: &lambda; = 6 &times; 1/9 &asymp; 0.67 blocks.</p></li>
+
+<li><p><b>Say how likely each count is.</b> <a class="note-ref" href="#" data-note="sha256">Mining has no memory</a>: each hash attempt is a new random try, and earlier failed tries do not bring a miner closer. So the number of blocks the attacker finds in a fixed time has a <a class="note-ref" href="#" data-note="poisson">Poisson distribution</a>, with mean <span class="tw t-b">&lambda;</span>. Click the underlined words for a note.</p></li>
+</ol>
+<p>One approximation: the paper sets the time to its average value. In reality the time for <i>z</i> honest blocks is random too. If you include that, the attacker's count follows a negative binomial distribution, not a Poisson distribution, and the attacker's chances come out somewhat higher.</p>
+</details>
+
+<p class="hint">Point at or tap a coloured phrase or part of the formula to see the link.</p>
+</div>
+<div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
+</section>
+
+<p>To get the probability the attacker could still catch up now, we multiply the Poisson density for each amount of progress he could have made by the probability he could catch up from that point:</p>
+
+<section class="figure eqfig" id="fig-eq3" data-n="3">
+<h2>Equation (3) <small>chance to catch up now, as an infinite sum</small></h2>
+<div class="eq-plain">
+<div class="eqrow"><div class="math">\[\sum_{k=0}^{\infty} \frac{\lambda^{k} e^{-\lambda}}{k!} \cdot
+\begin{cases}
+\left( \dfrac{q}{p} \right)^{(z-k)} &amp; \text{if } k \le z \\
+1 &amp; \text{if } k &gt; z
+\end{cases}\]</div><span class="num">(3)</span></div>
+<details class="src"><summary>LaTeX source</summary><div class="tex"><button type="button" data-copy="tex-3">Copy</button><pre id="tex-3">\sum_{k=0}^{\infty} \frac{\lambda^{k} e^{-\lambda}}{k!} \cdot
+\begin{cases}
+\left( \dfrac{q}{p} \right)^{(z-k)} &amp; \text{if } k \le z \\
+1 &amp; \text{if } k &gt; z
+\end{cases}</pre></div></details>
+</div>
+<div class="cz" hidden>
+<p class="lead">The chance that the attacker can still catch up now is the sum, <span class="tw t-c">over every number <i>k</i> of blocks he may have found so far</span>, of <span class="tw t-b">the chance that he has found exactly <i>k</i> blocks</span> times his chance to catch up from there. That chance is <span class="tw t-d">his catch-up chance from equation (1)</span> <span class="tw t-e">for the <i>z</i> &minus; <i>k</i> blocks he is still behind</span>, <span class="tw t-f">if he has not passed the honest chain</span>, and it is <span class="tw t-a">certain, if he has already passed it</span>.</p>
+
+<div class="eqrow"><div class="math">\[
+\mathop{\class{t-c}{\color{#2F6FDB}{\sum}}}\limits_{\class{t-c}{\color{#2F6FDB}{k=0}}}^{\class{t-c}{\color{#2F6FDB}{\infty}}}
+\class{t-b}{\color{#1F9D6B}{\frac{\lambda^{k} e^{-\lambda}}{k!}}} \cdot
+\begin{cases}
+\class{t-d}{\color{#8A4FD1}{\left( \dfrac{q}{p} \right)}}^{\class{t-e}{\color{#C98A00}{(z-k)}}} & \text{if } \class{t-f}{\color{#0E8FA6}{k \le z}} \\
+\class{t-a}{\color{#D6453D}{1}} & \text{if } \class{t-a}{\color{#D6453D}{k > z}}
+\end{cases}
+\]</div><span class="num">(3)</span></div>
+
+<p class="where">where <i>k</i> is the number of blocks the attacker may have found so far, &lambda; is his expected number from equation (2), and <i>z</i> is the number of honest blocks after the transaction. <i>k</i>! (&ldquo;<i>k</i> factorial&rdquo;) is 1 &times; 2 &times; &hellip; &times; <i>k</i>, and 0! = 1.</p>
+
+<dl class="why">
+<dt><span class="tw t-c">Why a sum over every <i>k</i></span></dt>
+<dd><p>In the real attack, <i>k</i> has one exact value. But nobody knows it, because he mines in secret. So the chance that we can give is a <b>weighted average</b> of the catch-up chance over every value that <i>k</i> could have. Each value counts with its own chance <i>P</i>(<i>k</i>). The weights add up to 1, so the sum is an average, even though it does not divide by anything. (A normal average is the special case where all weights are equal.)</p>
+<p>The sum goes up to infinity because <i>k</i> could be any number. Large values are very unlikely, so their terms are very small.</p>
+<p><b>Note:</b> the average of the catch-up chance is not the catch-up chance at the average <i>k</i>. With <i>q</i> = 0.1 and <i>z</i> = 6, if you put <i>k</i> = &lambda; &asymp; 0.67 into equation (1), you get 0.0000081. The sum gives 0.0002428, 30 times larger. The rare large head starts count much more than the common small ones.</p>
+<div class="exbox">
+<p><b>Simple example.</b> Flip a fair coin until it shows heads. Let <i>k</i> be the number of tails before the first heads. <i>k</i> can be 0, 1, 2, &hellip; with no upper limit, like the attacker's blocks. Its chances are 1/2, 1/4, 1/8, &hellip;, and they add up to 1.</p>
+<p>Now use a rule with the same shape as equation (3): with <i>k</i> = 0 you win with chance 0, with <i>k</i> = 1 with chance 1/2, and with <i>k</i> &ge; 2 you win for certain.</p>
+<div class="scroll"><table class="cases ex">
+<thead><tr><th><i>k</i></th><th>Chance of <i>k</i></th><th>Chance to win</th><th>Product</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1/2</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1/4</td><td>1/2</td><td>1/8</td></tr>
+<tr><td>2</td><td>1/8</td><td>1</td><td>1/8</td></tr>
+<tr><td>3</td><td>1/16</td><td>1</td><td>1/16</td></tr>
+<tr><td>4</td><td>1/32</td><td>1</td><td>1/32</td></tr>
+<tr><td>&hellip;</td><td>&hellip;</td><td>1</td><td>&hellip;</td></tr>
+<tr class="sum"><td>Sum</td><td>1</td><td></td><td>3/8</td></tr>
+</tbody></table></div>
+<p>The rows for <i>k</i> &ge; 2 never end, but together they add up to 1/8 + 1/16 + 1/32 + &hellip; = 1/4. So the total is 0 + 1/8 + 1/4 = <b>3/8</b>.</p>
+<p>You play only once, and <i>k</i> gets one value. But before you look, your chance to win is 3/8: the weighted average over all the values that <i>k</i> could get.</p>
+<p>The trap again: the average <i>k</i> is 1 (0&middot;1/2 + 1&middot;1/4 + 2&middot;1/8 + &hellip; = 1). At <i>k</i> = 1 the chance to win is 1/2, not 3/8.</p>
+</div></dd>
+<dt><span class="tw t-b">Why this term</span></dt>
+<dd>It is the Poisson chance of exactly <i>k</i> blocks, with the mean &lambda; from equation (2). Example: with <i>q</i> = 0.1 and <i>z</i> = 6, &lambda; &asymp; 0.67, and the chance of <i>k</i> = 0 is about 0.51, of <i>k</i> = 1 about 0.34, of <i>k</i> = 2 about 0.11.</dd>
+<dt><span class="tw t-d">Why</span> <span class="tw t-e">the power <i>z</i> &minus; <i>k</i></span></dt>
+<dd>If he has <i>k</i> blocks, he is <i>z</i> &minus; <i>k</i> blocks behind now. From now on, the race is the same as in equation (1), only with a smaller gap. So his chance to ever catch up is (<i>q</i>/<i>p</i>)<sup><i>z</i>&minus;<i>k</i></sup>.</dd>
+<dt><span class="tw t-a">Why 1</span></dt>
+<dd>If <i>k</i> &gt; <i>z</i>, his secret chain is already longer than the honest chain. He can publish it now, so he succeeds for certain. At <i>k</i> = <i>z</i> the two cases agree: (<i>q</i>/<i>p</i>)<sup>0</sup> = 1.</dd>
+</dl>
+
+<details class="der">
+<summary><h2>Derivation and a worked example</h2></summary>
+<ol class="steps">
+<li><p><b>Find what we do not know.</b> The receiver sees <i>z</i> honest blocks. He does not see the attacker's secret chain, so the attacker's progress <i>k</i> is unknown. It can be 0, 1, 2, and so on.</p></li>
+<li><p><b>Split into cases.</b> Make one case for each value of <i>k</i>. In each moment, exactly one case is true. So the total chance is the sum over all cases of (chance of the case) &times; (chance to succeed in that case):</p>
+<div class="m2">\[ \text{chance to catch up} = \color{#2F6FDB}{\sum_{k=0}^{\infty}} \; \color{#1F9D6B}{P(k)} \cdot P(\text{catch up} \mid k) \]</div>
+<p>The bar | means &ldquo;given that&rdquo;: <i>P</i>(catch up | <i>k</i>) is the chance to catch up when we know that he has <i>k</i> blocks.</p></li>
+<li><p><b>Chance of each case.</b> From equation (2), the count is Poisson with mean &lambda;:</p>
+<div class="m2">\[ \color{#1F9D6B}{P(k) = \frac{\lambda^{k} e^{-\lambda}}{k!}} \]</div></li>
+<li><p><b>Chance to succeed in each case.</b> With <i>k</i> blocks he is <i>z</i> &minus; <i>k</i> behind. Mining has no memory, so the race from now on starts fresh, and equation (1) applies with gap <i>z</i> &minus; <i>k</i>. If he is already ahead, he has succeeded:</p>
+<div class="m2">\[ P(\text{catch up} \mid k) = \begin{cases} \color{#8A4FD1}{\left( \dfrac{q}{p} \right)}^{\color{#C98A00}{(z-k)}} & \text{if } \color{#0E8FA6}{k \le z} \\ \color{#D6453D}{1} & \text{if } \color{#D6453D}{k > z} \end{cases} \]</div></li>
+<li><p><b>Put steps 3 and 4 into step 2.</b> This gives equation (3).</p></li>
+</ol>
+<p><b>Worked example</b> with <i>q</i> = 0.1, <i>p</i> = 0.9, <i>z</i> = 6, so &lambda; = 6 &times; 0.1/0.9 &asymp; 0.667:</p>
+<div class="scroll"><table class="cases ex">
+<thead><tr><th><i>k</i></th><th>Chance of <i>k</i></th><th>Chance to catch up from there</th><th>Product</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0.513</td><td>0.0000019</td><td>0.0000010</td></tr>
+<tr><td>1</td><td>0.342</td><td>0.0000169</td><td>0.0000058</td></tr>
+<tr><td>2</td><td>0.114</td><td>0.000152</td><td>0.0000174</td></tr>
+<tr><td>3</td><td>0.0254</td><td>0.00137</td><td>0.0000348</td></tr>
+<tr><td>4</td><td>0.00423</td><td>0.0123</td><td>0.0000522</td></tr>
+<tr><td>5</td><td>0.000563</td><td>0.111</td><td>0.0000626</td></tr>
+<tr><td>6</td><td>0.0000626</td><td>1</td><td>0.0000626</td></tr>
+<tr><td>7 or more</td><td>0.0000065</td><td>1</td><td>0.0000065</td></tr>
+<tr class="sum"><td>Sum</td><td></td><td></td><td>0.0002428</td></tr>
+</tbody></table></div>
+<p>The sum, 0.0002428, is the value in the paper's table for <i>q</i> = 0.1, <i>z</i> = 6.</p>
+<p>Look at where the total comes from. The likely cases (<i>k</i> = 0, 1, 2) add almost nothing, because from there the gap is too large. Most of the total comes from <i>k</i> = 4, 5 and 6: head starts that are unlikely, but from which catching up is easy. This is the &ldquo;lucky lunge forward early on&rdquo; that the paper's text describes.</p>
+<p>One detail: here &ldquo;catch up&rdquo; means that his chain becomes as long as the honest chain. In practice, his chain must become longer than the honest chain, so this formula gives him slightly better chances than he really has.</p>
+</details>
+
+<p class="hint">Point at or tap a coloured phrase or part of the formula to see the link.</p>
+</div>
+<div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
+</section>
+
+<p>Rearranging to avoid summing the infinite tail of the distribution...</p>
+
+<section class="figure eqfig" id="fig-eq4" data-n="4">
+<h2>Equation (4) <small>the same chance, as a finite sum</small></h2>
+<div class="eq-plain">
+<div class="eqrow"><div class="math">\[1 - \sum_{k=0}^{z} \frac{\lambda^{k} e^{-\lambda}}{k!}
+\left( 1 - \left( \frac{q}{p} \right)^{(z-k)} \right)\]</div><span class="num">(4)</span></div>
+<details class="src"><summary>LaTeX source</summary><div class="tex"><button type="button" data-copy="tex-4">Copy</button><pre id="tex-4">1 - \sum_{k=0}^{z} \frac{\lambda^{k} e^{-\lambda}}{k!}
+\left( 1 - \left( \frac{q}{p} \right)^{(z-k)} \right)</pre></div></details>
+</div>
+<div class="cz" hidden>
+<p class="lead">The chance that the attacker can still catch up now is <span class="tw t-a">1 minus the chance that he fails</span>. He can fail only <span class="tw t-c">if he has not passed the honest chain, so for <i>k</i> from 0 to <i>z</i></span>. Over those cases, add up <span class="tw t-b">the chance that he has found exactly <i>k</i> blocks</span> times <span class="tw t-f">his chance to never catch up</span> <span class="tw t-e">from the <i>z</i> &minus; <i>k</i> blocks he is still behind</span>.</p>
+
+<div class="eqrow"><div class="math">\[
+\class{t-a}{\color{#D6453D}{1 -}}
+\mathop{\class{t-c}{\color{#2F6FDB}{\sum}}}\limits_{\class{t-c}{\color{#2F6FDB}{k=0}}}^{\class{t-c}{\color{#2F6FDB}{z}}}
+\class{t-b}{\color{#1F9D6B}{\frac{\lambda^{k} e^{-\lambda}}{k!}}}
+\class{t-f}{\color{#0E8FA6}{\left( 1 - \class{t-d}{\color{#8A4FD1}{\left( \frac{q}{p} \right)}}^{\class{t-e}{\color{#C98A00}{(z-k)}}} \right)}}
+\]</div><span class="num">(4)</span></div>
+
+<p class="where">The symbols are the same as in equation (3). This equation gives the same number as equation (3), but it has only <i>z</i> + 1 terms instead of an infinite number.</p>
+
+<dl class="why">
+<dt><span class="tw t-a">Why &ldquo;1 minus&rdquo;</span></dt>
+<dd>In each case the attacker either catches up or fails. So the chance that he catches up is 1 minus the chance that he fails. The failures are easier to add up, because they happen only in a few cases.</dd>
+<dt><span class="tw t-c">Why only up to <i>z</i></span></dt>
+<dd>If <i>k</i> &gt; <i>z</i>, he has already passed the honest chain, so his chance to fail is 0. All those terms are 0, and the infinite tail of equation (3) is gone. This is what the paper means by &ldquo;rearranging to avoid summing the infinite tail&rdquo;. A computer can now calculate the exact result with a short loop.</dd>
+<dt><span class="tw t-f">Why 1 &minus; (<i>q</i>/<i>p</i>)<sup><i>z</i>&minus;<i>k</i></sup></span></dt>
+<dd>(<span class="tw t-d"><i>q</i>/<i>p</i></span>)<sup><span class="tw t-e"><i>z</i>&minus;<i>k</i></span></sup> is his chance to ever catch up from <i>z</i> &minus; <i>k</i> blocks behind (equation 1). So 1 minus it is his chance to never catch up.</dd>
+</dl>
+
+<details class="der">
+<summary><h2>Derivation from equation (3), the C code, and a worked example</h2></summary>
+<ol class="steps">
+<li><p><b>Split equation (3) into its two cases.</b> The cases where he is not ahead (<i>k</i> &le; <i>z</i>) give a finite sum. The cases where he is ahead (<i>k</i> &gt; <i>z</i>) have the value 1, and they give an infinite sum:</p>
+<div class="m2">\[ \sum_{k=0}^{z} P(k) \left( \frac{q}{p} \right)^{(z-k)} \; + \; \sum_{k=z+1}^{\infty} P(k) \]</div>
+<p>Here <i>P</i>(<i>k</i>) is the Poisson term &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!.</p></li>
+<li><p><b>Remove the infinite sum.</b> The chances of all values of <i>k</i> add up to 1. So the chances for <i>k</i> &gt; <i>z</i> are 1 minus the chances for <i>k</i> &le; <i>z</i>:</p>
+<div class="m2">\[ \sum_{k=z+1}^{\infty} P(k) = 1 - \sum_{k=0}^{z} P(k) \]</div></li>
+<li><p><b>Put it back and join the two finite sums.</b> Both sums now go from 0 to <i>z</i>, so you can take <i>P</i>(<i>k</i>) out as a common factor:</p>
+<div class="m2">\[ \sum_{k=0}^{z} P(k) \left( \frac{q}{p} \right)^{(z-k)} + 1 - \sum_{k=0}^{z} P(k) \;=\; \color{#D6453D}{1 -} \color{#2F6FDB}{\sum_{k=0}^{z}} \color{#1F9D6B}{P(k)} \color{#0E8FA6}{\left( 1 - \left( \frac{q}{p} \right)^{(z-k)} \right)} \]</div>
+<p>This is equation (4).</p></li>
+</ol>
+
+<p><b>The same equation in the paper's C code</b> (also in Rust and Python). Each colour shows the part of equation (4) that the line calculates:</p>
+<div class="langs"><div class="ltabs" role="tablist" aria-label="Language"><button type="button" role="tab" data-lang="c" aria-selected="true">C</button><button type="button" role="tab" data-lang="rust" aria-selected="false">Rust</button><button type="button" role="tab" data-lang="py" aria-selected="false">Python</button></div><div class="tex"><pre data-lang="c">double p = 1.0 - q;
+double lambda = z * (q / p);
+<span class="tw t-a">double sum = 1.0;</span>
+int i, k;
+<span class="tw t-c">for (k = 0; k &lt;= z; k++)</span>
+{
+    <span class="tw t-b">double poisson = exp(-lambda);</span>
+    <span class="tw t-b">for (i = 1; i &lt;= k; i++)</span>
+    <span class="tw t-b">    poisson *= lambda / i;</span>
+    <span class="tw t-a">sum -=</span> poisson * <span class="tw t-f">(1 - pow(q / p, z - k))</span>;
+}
+return sum;</pre><pre data-lang="rust" hidden>let p = 1.0 - q;
+let lambda = z as f64 * (q / p);
+<span class="tw t-a">let mut sum = 1.0;</span>
+<span class="tw t-c">for k in 0..=z {</span>
+    <span class="tw t-b">let mut poisson = (-lambda).exp();</span>
+    <span class="tw t-b">for i in 1..=k {</span>
+    <span class="tw t-b">    poisson *= lambda / i as f64;</span>
+    <span class="tw t-b">}</span>
+    <span class="tw t-a">sum -=</span> poisson * <span class="tw t-f">(1.0 - (q / p).powi((z - k) as i32))</span>;
+}
+sum</pre><pre data-lang="py" hidden>p = 1.0 - q
+lam = z * (q / p)
+<span class="tw t-a">total = 1.0</span>
+<span class="tw t-c">for k in range(z + 1):</span>
+    <span class="tw t-b">poisson = exp(-lam)</span>
+    <span class="tw t-b">for i in range(1, k + 1):</span>
+    <span class="tw t-b">    poisson *= lam / i</span>
+    <span class="tw t-a">total -=</span> poisson * <span class="tw t-f">(1 - (q / p) ** (z - k))</span>
+return total</pre></div></div>
+<p>The code starts with 1 and subtracts each failure term. It builds the Poisson term without a factorial function: it starts with e<sup>&minus;&lambda;</sup> and multiplies by &lambda;/1, &lambda;/2, &hellip;, &lambda;/<i>k</i>. This gives &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!.</p>
+
+<p><b>Worked example</b> with <i>q</i> = 0.1, <i>z</i> = 6, &lambda; &asymp; 0.667, the same case as equation (3):</p>
+<div class="scroll"><table class="cases ex">
+<thead><tr><th><i>k</i></th><th>Chance of <i>k</i></th><th>Chance to never catch up</th><th>Product</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0.513417</td><td>0.9999981</td><td>0.5134162</td></tr>
+<tr><td>1</td><td>0.342278</td><td>0.9999831</td><td>0.3422723</td></tr>
+<tr><td>2</td><td>0.114093</td><td>0.9998476</td><td>0.1140753</td></tr>
+<tr><td>3</td><td>0.025354</td><td>0.9986283</td><td>0.0253192</td></tr>
+<tr><td>4</td><td>0.004226</td><td>0.9876543</td><td>0.0041735</td></tr>
+<tr><td>5</td><td>0.000563</td><td>0.8888889</td><td>0.0005008</td></tr>
+<tr><td>6</td><td>0.000063</td><td>0</td><td>0</td></tr>
+<tr class="sum"><td>Sum</td><td></td><td></td><td>0.9997572</td></tr>
+</tbody></table></div>
+<p>Chance to catch up = 1 &minus; 0.9997572 = <b>0.0002428</b>. This is the same result as equation (3), with 7 terms instead of an infinite number.</p>
+</details>
+
+<p class="hint">Point at or tap a coloured phrase or part of the formula or the code to see the link.</p>
+</div>
+<div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
+</section>
+
+<p>Converting to C code...</p>
+<section class="figure" id="fig-code">
+<h2>The paper's code <small>in C, with the same function in Rust and Python</small></h2>
+<div class="langs"><div class="ltabs" role="tablist" aria-label="Language"><button type="button" role="tab" data-lang="c" aria-selected="true">C</button><button type="button" role="tab" data-lang="rust" aria-selected="false">Rust</button><button type="button" role="tab" data-lang="py" aria-selected="false">Python</button></div><div class="tex"><button type="button" class="cp" data-copy="ccode">Copy</button><pre id="ccode" data-lang="c">#include &lt;math.h&gt;
+double AttackerSuccessProbability(double q, int z)
+{
+    double p = 1.0 - q;
+    double lambda = z * (q / p);
+    double sum = 1.0;
+    int i, k;
+    for (k = 0; k &lt;= z; k++)
+    {
+        double poisson = exp(-lambda);
+        for (i = 1; i &lt;= k; i++)
+            poisson *= lambda / i;
+        sum -= poisson * (1 - pow(q / p, z - k));
+    }
+    return sum;
+}</pre><pre id="rcode" data-lang="rust" hidden>fn attacker_success_probability(q: f64, z: u32) -&gt; f64 {
+    let p = 1.0 - q;
+    let lambda = z as f64 * (q / p);
+    let mut sum = 1.0;
+    for k in 0..=z {
+        let mut poisson = (-lambda).exp();
+        for i in 1..=k {
+            poisson *= lambda / i as f64;
+        }
+        sum -= poisson * (1.0 - (q / p).powi((z - k) as i32));
+    }
+    sum
+}</pre><pre id="pycode" data-lang="py" hidden>from math import exp
+
+def attacker_success_probability(q: float, z: int) -&gt; float:
+    p = 1.0 - q
+    lam = z * (q / p)
+    total = 1.0
+    for k in range(z + 1):
+        poisson = exp(-lam)
+        for i in range(1, k + 1):
+            poisson *= lam / i
+        total -= poisson * (1 - (q / p) ** (z - k))
+    return total</pre></div></div>
+</section>
+
+
+<p>Running some results, we can see the probability drop off exponentially with \(z\).</p>
+<section class="figure" id="fig-results" data-table="results">
+<h2>Attacker success probability P <small>from the paper</small></h2>
+<div class="tables"></div>
+</section>
+
+<p>Solving for \(P\) less than 0.1%...</p>
+<section class="figure" id="fig-solve" data-table="solve">
+<h2>Blocks to wait for P &lt; 0.001 <small>from the paper</small></h2>
+<div class="tables"></div>
+</section>
+
+<section class="figure" id="fig-latex">
+<h2>All formulas <small>as one LaTeX block</small></h2>
+<div class="tex"><button type="button" data-copy="tex-all">Copy</button><pre id="tex-all">% (1)
+\[
+q_z =
+\begin{cases}
+1 &amp; \text{if } p \le q \\
+\left( \dfrac{q}{p} \right)^{z} &amp; \text{if } p &gt; q
+\end{cases}
+\]
+
+% (2)
+\[
+\lambda = z \, \frac{q}{p}
+\]
+
+% (3)
+\[
+\sum_{k=0}^{\infty} \frac{\lambda^{k} e^{-\lambda}}{k!} \cdot
+\begin{cases}
+\left( \dfrac{q}{p} \right)^{(z-k)} &amp; \text{if } k \le z \\
+1 &amp; \text{if } k &gt; z
+\end{cases}
+\]
+
+% (4)
+\[
+1 - \sum_{k=0}^{z} \frac{\lambda^{k} e^{-\lambda}}{k!}
+\left( 1 - \left( \frac{q}{p} \right)^{(z-k)} \right)
+\]</pre></div>
+</section>
+
+<h2 class="sec">Check yourself</h2>
+<p>Questions on the principles, the shapes of the results, your intuition for the model, and the notation. Use the quiz to test yourself, or the cards to review.</p>
+<section class="figure" id="fig-check">
+<div class="dbar">
+<div class="seg" role="tablist" aria-label="Mode"><button type="button" role="tab" data-mode="quiz" aria-selected="true">Quiz</button><button type="button" role="tab" data-mode="cards" aria-selected="false">Flashcards</button></div>
+<div class="chips" id="chips" aria-label="Topic"></div>
+</div>
+<div id="stage" aria-live="polite"></div>
+</section>
+
+</main>
+
+<aside class="notes" id="fig-notes" aria-label="Notes">
+<button type="button" class="note-close">Close</button>
+<div class="note-body" aria-live="polite"></div>
+<template data-note="double-spend"><h3>Double-spending problem</h3><p>Double-spending is the unauthorized spending of the same money (either digital or conventional) more than once. As with <a href="https://en.wikipedia.org/wiki/Counterfeit_money" target="_blank" rel="noopener">counterfeit money</a>, double-spending leads to <a href="https://en.wikipedia.org/wiki/Inflation" target="_blank" rel="noopener">supply inflation</a> by creating a new amount of copied currency that did not previously exist. It can also devalue the currency and diminish user trust in the currency.</p><p class="from">Source: <a href="https://en.wikipedia.org/wiki/Double-spending">Wikipedia</a></p></template>
+<template data-note="poisson"><h3>Poisson distribution</h3><p>The Poisson distribution gives the chance of exactly <i>k</i> events in a fixed time, when the events happen one at a time, independently, at a constant average rate.</p>
+<p>\[ P(k) = \frac{\lambda^{k} e^{-\lambda}}{k!} \]</p>
+<p>Here &lambda; is the average number of events in that time. Both the mean and the variance are &lambda;.</p>
+<p>Where it comes from: take a very large number of tries, each with a very small chance of success, so that the average number of successes is &lambda;. The binomial distribution of the successes then becomes the Poisson distribution. Mining is this case: many billions of hash tries, each with a tiny chance.</p>
+<p>Example with &lambda; = 0.67 (equation 2 with <i>q</i> = 0.1, <i>z</i> = 6): <i>P</i>(0) &asymp; 0.51, <i>P</i>(1) &asymp; 0.34, <i>P</i>(2) &asymp; 0.11. So about half of the time the attacker has no block yet.</p>
+<p>Equation (3) uses <i>P</i>(<i>k</i>) as the weight for each possible <i>k</i>.</p><p class="from">Source: <a href="https://en.wikipedia.org/wiki/Poisson_distribution">Wikipedia</a></p></template>
+<template data-note="sha256"><h3>Why mining has no memory (SHA-256)</h3><p>A block is valid only when the hash of its header is below a target number. Bitcoin uses SHA-256, applied two times.</p>
+<p>SHA-256 acts like a random function. If you change the input a little (for example the nonce), the output changes completely, and nobody can predict it. The new output has no relation to the earlier outputs.</p>
+<p>So each try has the same tiny chance of success, the target divided by 2<sup>256</sup>, and it does not depend on the earlier tries. A miner who has failed a billion times has the same chance on the next try as a miner who just started. There is no partial progress. This is what "no memory" means.</p>
+<p>The results:</p>
+<ul><li>the time to the next block has an exponential distribution,</li><li>the number of blocks in a fixed time has a Poisson distribution,</li><li>a miner's chance to find the next block is his share of the total speed (step 3).</li></ul>
+<p>One limit: SHA-256 is not proven to be random. This is a model (the random oracle model). It matches all known results in practice.</p><p class="from">Source: <a href="https://en.wikipedia.org/wiki/Proof_of_work">Wikipedia</a></p></template>
+</aside>
+
+<script type="module" src="main.js"></script>
+<script src="../../assets/refs.js"></script>
+</body></html>

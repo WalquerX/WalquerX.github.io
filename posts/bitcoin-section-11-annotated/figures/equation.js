@@ -1,0 +1,42 @@
+/* Figure: one equation. A button swaps the plain equation for the coloured explanation.
+   In the coloured view, a phrase and a part of the formula share a class t-a ... t-f.
+   Pointing at either one highlights every element with that class. */
+const RGB={a:'214,69,61',b:'31,157,107',c:'47,111,219',d:'138,79,209',e:'201,138,0',f:'14,143,166'};
+const NS='http://www.w3.org/2000/svg';
+
+export function mount(root,store){
+  const n=+root.dataset.n;
+  const plain=root.querySelector('.eq-plain'),cz=root.querySelector('.cz'),tog=root.querySelector('.eq-toggle');
+  const show=on=>{
+    cz.hidden=!on;plain.hidden=on;tog.setAttribute('aria-pressed',String(on));
+    tog.textContent=on?'Show the plain equation':'Colour this equation and explain it';
+  };
+  tog.onclick=()=>show(cz.hidden);
+  store.on('colour',m=>{if(m===n)show(true)});
+
+  /* In the formula (SVG from MathJax), draw a tinted box behind the highlighted part. */
+  const boxes=k=>{
+    root.querySelectorAll('.hlbox').forEach(r=>r.remove());
+    if(!k)return;
+    root.querySelectorAll('svg g[class~="t-'+k+'"]').forEach(g=>{
+      let b;try{b=g.getBBox()}catch{return}
+      if(!b.width)return;
+      const pad=90,r=document.createElementNS(NS,'rect');
+      r.setAttribute('class','hlbox');
+      r.setAttribute('x',b.x-pad);r.setAttribute('y',b.y-pad);
+      r.setAttribute('width',b.width+2*pad);r.setAttribute('height',b.height+2*pad);r.setAttribute('rx',120);
+      r.setAttribute('fill','rgba('+RGB[k]+',.28)');r.setAttribute('stroke','rgba('+RGB[k]+',.9)');r.setAttribute('stroke-width',30);
+      g.insertBefore(r,g.firstChild);
+    });
+  };
+  let cur=null;
+  const set=k=>{if(k===cur)return;cur=k;if(k)cz.dataset.hl=k;else delete cz.dataset.hl;boxes(k)};
+  const pick=e=>{
+    const m=e.target.closest('[class*="t-"]');
+    const k=m&&(m.getAttribute('class')||'').match(/(?:^|\s)t-([a-f])(?:\s|$)/);
+    set(k?k[1]:null);
+  };
+  cz.addEventListener('mouseover',pick);
+  cz.addEventListener('click',pick);
+  cz.addEventListener('mouseleave',()=>set(null));
+}

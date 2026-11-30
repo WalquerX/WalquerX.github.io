@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post title</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/refs.css">
+<link rel="stylesheet" href="../../assets/post.css">
+</head>
+<body><main>
+<header class="post">
+<p class="kicker">Explorable explanation</p>
+<h1>Post title</h1>
+<p class="byline">Walquer · DRAFT</p>
+</header>
+
+<h2 class="sec">A section</h2>
+<p>Plain text. A reference to a figure: <a class="ref" data-action="add:5" data-target="#count">add five to the counter</a>.</p>
+
+<!-- One figure = one <section class="figure" id="fig-..."> plus one file in figures/. -->
+<section class="figure" id="fig-counter">
+<h2>Counter</h2>
+<p class="status" id="count"></p>
+<div class="row"><button id="plus" class="main">Add one</button><button id="reset">Reset</button></div>
+</section>
+
+</main>
+<script type="module" src="main.js"></script>
+<script src="../../assets/refs.js"></script>
+</body></html>

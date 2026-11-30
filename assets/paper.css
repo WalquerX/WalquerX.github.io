@@ -1,0 +1,45 @@
+/* Paper look: an opt-in layer for posts, loaded after post.css.
+   IDEA: a reprint of a technical paper. White page, serif text, formulas set off by thin rules,
+   and a notes panel that opens to the right of the centred column.
+   Use it in a post: the Source Serif 4 font link from Google Fonts, then
+   <link rel="stylesheet" href="../../assets/paper.css"> after post.css. */
+:root,:root[data-theme=dark]{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5b5f66;--rule:#dcdde0;--soft:#f4f5f7;--acc:#1d3f8f;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --col:720px;--pad:max(4vw,18px);--side:360px;--shift:200px}
+body{font-family:var(--serif);font-size:17px;line-height:1.65}
+
+/* one centred text column. When a note opens (body.note-open), the column slides left
+   to make room for the notes panel on its right. */
+main{max-width:calc(var(--col) + 2*var(--pad));padding:clamp(28px,5vw,72px) var(--pad) 80px;transition:transform .25s}
+@media(min-width:1200px){body.note-open main{transform:translateX(calc(-1*var(--shift)))}}
+@media(prefers-reduced-motion:reduce){main{transition:none}}
+
+/* title block */
+header.post{border-bottom:1px solid var(--rule);padding-bottom:18px;margin:0 0 28px}
+.kicker{font-size:14px;color:var(--mute);margin:0 0 6px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.byline{font-size:14px;color:var(--mute)}
+.byline a{color:inherit}
+
+/* prose */
+main>p,main>dl{font-size:17px;line-height:1.65;max-width:none}
+main>p{margin:0 0 1.05em;text-align:justify;hyphens:auto}
+main>dl dt{color:var(--acc)}
+h2.sec{font-size:22px;font-weight:600;margin:40px 0 12px}
+a{color:inherit}
+@media(max-width:600px){main>p{text-align:left}}
+
+/* figures: no frame; an equation sits between two thin rules, as in a printed paper */
+section.figure{border:0;border-radius:0;padding:0;margin:26px 0 30px}
+@media(min-width:900px){section.figure{margin-inline:0}}
+section.figure>h2{font-size:15px;font-weight:600;margin:0 0 8px}
+section.figure>h2 small{font-size:14px}
+section.figure.eqfig{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0 12px}
+section.figure.eqfig>h2{display:none}
+
+/* controls */
+button,select,input{font-family:var(--serif);font-size:15px}
+button{border-color:var(--rule);border-radius:6px;min-height:40px}
+button:hover:not(:disabled){border-color:var(--acc)}
+button.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:focus-visible{outline-color:var(--acc)}

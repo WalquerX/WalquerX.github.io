@@ -1,0 +1,25 @@
+/* Shared by every page: colour tokens, base type, buttons and form controls.
+   COLOUR and TYPE: black, white, greys; system font. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#111,#eee);--mute:light-dark(#666,#999);--rule:light-dark(#ccc,#444);--hon:light-dark(#bdbdbd,#5a5a5a);--att:light-dark(#2a2a2a,#e0e0e0);--soft:light-dark(#f4f4f4,#202020)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:960px;margin:0 auto;padding:16px 14px 40px}
+h2{font-size:16px;margin:28px 0 4px;font-weight:700}
+h2 small{font-weight:400;color:var(--mute);font-size:13px}
+p{margin:0 0 8px;max-width:75ch}.mute{color:var(--mute);font-size:12px}
+svg{display:block}
+.scroll{overflow-x:auto}
+.fig svg{width:100%;height:200px;cursor:crosshair}
+.lab{color:var(--mute);font-size:13px;margin:14px 0 6px}
+.ctl2{display:grid;grid-template-columns:auto minmax(0,1fr) 3ch;gap:4px 10px;align-items:center;max-width:560px}
+.ctl2 label{font-size:13px;font-weight:600}.ctl2 input{height:28px;accent-color:var(--ink)}.ctl2 output{font-variant-numeric:tabular-nums}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center}
+.status{font-size:15px;font-weight:600;margin:10px 0 0;min-height:1.4em}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;min-height:36px;padding:0 12px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+select,input[type=number]{font:inherit;min-height:36px;padding:0 8px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink)}
+input[type=number]{width:6ch}
