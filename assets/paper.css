@@ -14,12 +14,18 @@ main{max-width:calc(var(--col) + 2*var(--pad));padding:clamp(28px,5vw,72px) var(
 @media(min-width:1200px){body.note-open main{transform:translateX(calc(-1*var(--shift)))}}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
 
+/* link back to the list of posts */
+nav.back{font-family:var(--sans);font-size:14px;margin:0 0 28px}
+nav.back a{color:var(--mute);text-decoration:none}
+nav.back a:hover,nav.back a:focus-visible{color:var(--acc);text-decoration:underline}
+
 /* title block */
 header.post{border-bottom:1px solid var(--rule);padding-bottom:18px;margin:0 0 28px}
 .kicker{font-size:14px;color:var(--mute);margin:0 0 6px}
 h1{font-size:clamp(32px,5vw,44px);line-height:1.05;font-weight:600;margin:0 0 10px;text-wrap:balance}
 .byline{font-size:14px;color:var(--mute)}
 .byline a{color:inherit}
+.dates{font-family:var(--sans);font-size:12.5px;color:var(--mute);margin:8px 0 0}
 
 /* prose */
 main>p,main>dl{font-size:17px;line-height:1.65;max-width:none}
@@ -43,3 +49,15 @@ button{border-color:var(--rule);border-radius:6px;min-height:40px}
 button:hover:not(:disabled){border-color:var(--acc)}
 button.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 :focus-visible{outline-color:var(--acc)}
+
+/* the list of posts (home page) */
+ul.posts{list-style:none;margin:0;padding:0}
+ul.posts li{border-bottom:1px solid var(--rule)}
+
+ul.posts a{display:block;padding:22px 0;text-decoration:none;color:inherit}
+ul.posts .pk{display:block;font-family:var(--sans);font-size:13px;color:var(--mute);margin-bottom:4px}
+ul.posts .pt{display:block;font-size:24px;font-weight:600;line-height:1.2;margin-bottom:6px}
+ul.posts .pd{display:block;font-size:16px;color:var(--mute);line-height:1.5}
+ul.posts a:hover .pt,ul.posts a:focus-visible .pt{color:var(--acc);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer.site{font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:40px}
+footer.site a{color:inherit}
