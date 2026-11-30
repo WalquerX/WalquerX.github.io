@@ -102,7 +102,7 @@ table.res td:last-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-s
 /* note links: same look as a.ref, but they open a note and do not ring a figure */
 a.note-ref{color:inherit;text-decoration:underline dotted var(--acc,currentColor);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
 a.note-ref:hover,a.note-ref:focus-visible{text-decoration-style:solid}
-a.note-ref[aria-expanded=true]{text-decoration-style:solid;background:#e6ecfb}
+a.note-ref[aria-expanded=true]{text-decoration-style:solid;background:var(--hl,#e6ecfb)}
 
 /* ---- quiz and flashcards */
 .dbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0 14px}
@@ -120,8 +120,8 @@ a.note-ref[aria-expanded=true]{text-decoration-style:solid;background:#e6ecfb}
 .dopt{font-family:var(--serif,inherit);text-align:left;border-color:var(--rule);border-radius:6px;padding:10px 14px;min-height:46px;line-height:1.4;font-size:15px}
 .dopt:hover:not(:disabled){border-color:var(--ink)}
 .dopt:disabled{opacity:1;cursor:default}
-.dopt.ok{border-color:var(--ok);background:#e7f6ef}
-.dopt.no{border-color:var(--no);background:#fbeceb}
+.dopt.ok{border-color:var(--ok);background:var(--okbg,#e7f6ef)}
+.dopt.no{border-color:var(--no);background:var(--nobg,#fbeceb)}
 .dfb{margin-top:12px}.dfb p,.dback p,.dcard>p{margin:0 0 .6em;font-size:15px;line-height:1.55}
 .dverdict{font-weight:700}.dverdict.ok{color:var(--ok)}.dverdict.no{color:var(--no)}
 .dans{font-weight:700}

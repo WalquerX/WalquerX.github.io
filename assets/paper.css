@@ -2,10 +2,14 @@
    IDEA: a reprint of a technical paper. White page, serif text, formulas set off by thin rules,
    and a notes panel that opens to the right of the centred column.
    Use it in a post: the Source Serif 4 font link from Google Fonts, then
-   <link rel="stylesheet" href="../../assets/paper.css"> after post.css. */
-:root,:root[data-theme=dark]{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5b5f66;--rule:#dcdde0;--soft:#f4f5f7;--acc:#1d3f8f;
+   <link rel="stylesheet" href="../../assets/paper.css"> after post.css,
+   and <script src="../../assets/theme.js"></script> in <head> for the light/dark button. */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5b5f66;--rule:#dcdde0;--soft:#f4f5f7;--acc:#1d3f8f;--hl:#e6ecfb;--okbg:#e7f6ef;--nobg:#fbeceb;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --col:720px;--pad:max(4vw,18px);--side:360px;--shift:200px}
+/* dark mode only when the reader picks it with the button (assets/theme.js), never from the system setting */
+:root[data-theme=dark]{color-scheme:dark;--bg:#141518;--ink:#e8e8ea;--mute:#a0a4ab;--rule:#2e3036;--soft:#1d1f24;--acc:#9db6ff;--hl:#1f2a48;--okbg:#12271e;--nobg:#2a1514}
+:root[data-theme=light]{color-scheme:light}
 body{font-family:var(--serif);font-size:17px;line-height:1.65}
 
 /* one centred text column. When a note opens (body.note-open), the column slides left
@@ -14,8 +18,9 @@ main{max-width:calc(var(--col) + 2*var(--pad));padding:clamp(28px,5vw,72px) var(
 @media(min-width:1200px){body.note-open main{transform:translateX(calc(-1*var(--shift)))}}
 @media(prefers-reduced-motion:reduce){main{transition:none}}
 
-/* link back to the list of posts */
-nav.back{font-family:var(--sans);font-size:14px;margin:0 0 28px}
+/* top bar: link back to the list of posts, and the light/dark button */
+nav.back{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:14px;margin:0 0 28px}
+.theme-toggle{margin-left:auto;min-height:32px;padding:0 12px;border-radius:999px;font-family:var(--sans);font-size:13px;color:var(--mute)}
 nav.back a{color:var(--mute);text-decoration:none}
 nav.back a:hover,nav.back a:focus-visible{color:var(--acc);text-decoration:underline}
 
