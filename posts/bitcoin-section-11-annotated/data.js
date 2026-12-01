@@ -31,3 +31,14 @@ export const QUESTIONS=[
 {"t": "Shape", "q": "In the q = 0.1 table, each extra block multiplies P by about 0.27, not by q/p = 1/9. Why?", "o": ["The table has rounding errors at small values", "The honest nodes slow down a little as z grows", "While the receiver waits, the attacker mines", "The receiver checks fewer blocks at each step"], "a": 2, "x": "Each extra block makes the gap one larger, but in that time the attacker is expected to find q/p more blocks (λ grows). So the risk falls more slowly than (q/p)<sup>z</sup>."},
 {"t": "Principle", "q": "The paper fixes the time for z honest blocks at its average. What does a full model show?", "o": ["The attacker’s chances are somewhat lower", "The attacker’s chances are somewhat higher", "The attacker’s chances do not change at all", "The attacker can then no longer catch up"], "a": 1, "x": "The time is random too. In the slow cases the attacker has more time. With that included, his count is negative binomial and his chances are somewhat higher."}
 ];
+
+/* Symbol tooltips (figures/symbols.js). Key = the symbol's name in the text; label = how it shows in the tooltip.
+   p, q, qz: the paper's own definitions. z, k, λ: the "where" lines of equations (2) and (3). */
+export const SYMBOLS={
+  p:{label:'<i>p</i>',def:'probability an honest node finds the next block'},
+  q:{label:'<i>q</i>',def:'probability the attacker finds the next block'},
+  qz:{label:'<i>q<sub>z</sub></i>',def:'probability the attacker will ever catch up from <i>z</i> blocks behind'},
+  z:{label:'<i>z</i>',def:'the number of blocks added after the transaction'},
+  k:{label:'<i>k</i>',def:'the number of blocks the attacker may have found so far'},
+  lambda:{label:'&lambda;',def:'his expected number from equation (2)'}
+};

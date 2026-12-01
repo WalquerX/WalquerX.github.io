@@ -130,3 +130,56 @@ a.note-ref[aria-expanded=true]{text-decoration-style:solid;background:var(--hl,#
 
 @media(prefers-reduced-motion:reduce){details>summary::before,.cz [class*="t-"]{transition:none}}
 .byline a{color:inherit}
+
+/* ---- comments: a note of mine. The title starts with <span class="kind">Comment:</span>, set in sans like all my own words */
+.notes h3 .kind{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-right:4px}
+
+/* ---- symbol tooltips (figures/symbols.js): a faint dotted line under p, q, z, k, λ; point or tap to see the definition */
+[data-sym]{cursor:help;border-bottom:1px dotted var(--mute)}
+[class*="sym-"]{cursor:help}
+.symtip{position:fixed;z-index:60;max-width:min(300px,calc(100vw - 16px));padding:7px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);
+  box-shadow:0 4px 16px rgba(0,0,0,.12);font-family:var(--sans);font-size:13px;line-height:1.45;pointer-events:none}
+.symtip-sym{font-family:var(--serif);font-size:15px;margin-right:2px}
+
+/* ---- flashcards: "did you know it?" and the To review chip */
+.dgrade{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 2px;font-size:14px;color:var(--mute)}
+.dgrade button{min-height:36px;font-size:14px}
+.chip.review{border-style:dashed}
+.chip.review[aria-pressed=true]{border-style:solid}
+
+table.res td.live{color:var(--acc)}
+
+/* ---- the results as a graph (figures/graph.js). Series colours: blue and orange, checked for colour-blind readers in both modes */
+:root{--s1:#257de0;--s2:#f47230}
+:root[data-theme=dark]{--s1:#338ced;--s2:#e76624}
+.gwrap{margin-top:10px}
+.gwrap>summary{font-size:14px}
+.glegend{display:flex;flex-wrap:wrap;gap:4px 18px;font-family:var(--sans);font-size:13px;color:var(--mute);margin:6px 0 4px}
+.glegend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:14px;height:2px;border-radius:1px}
+.glegend .dot{display:inline-block;width:8px;height:8px;border:1.5px solid var(--mute);border-radius:50%}
+.gwrap .when-open,.gwrap[open] .when-closed{display:none}
+.gwrap[open] .when-open{display:inline}
+.gnote{font-family:var(--sans);font-size:14px;line-height:1.55;color:var(--ink);margin:10px 0 0}
+table.res tbody tr{cursor:pointer}
+table.res tbody tr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+table.res tbody tr.sel td{background:color-mix(in srgb,var(--c) 22%,transparent);font-weight:700}
+.scale-word{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;font-weight:700}
+.scale-word:hover,.scale-word:focus-visible{color:var(--acc)}
+#fig-results[data-scale=log] .v-lin,#fig-results[data-scale=linear] .v-log{display:none}
+.gbox{position:relative}
+svg.graph{display:block;width:100%;height:auto;font-family:var(--sans);touch-action:pan-y}
+.gtip{position:absolute;top:8px;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:6px 9px;font-family:var(--sans);font-size:12.5px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.1);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gtip .sw{margin-right:6px;vertical-align:middle}
+/* wide screens, graph open: the figure grows past the text column (to 1000px), tables on the left, graph on the right */
+@media(min-width:1100px){
+  #fig-results:has(.gwrap[open]){display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 36px;align-items:start;margin-inline:-140px}
+  #fig-results:has(.gwrap[open])>h2{grid-column:1/-1}
+  #fig-results:has(.gwrap[open]) .gwrap{margin-top:0}
+}
+
+/* ---- note "how big is 0.001": 1,000 dots (40 x 25, 7px apart), one of them red */
+.notes ol.big{padding-left:1.3em;margin:0 0 .8em}
+.notes ol.big li{margin-bottom:.4em}
+.dots1k{position:relative;width:280px;height:175px;background:radial-gradient(circle,var(--mute) 1.4px,transparent 1.9px) 0 0/7px 7px;margin:2px 0 6px}
+.dots1k i{position:absolute;left:161px;top:77px;width:7px;height:7px;border-radius:50%;background:var(--s2);box-shadow:0 0 0 3px color-mix(in srgb,var(--s2) 30%,transparent)}

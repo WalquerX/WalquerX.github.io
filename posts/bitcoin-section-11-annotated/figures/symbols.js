@@ -1,0 +1,53 @@
+/* Symbol tooltips: point at (or tap) p, q, q_z, z, k or λ anywhere in the text to see what it stands for.
+   The definitions are SYMBOLS in data.js.
+   Found automatically: <i>p</i>, <i>q</i>, <i>z</i>, <i>k</i>, <i>q<sub>z</sub></i>, and every λ in plain text.
+   Inside MathJax, mark a symbol in the TeX with \class{sym-p}{p} (sym-q, sym-z, ...).
+   Not marked: code, the quiz, the notes panel, and anything inside [data-nosym] (where a letter means something else). */
+import {SYMBOLS} from '../data.js';
+
+const SKIP='pre,code,script,template,mjx-container,#fig-check,.notes,[data-nosym]';
+
+function mark(root){
+  root.querySelectorAll('i').forEach(el=>{
+    if(el.closest(SKIP))return;
+    const t=el.textContent.trim();
+    if(t==='qz'&&el.querySelector('sub'))el.dataset.sym='qz';                       /* <i>q<sub>z</sub></i> */
+    else if(!el.children.length&&['p','q','z','k'].includes(t))el.dataset.sym=t;    /* <i>p</i> ... */
+  });
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes('λ')&&!n.parentElement.closest(SKIP)?1:3});
+  const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
+  for(const n of nodes){
+    const frag=document.createDocumentFragment();
+    n.nodeValue.split('λ').forEach((s,i)=>{
+      if(i){const sp=document.createElement('span');sp.dataset.sym='lambda';sp.textContent='λ';frag.append(sp)}
+      if(s)frag.append(s);
+    });
+    n.replaceWith(frag);
+  }
+}
+
+const symOf=el=>{
+  const s=el.closest('[data-sym]');if(s)return[s,s.dataset.sym];
+  for(let e=el;e&&e.classList;e=e.parentNode){const m=[...e.classList].find(c=>c.startsWith('sym-'));if(m)return[e,m.slice(4)]}
+  return[null,null];
+};
+
+export function mount(root){
+  mark(root);
+  const tip=document.createElement('div');tip.className='symtip';tip.id='symtip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);
+  let cur=null;
+  const show=(el,name)=>{
+    const s=SYMBOLS[name];if(!s)return;
+    cur=el;tip.innerHTML=`<span class="symtip-sym">${s.label}</span> ${s.def}`;tip.hidden=false;
+    const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    const x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8);
+    const y=r.top-h-8<8?r.bottom+8:r.top-h-8;
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  };
+  const hide=()=>{cur=null;tip.hidden=true};
+  root.addEventListener('mouseover',e=>{const[el,n]=symOf(e.target);if(el&&el!==cur)show(el,n)});
+  root.addEventListener('mouseout',e=>{if(cur&&!cur.contains(e.relatedTarget))hide()});
+  document.addEventListener('click',e=>{const[el,n]=symOf(e.target);if(el&&el!==cur)show(el,n);else if(!el)hide()});   /* touch: tap to show, tap elsewhere to hide */
+  addEventListener('scroll',hide,{passive:true});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+}

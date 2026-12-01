@@ -68,3 +68,21 @@ ul.posts .pd{display:block;font-size:16px;color:var(--mute);line-height:1.5}
 ul.posts a:hover .pt,ul.posts a:focus-visible .pt{color:var(--acc);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 footer.site{font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:40px}
 footer.site a{color:inherit}
+
+/* paragraph summaries: <aside class="gloss"> just before a paragraph. An empty one is not shown.
+   1400px and more: in the left margin, beside the paragraph; hidden while a note is open (the column moves left).
+   Narrower: a small line above the paragraph. Sans, like all words that are not the paper's. */
+main{position:relative}
+.gloss{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--mute);margin:0 0 4px}
+.gloss:empty{display:none}
+@media(min-width:1400px){
+  .gloss{position:absolute;left:calc(var(--pad) - 28px - var(--gloss,190px));width:var(--gloss,190px);margin:0;padding-top:.2em;text-align:right;transition:opacity .2s}
+  body.note-open .gloss{opacity:0;visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){.gloss{transition:none}}
+/* the reader can hide them all with the button in the top bar (assets/gloss.js) */
+:root[data-gloss=off] .gloss{display:none}
+.gloss-toggle{margin-left:auto;min-height:32px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--mute);font-family:var(--sans);font-size:13px;cursor:pointer}
+.gloss-toggle:hover{color:var(--ink);background:var(--soft)}
+.gloss-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.gloss-toggle+.theme-toggle{margin-left:0}

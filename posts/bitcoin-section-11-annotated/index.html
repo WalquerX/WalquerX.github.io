@@ -6,13 +6,14 @@
 <title>Section 11 of the Bitcoin paper, annotated</title>
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/refs.css">
-<link rel="stylesheet" href="../../assets/post.css">
+<link rel="stylesheet" href="../../assets/post.css?v=6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../../assets/paper.css?v=2">
-<link rel="stylesheet" href="figures.css?v=2">
+<link rel="stylesheet" href="../../assets/paper.css?v=4">
+<link rel="stylesheet" href="figures.css?v=8">
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<script src="../../assets/gloss.js"></script>
 <script src="../../assets/theme.js?v=2"></script>
 </head>
 <body><main>
@@ -28,11 +29,16 @@
 <h2 class="sec">11. Calculations</h2>
 
 
+<!-- Summaries: each quoted paragraph has an <aside class="gloss"> just before it. Write the summary inside it.
+     Wide screens show it in the left margin; narrower screens show it as a small line above the paragraph. Empty = not shown. -->
+<aside class="gloss">This is a summary</aside>
 <p>We consider the scenario of an attacker trying to generate an alternate chain faster than the honest chain. Even if this is accomplished, it does not throw the system open to arbitrary changes, such as creating value out of thin air or taking money that never belonged to the attacker. Nodes are not going to accept an invalid transaction as payment, and honest nodes will never accept a block containing them. An attacker can only try to change one of his own transactions to <a class="note-ref" href="#" data-note="double-spend">take back money he recently spent</a>.</p>
 
+<aside class="gloss"></aside>
 <p>The race between the honest chain and an attacker chain can be characterized as a Binomial Random Walk. The success event is the honest chain being extended by one block, increasing its lead by \(+1\), and the failure event is the attacker's chain being extended by one block, reducing the gap by \(-1\).</p>
 
-<p>The probability of an attacker catching up from a given deficit is analogous to a Gambler's Ruin problem. Suppose a gambler with unlimited credit starts at a deficit and plays potentially an infinite number of trials to try to reach breakeven. We can calculate the probability he ever reaches breakeven, or that an attacker ever catches up with the honest chain, as follows [8]:</p>
+<aside class="gloss"></aside>
+<p>The probability of an attacker catching up from a given deficit is analogous to a Gambler's Ruin problem. Suppose a gambler with unlimited credit starts at a deficit and plays potentially an infinite number of trials to try to reach breakeven. We can calculate the probability he ever reaches breakeven, or that an attacker ever catches up with the honest chain, as follows <a class="note-ref" href="#" data-note="ref-8">[8]</a>:</p>
 
 <dl>
 <dt>\(p\)</dt><dd>probability an honest node finds the next block</dd>
@@ -109,13 +115,17 @@
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
 
-<p>Given our assumption that \(p &gt; q\), the probability drops exponentially as the number of blocks the attacker has to catch up with increases. With the odds against him, if he doesn't make a lucky lunge forward early on, his chances become vanishingly small as he falls further behind.</p>
+<aside class="gloss"></aside>
+<p>Given our assumption that \(\class{sym-p}{p} &gt; \class{sym-q}{q}\), the probability drops exponentially as the number of blocks the attacker has to catch up with increases. With the odds against him, if he doesn't make a lucky lunge forward early on, his chances become vanishingly small as he falls further behind.</p>
 
+<aside class="gloss"></aside>
 <p>We now consider how long the recipient of a new transaction needs to wait before being sufficiently certain the sender can't change the transaction. We assume the sender is an attacker who wants to make the recipient believe he paid him for a while, then switch it to pay back to himself after some time has passed. The receiver will be alerted when that happens, but the sender hopes it will be too late.</p>
 
+<aside class="gloss"></aside>
 <p>The receiver generates a new key pair and gives the public key to the sender shortly before signing. This prevents the sender from preparing a chain of blocks ahead of time by working on it continuously until he is lucky enough to get far enough ahead, then executing the transaction at that moment. Once the transaction is sent, the dishonest sender starts working in secret on a parallel chain containing an alternate version of his transaction.</p>
 
-<p>The recipient waits until the transaction has been added to a block and \(z\) blocks have been linked after it. He doesn't know the exact amount of progress the attacker has made, but assuming the honest blocks took the average expected time per block, the attacker's potential progress will be a Poisson distribution with expected value:</p>
+<aside class="gloss"></aside>
+<p>The recipient waits until the transaction has been added to a block and \(\class{sym-z}{z}\) blocks have been linked after it. He doesn't know the exact amount of progress the attacker has made, but assuming the honest blocks took the average expected time per block, the attacker's potential progress will be a Poisson distribution with expected value:</p>
 
 <section class="figure eqfig" id="fig-eq2" data-n="2">
 <h2>Equation (2) <small>the attacker&#x27;s expected progress</small></h2>
@@ -175,6 +185,7 @@
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
 
+<aside class="gloss"></aside>
 <p>To get the probability the attacker could still catch up now, we multiply the Poisson density for each amount of progress he could have made by the probability he could catch up from that point:</p>
 
 <section class="figure eqfig" id="fig-eq3" data-n="3">
@@ -210,7 +221,7 @@
 <dd><p>In the real attack, <i>k</i> has one exact value. But nobody knows it, because he mines in secret. So the chance that we can give is a <b>weighted average</b> of the catch-up chance over every value that <i>k</i> could have. Each value counts with its own chance <i>P</i>(<i>k</i>). The weights add up to 1, so the sum is an average, even though it does not divide by anything. (A normal average is the special case where all weights are equal.)</p>
 <p>The sum goes up to infinity because <i>k</i> could be any number. Large values are very unlikely, so their terms are very small.</p>
 <p><b>Note:</b> the average of the catch-up chance is not the catch-up chance at the average <i>k</i>. With <i>q</i> = 0.1 and <i>z</i> = 6, if you put <i>k</i> = &lambda; &asymp; 0.67 into equation (1), you get 0.0000081. The sum gives 0.0002428, 30 times larger. The rare large head starts count much more than the common small ones.</p>
-<div class="exbox">
+<div class="exbox" data-nosym>
 <p><b>Simple example.</b> Flip a fair coin until it shows heads. Let <i>k</i> be the number of tails before the first heads. <i>k</i> can be 0, 1, 2, &hellip; with no upper limit, like the attacker's blocks. Its chances are 1/2, 1/4, 1/8, &hellip;, and they add up to 1.</p>
 <p>Now use a rule with the same shape as equation (3): with <i>k</i> = 0 you win with chance 0, with <i>k</i> = 1 with chance 1/2, and with <i>k</i> &ge; 2 you win for certain.</p>
 <div class="scroll"><table class="cases ex">
@@ -273,6 +284,7 @@
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
 
+<aside class="gloss"></aside>
 <p>Rearranging to avoid summing the infinite tail of the distribution...</p>
 
 <section class="figure eqfig" id="fig-eq4" data-n="4">
@@ -371,6 +383,7 @@ return total</pre></div></div>
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
 
+<aside class="gloss"></aside>
 <p>Converting to C code...</p>
 <section class="figure" id="fig-code">
 <h2>The paper's code <small>in C, with the same function in Rust and Python</small></h2>
@@ -416,15 +429,24 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 </section>
 
 
-<p>Running some results, we can see the probability drop off exponentially with \(z\).</p>
+<aside class="gloss"></aside>
+<p>Running some results, we can see the probability drop off exponentially with \(\class{sym-z}{z}\).</p>
 <section class="figure" id="fig-results" data-table="results">
 <h2>Attacker success probability P <small>from the paper</small></h2>
 <div class="tables"></div>
+<details class="gwrap">
+<summary><span class="when-closed">Show as a graph</span><span class="when-open">Hide the graph</span></summary>
+<div class="glegend"></div>
+<div class="gbox"><svg class="graph" role="img" aria-label="P (the chance the attacker catches up) against z (blocks waited) for each table, on a log scale. The same numbers are in the tables above."></svg><div class="gtip" hidden></div></div>
+<p class="gnote"><b>What to look for.</b> Every line falls as <i>z</i> grows: each extra block the receiver waits makes the attack less likely. The line with the larger <i>q</i> (a stronger attacker) falls more slowly, so it needs about five times as many blocks to reach the same tiny chance. The vertical scale is <button type="button" class="scale-word"><span class="v-log">logarithmic</span><span class="v-lin">linear</span></button><span class="v-log">: each gridline is ten times smaller than the one above, so a line that looks nearly straight is shrinking by the same factor at every step.</span><span class="v-lin">: each gridline is the same distance from the next, so you see the real curve, a steep fall at first and then a long flat tail close to zero.</span> The hollow dots are the paper's own values: click one, or a row in a table, to see where it sits in the other.</p>
+</details>
 </section>
 
-<p>Solving for \(P\) less than 0.1%...</p>
+
+<aside class="gloss"></aside>
+<p><a class="note-ref" href="#" data-note="c-corrections">Solving for \(P\) less than 0.1%...</a></p>
 <section class="figure" id="fig-solve" data-table="solve">
-<h2>Blocks to wait for P &lt; 0.001 <small>from the paper</small></h2>
+<h2>Blocks to wait for P &lt; <a class="note-ref" href="#" data-note="how-big">0.001</a> <small>from the paper</small></h2>
 <div class="tables"></div>
 </section>
 
@@ -475,6 +497,9 @@ q_z =
 <aside class="notes" id="fig-notes" aria-label="Notes">
 <button type="button" class="note-close">Close</button>
 <div class="note-body" aria-live="polite"></div>
+<!-- Notes and comments: a link <a class="note-ref" href="#" data-note="id"> opens the <template data-note="id">.
+     A comment of mine is the same, with a title that starts with the label:
+     <template data-note="c-id"><h3><span class="kind">Comment:</span> Title</h3><p>...</p></template> -->
 <template data-note="double-spend"><h3>Double-spending problem</h3><p>Double-spending is the unauthorized spending of the same money (either digital or conventional) more than once. As with <a href="https://en.wikipedia.org/wiki/Counterfeit_money" target="_blank" rel="noopener">counterfeit money</a>, double-spending leads to <a href="https://en.wikipedia.org/wiki/Inflation" target="_blank" rel="noopener">supply inflation</a> by creating a new amount of copied currency that did not previously exist. It can also devalue the currency and diminish user trust in the currency.</p><p class="from">Source: <a href="https://en.wikipedia.org/wiki/Double-spending">Wikipedia</a></p></template>
 <template data-note="poisson"><h3>Poisson distribution</h3><p>The Poisson distribution gives the chance of exactly <i>k</i> events in a fixed time, when the events happen one at a time, independently, at a constant average rate.</p>
 <p>\[ P(k) = \frac{\lambda^{k} e^{-\lambda}}{k!} \]</p>
@@ -488,6 +513,16 @@ q_z =
 <p>The results:</p>
 <ul><li>the time to the next block has an exponential distribution,</li><li>the number of blocks in a fixed time has a Poisson distribution,</li><li>a miner's chance to find the next block is his share of the total speed (step 3).</li></ul>
 <p>One limit: SHA-256 is not proven to be random. This is a model (the random oracle model). It matches all known results in practice.</p><p class="from">Source: <a href="https://en.wikipedia.org/wiki/Proof_of_work">Wikipedia</a></p></template>
+<template data-note="ref-8"><h3>Reference [8]</h3><p class="from">W. Feller, &ldquo;<a href="https://bitcoinwords.github.io/assets/papers/an-introduction-to-probability-theory-and-its-applications.pdf" target="_blank" rel="noopener">An introduction to probability theory and its applications</a>,&rdquo; 1957. (The paper's reference [8].)</p></template>
+<template data-note="how-big"><h3>How big is 0.001?</h3>
+<ol class="big">
+<li><p><b>1 in 1,000.</b> Out of 1,000 payments, one is undone. Each dot is a payment; the red one is the attack that works.</p>
+<div class="dots1k" role="img" aria-label="1,000 dots in a grid, one of them red"><i></i></div></li>
+<li><p><b>What you expect to lose.</b> Multiply by the amount: on a payment of $1,000 you expect to lose about $1; on $1,000,000, about $1,000. The more money at stake, the lower <i>P</i> you want.</p></li>
+<li><p><b>What waiting costs.</b> A block takes about 10 minutes. For <i>P</i> &lt; 0.001 an attacker with <i>q</i> = 0.10 needs 5 blocks: about 50 minutes. With <i>q</i> = 0.30 it is 24 blocks: about 4 hours.</p></li>
+<li><p><b>If you repeat it.</b> A shop with 100 payments a day would lose one about every 10 days, and a rare event is not an impossible one.</p></li>
+</ol></template>
+<template data-note="c-corrections"><h3><span class="kind">Comment:</span> TO WRITE</h3><p class="todo">TO WRITE: the later corrections to these numbers.</p><p class="from">Sources: C. Grunspan and R. P&eacute;rez-Marco, <a href="https://arxiv.org/abs/1702.02867" target="_blank" rel="noopener">Double spend races</a> (2017; Int. J. Theor. Appl. Finance, 2018)</p></template>
 </aside>
 
 <script type="module" src="main.js"></script>
