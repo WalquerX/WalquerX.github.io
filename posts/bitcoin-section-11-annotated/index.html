@@ -31,13 +31,13 @@
 
 <!-- Summaries: each quoted paragraph has an <aside class="gloss"> just before it. Write the summary inside it.
      Wide screens show it in the left margin; narrower screens show it as a small line above the paragraph. Empty = not shown. -->
-<aside class="gloss">This is a summary</aside>
+<aside class="gloss">An attacker who wins the race can only revert his own payments.</aside>
 <p>We consider the scenario of an attacker trying to generate an alternate chain faster than the honest chain. Even if this is accomplished, it does not throw the system open to arbitrary changes, such as creating value out of thin air or taking money that never belonged to the attacker. Nodes are not going to accept an invalid transaction as payment, and honest nodes will never accept a block containing them. An attacker can only try to change one of his own transactions to <a class="note-ref" href="#" data-note="double-spend">take back money he recently spent</a>.</p>
 
-<aside class="gloss"></aside>
+<aside class="gloss">The race can be modeled by a binomial random walk</aside>
 <p>The race between the honest chain and an attacker chain can be characterized as a Binomial Random Walk. The success event is the honest chain being extended by one block, increasing its lead by \(+1\), and the failure event is the attacker's chain being extended by one block, reducing the gap by \(-1\).</p>
 
-<aside class="gloss"></aside>
+<aside class="gloss">The chance that an attacker catches up when behind is analogous to the gambler's ruin problem.</aside>
 <p>The probability of an attacker catching up from a given deficit is analogous to a Gambler's Ruin problem. Suppose a gambler with unlimited credit starts at a deficit and plays potentially an infinite number of trials to try to reach breakeven. We can calculate the probability he ever reaches breakeven, or that an attacker ever catches up with the honest chain, as follows <a class="note-ref" href="#" data-note="ref-8">[8]</a>:</p>
 
 <dl>
@@ -115,16 +115,16 @@
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
 
-<aside class="gloss"></aside>
+<aside class="gloss">When the honest side has the majority, the attacker's chance shrinks very fast with each extra block he falls behind, unless he finds blocks early.</aside>
 <p>Given our assumption that \(\class{sym-p}{p} &gt; \class{sym-q}{q}\), the probability drops exponentially as the number of blocks the attacker has to catch up with increases. With the odds against him, if he doesn't make a lucky lunge forward early on, his chances become vanishingly small as he falls further behind.</p>
 
-<aside class="gloss"></aside>
+<aside class="gloss">When the honest side has the majority, the attacker's chance shrinks quickly if he does not find enough blocks early.</aside>
 <p>We now consider how long the recipient of a new transaction needs to wait before being sufficiently certain the sender can't change the transaction. We assume the sender is an attacker who wants to make the recipient believe he paid him for a while, then switch it to pay back to himself after some time has passed. The receiver will be alerted when that happens, but the sender hopes it will be too late.</p>
 
-<aside class="gloss"></aside>
+<aside class="gloss">The receiver makes a new key pair right before signing, so the attacker cannot get a head start.</aside>
 <p>The receiver generates a new key pair and gives the public key to the sender shortly before signing. This prevents the sender from preparing a chain of blocks ahead of time by working on it continuously until he is lucky enough to get far enough ahead, then executing the transaction at that moment. Once the transaction is sent, the dishonest sender starts working in secret on a parallel chain containing an alternate version of his transaction.</p>
 
-<aside class="gloss"></aside>
+<aside class="gloss">The recipient waits until a few blocks weigh down his payment. He cannot see the attacker's progress, but he can guess it from an attacker's average speed.</aside>
 <p>The recipient waits until the transaction has been added to a block and \(\class{sym-z}{z}\) blocks have been linked after it. He doesn't know the exact amount of progress the attacker has made, but assuming the honest blocks took the average expected time per block, the attacker's potential progress will be a Poisson distribution with expected value:</p>
 
 <section class="figure eqfig" id="fig-eq2" data-n="2">
@@ -185,7 +185,7 @@
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
 
-<aside class="gloss"></aside>
+<aside class="gloss">We do not know where the attacker is in the race. So for each possible point, we multiply the chance he is there by his chance to catch up with the honest chain from there.</aside>
 <p>To get the probability the attacker could still catch up now, we multiply the Poisson density for each amount of progress he could have made by the probability he could catch up from that point:</p>
 
 <section class="figure eqfig" id="fig-eq3" data-n="3">
