@@ -450,38 +450,6 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 <div class="tables"></div>
 </section>
 
-<section class="figure" id="fig-latex">
-<h2>All formulas <small>as one LaTeX block</small></h2>
-<div class="tex"><button type="button" data-copy="tex-all">Copy</button><pre id="tex-all">% (1)
-\[
-q_z =
-\begin{cases}
-1 &amp; \text{if } p \le q \\
-\left( \dfrac{q}{p} \right)^{z} &amp; \text{if } p &gt; q
-\end{cases}
-\]
-
-% (2)
-\[
-\lambda = z \, \frac{q}{p}
-\]
-
-% (3)
-\[
-\sum_{k=0}^{\infty} \frac{\lambda^{k} e^{-\lambda}}{k!} \cdot
-\begin{cases}
-\left( \dfrac{q}{p} \right)^{(z-k)} &amp; \text{if } k \le z \\
-1 &amp; \text{if } k &gt; z
-\end{cases}
-\]
-
-% (4)
-\[
-1 - \sum_{k=0}^{z} \frac{\lambda^{k} e^{-\lambda}}{k!}
-\left( 1 - \left( \frac{q}{p} \right)^{(z-k)} \right)
-\]</pre></div>
-</section>
-
 <h2 class="sec">Check yourself</h2>
 <p>Questions on the principles, the shapes of the results, your intuition for the model, and the notation. Use the quiz to test yourself, or the cards to review.</p>
 <section class="figure" id="fig-check">
