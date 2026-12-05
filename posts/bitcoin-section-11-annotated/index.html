@@ -22,7 +22,7 @@
 <p class="kicker">Annotated paper</p>
 <h1>Section 11 of the Bitcoin paper, annotated</h1>
 <p class="byline">The quoted text is section 11 of Satoshi Nakamoto, <a href="https://bitcoin.org/bitcoin.pdf">Bitcoin: A Peer-to-Peer Electronic Cash System</a> (2008)</p>
-<p class="dates">Published <time datetime="2026-11-30">30 Nov 2026</time> &middot; Updated <time datetime="2026-11-30">30 Nov 2026</time></p>
+<p class="dates">Published <time datetime="2026-11-30">30 Nov 2026</time> &middot; Updated <time datetime="2026-12-05">5 Dec 2026</time></p>
 </header>
 <h2 class="sec">Some context</h2>
 <p>At a previous job, I wrote the Bitcoin part of a wallet. As part of that I sent many payments on <a class="note-ref" href="#" data-note="c-testnet">Testnet</a>, which is a copy of bitcoin for practice. After a few minutes, a payment would often appear in a block, only to get pushed out and left waiting again. Soon I got used to waiting six more blocks before calling a payment “done.”</p>
@@ -35,9 +35,11 @@
 
 <p>Because new blocks take time to travel across the network, nodes sometimes see competing versions of history at once. When two chains grow side by side, nodes switch to the heavier one. For a few minutes, nodes followed a chain containing my payment; then a heavier chain without it took the lead, and they moved over.</p>
 
-<p>Anyone can add blocks, so an attacker can try to force that switch on purpose: he pays, receives the goods, and then builds a heavier chain that drops his payment. Here the ant analogy breaks: ants share the food, so no ant gains from a false trail. In Bitcoin, one participant can gain from a false chain, so every block must cost real work, and a false chain costs as much as a true one. The attack becomes a race, and the attacker starts behind: the recipient waits for a few more blocks before calling the payment done and delivering the goods, as I waited for six. The attacker's chain must catch up and get ahead, and then the nodes move over to it. How likely is he to catch up? That is what Section 11 answers.</p>
+<p>Anyone can add blocks, so an attacker can try to force that switch on purpose: he pays, receives the goods, and then builds a heavier chain that drops his payment. Here the ant analogy breaks: ants share the food, so no ant gains from a false trail. In Bitcoin, one participant can gain from a false chain, so every block must cost real work, and a false chain costs as much as a true one.</p>
 
-<p class="dates">Below is the text of section 11 as the paper gives it. Each equation has a button that colours it and explains it, with a derivation you can open. Underlined phrases open a short note. A quiz and flashcards are at the end.</p>
+<p>The attack becomes a race, and the attacker starts behind: the recipient waits for a few more blocks before calling the payment done and delivering the goods, as I waited for six. The attacker's chain must catch up and get ahead, and then the nodes move over to it. How likely is he to catch up? That is what Section 11 answers.</p>
+
+<p>Below is the text of section 11 as the paper gives it. Each equation has a button that colours it and explains it, with a derivation you can open. Underlined phrases open a short note. A quiz and flashcards are at the end.</p>
 
 <h2 class="sec">11. Calculations</h2>
 
@@ -90,7 +92,7 @@
 <dt><span class="tw t-d">Why <i>q</i>/<i>p</i></span></dt>
 <dd>Each new block changes the gap by one. With chance <i>q</i> the attacker finds it, and the gap gets one block smaller. With chance <i>p</i> an honest node finds it, and the gap gets one block bigger. When <i>p</i> &gt; <i>q</i>, the gap tends to grow, so he can fail to close even one block, forever. The chance that he ever closes one block is <span class="tw t-d"><i>q</i>/<i>p</i></span>, which is less than 1. Open the derivation below to see why.</dd>
 <dt><span class="tw t-e">Why the power <i>z</i></span></dt>
-<dd>To close <i>z</i> blocks he must first close one, then the next, and so on. Each step is the same problem again, so the chances multiply: <i>q</i>/<i>p</i> &times; <i>q</i>/<i>p</i> &times; &hellip;, <i>z</i> times. This is why the chance falls exponentially with <i>z</i>.</dd>
+<dd>To close <i>z</i> blocks he must first close one, then the next, and so on. Each step is the same problem again, so the chances multiply: <i>q</i>/<i>p</i> &times; <i>q</i>/<i>p</i> &times; &hellip;, <i>z</i> times. This is why the chance falls exponentially with <i>z</i>. Example: with <i>q</i> = 0.1 and <i>p</i> = 0.9, one block gives 1/9 &asymp; 0.11, and <i>z</i> = 6 blocks give (1/9)<sup>6</sup> &asymp; 0.0000019.</dd>
 <dt><span class="tw t-b">Why 1</span></dt>
 <dd>If <span class="tw t-c">he is at least as fast</span>, nothing pushes the gap away from him. With unlimited time, he reaches the honest chain for certain.</dd>
 </dl>
@@ -188,7 +190,7 @@
 <div class="m2">\[ \color{#1F9D6B}{\lambda} = r_a \cdot \frac{\color{#C98A00}{z}}{r_h} = \color{#C98A00}{z} \, \color{#8A4FD1}{\frac{r_a}{r_h}} = \color{#C98A00}{z} \, \color{#8A4FD1}{\frac{q}{p}} \]</div>
 <p>In the example, with <i>z</i> = 6: &lambda; = 6 &times; 1/9 &asymp; 0.67 blocks.</p></li>
 
-<li><p><b>Say how likely each count is.</b> <a class="note-ref" href="#" data-note="sha256">Mining has no memory</a>: each hash attempt is a new random try, and earlier failed tries do not bring a miner closer. So the number of blocks the attacker finds in a fixed time has a <a class="note-ref" href="#" data-note="poisson">Poisson distribution</a>, with mean <span class="tw t-b">&lambda;</span>. Click the underlined words for a note.</p></li>
+<li><p><b>Say how likely each count is.</b> <a class="note-ref" href="#" data-note="sha256">Mining has no memory</a>: each hash attempt is a new random try, and earlier failed tries do not bring a <a class="note-ref" href="#" data-note="c-node">miner</a> closer. So the number of blocks the attacker finds in a fixed time has a <a class="note-ref" href="#" data-note="poisson">Poisson distribution</a>, with mean <span class="tw t-b">&lambda;</span>. Click the underlined words for a note.</p></li>
 </ol>
 <p>One approximation: the paper sets the time to its average value. In reality the time for <i>z</i> honest blocks is random too. If you include that, the attacker's count follows a negative binomial distribution, not a Poisson distribution, and the attacker's chances come out somewhat higher.</p>
 </details>
@@ -287,7 +289,7 @@
 <tr><td>7 or more</td><td>0.0000065</td><td>1</td><td>0.0000065</td></tr>
 <tr class="sum"><td>Sum</td><td></td><td></td><td>0.0002428</td></tr>
 </tbody></table></div>
-<p>The sum, 0.0002428, is the value in the paper's table for <i>q</i> = 0.1, <i>z</i> = 6.</p>
+<p>The sum, 0.0002428, is the value in the paper's table for <i>q</i> = 0.1, <i>z</i> = 6. Here <i>z</i> = 6 is the six blocks from the intro. An attacker with 10% of the mining work has a chance of about 0.024% to catch up.</p>
 <p>Look at where the total comes from. The likely cases (<i>k</i> = 0, 1, 2) add almost nothing, because from there the gap is too large. Most of the total comes from <i>k</i> = 4, 5 and 6: head starts that are unlikely, but from which catching up is easy. This is the &ldquo;lucky lunge forward early on&rdquo; that the paper's text describes.</p>
 <p>One detail: here &ldquo;catch up&rdquo; means that his chain becomes as long as the honest chain. In practice, his chain must become longer than the honest chain, so this formula gives him slightly better chances than he really has.</p>
 </details>
@@ -297,7 +299,7 @@
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
 
-<aside class="gloss"></aside>
+<aside class="gloss">The infinite sum can be rewritten as a finite sum, so a computer can calculate it exactly.</aside>
 <p>Rearranging to avoid summing the infinite tail of the distribution...</p>
 
 <section class="figure eqfig" id="fig-eq4" data-n="4">
@@ -396,7 +398,7 @@ return total</pre></div></div>
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
 
-<aside class="gloss"></aside>
+<aside class="gloss">The paper gives a short C function that calculates the result.</aside>
 <p>Converting to C code...</p>
 <section class="figure" id="fig-code">
 <h2>The paper's code <small>in C, with the same function in Rust and Python</small></h2>
@@ -442,7 +444,7 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 </section>
 
 
-<aside class="gloss"></aside>
+<aside class="gloss">The chance of success falls exponentially as the recipient waits for more blocks.</aside>
 <p>Running some results, we can see the probability drop off exponentially with \(\class{sym-z}{z}\).</p>
 <section class="figure" id="fig-results" data-table="results">
 <h2>Attacker success probability P <small>from the paper</small></h2>
@@ -456,7 +458,7 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 </section>
 
 
-<aside class="gloss"></aside>
+<aside class="gloss">This table shows how many blocks the recipient must wait for the attacker's chance to be below 0.1%, depending on how much power the attacker has.</aside>
 <p><a class="note-ref" href="#" data-note="c-corrections">Solving for \(P\) less than 0.1%...</a></p>
 <section class="figure" id="fig-solve" data-table="solve">
 <h2>Blocks to wait for P &lt; <a class="note-ref" href="#" data-note="how-big">0.001</a> <small>from the paper</small></h2>
@@ -497,11 +499,11 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 <template data-note="ref-8"><h3>Reference [8]</h3><p class="from">W. Feller, &ldquo;<a href="https://bitcoinwords.github.io/assets/papers/an-introduction-to-probability-theory-and-its-applications.pdf" target="_blank" rel="noopener">An introduction to probability theory and its applications</a>,&rdquo; 1957. (The paper's reference [8].)</p></template>
 <template data-note="how-big"><h3>How big is 0.001?</h3>
 <ol class="big">
-<li><p><b>1 in 1,000.</b> Out of 1,000 payments, one is undone. Each dot is a payment; the red one is the attack that works.</p>
+<li><p><b>1 in 1,000.</b> Out of 1,000 attacks, one works. Each dot is an attack; the red one is the attack that works.</p>
 <div class="dots1k" role="img" aria-label="1,000 dots in a grid, one of them red"><i></i></div></li>
-<li><p><b>What you expect to lose.</b> Multiply by the amount: on a payment of $1,000 you expect to lose about $1; on $1,000,000, about $1,000. The more money at stake, the lower <i>P</i> you want.</p></li>
+<li><p><b>What you expect to lose.</b> Multiply by the amount. If an attacker targets a payment of $1,000, you expect to lose about $1. On $1,000,000, it is about $1,000. The more money at stake, the lower <i>P</i> you want.</p></li>
 <li><p><b>What waiting costs.</b> A block takes about 10 minutes. For <i>P</i> &lt; 0.001 an attacker with <i>q</i> = 0.10 needs 5 blocks: about 50 minutes. With <i>q</i> = 0.30 it is 24 blocks: about 4 hours.</p></li>
-<li><p><b>If you repeat it.</b> A shop with 100 payments a day would lose one about every 10 days, and a rare event is not an impossible one.</p></li>
+<li><p><b>If you repeat it.</b> Suppose an attacker targets every one of a shop's 100 payments a day, and <i>P</i> = 0.001. The shop would lose one about every 10 days. A rare event is not an impossible one.</p></li>
 </ol></template>
 <template data-note="c-node"><h3><span class="kind">Comment:</span> Node and miner</h3><p>A node keeps a copy of the chain, checks every transaction and block, and follows the heaviest valid chain. A miner is a node that also tries to find new blocks. In the formulas, <i>p</i> and <i>q</i> are shares of the mining work, not of the number of nodes.</p></template>
 <template data-note="c-testnet"><h3><span class="kind">Comment:</span> Watch it live</h3><p>On this page you can see new transactions wait, then get included in a block.</p><p class="from"><a href="https://mempool.space/testnet4" target="_blank" rel="noopener">mempool.space/testnet4</a></p></template>
