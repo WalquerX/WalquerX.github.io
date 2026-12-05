@@ -24,6 +24,19 @@
 <p class="byline">The quoted text is section 11 of Satoshi Nakamoto, <a href="https://bitcoin.org/bitcoin.pdf">Bitcoin: A Peer-to-Peer Electronic Cash System</a> (2008)</p>
 <p class="dates">Published <time datetime="2026-11-30">30 Nov 2026</time> &middot; Updated <time datetime="2026-11-30">30 Nov 2026</time></p>
 </header>
+<h2 class="sec">Some context</h2>
+<p>At a previous job, I wrote the Bitcoin part of a wallet. As part of that I sent many payments on Testnet, which is a copy of bitcoin for practice. After a few minutes, a payment would often appear in a block, only to get pushed out and left waiting again. Soon I got used to waiting six more blocks before calling a payment “done.”</p>
+
+<p>Anything digital is easy to copy. Without a shared, trusted record, someone could spend the same coins twice. Because Bitcoin has no central owner, many independent computers, called nodes, must agree on one history.</p>
+
+<p>They do this in a similar way to how ants agree on a path to food. Each ant follows the strongest trail and reinforces it while weaker trails fade. In Bitcoin, history is a chain of blocks, and each node extends the heaviest chain while dropping rival branches.</p>
+
+<p>With no authority, an agreement between many is usually a vote. The Bitcoin paper calls this “one-CPU-one-vote,” though it is not a normal election. Anyone can spin up fake identities for free, so counting nodes fails. Instead, Bitcoin counts work.</p>
+
+<p>Because new blocks take time to travel across the network, nodes sometimes see competing versions of history at once. When two chains grow side by side, nodes switch to the heavier one. For a few minutes, nodes followed a chain containing my payment; then a heavier chain without it took the lead, and they moved over.</p>
+
+<p>Anyone can add blocks, so a dishonest buyer can try to force that switch on purpose: he pays, receives the goods, and then builds a heavier chain that drops his payment. Here the ant analogy breaks: ants share the food, so no ant gains from a false trail. In Bitcoin, one participant can gain from a false chain, so every block must cost real work, and a false chain costs as much as a true one. The attack becomes a race, and the buyer starts behind: the seller waits for a few more blocks before calling the payment done and delivering the goods, as I waited for six. The buyer's chain must catch up and get ahead, and then the nodes move over to it. How likely is he to catch up? That is what Section 11 answers.</p>
+
 <p>Below is the text of section 11 as the paper gives it. Each equation has a button that colours it and explains it, with a derivation you can open. Underlined phrases open a short note. A quiz and flashcards are at the end.</p>
 
 <h2 class="sec">11. Calculations</h2>
