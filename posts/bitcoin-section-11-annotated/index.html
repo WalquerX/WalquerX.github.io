@@ -25,9 +25,9 @@
 <p class="dates">Published <time datetime="2026-11-30">30 Nov 2026</time> &middot; Updated <time datetime="2026-11-30">30 Nov 2026</time></p>
 </header>
 <h2 class="sec">Some context</h2>
-<p>At a previous job, I wrote the Bitcoin part of a wallet. As part of that I sent many payments on Testnet, which is a copy of bitcoin for practice. After a few minutes, a payment would often appear in a block, only to get pushed out and left waiting again. Soon I got used to waiting six more blocks before calling a payment “done.”</p>
+<p>At a previous job, I wrote the Bitcoin part of a wallet. As part of that I sent many payments on <a class="note-ref" href="#" data-note="c-testnet">Testnet</a>, which is a copy of bitcoin for practice. After a few minutes, a payment would often appear in a block, only to get pushed out and left waiting again. Soon I got used to waiting six more blocks before calling a payment “done.”</p>
 
-<p>Anything digital is easy to copy. Without a shared, trusted record, someone could spend the same coins twice. Because Bitcoin has no central owner, many independent computers, called nodes, must agree on one history.</p>
+<p>Anything digital is easy to copy. Without a shared, trusted record, someone could spend the same coins twice. Because Bitcoin has no central owner, many independent computers, called <a class="note-ref" href="#" data-note="c-node">nodes</a>, must agree on one history.</p>
 
 <p>They do this in a similar way to how ants agree on a path to food. Each ant follows the strongest trail and reinforces it while weaker trails fade. In Bitcoin, history is a chain of blocks, and each node extends the heaviest chain while dropping rival branches.</p>
 
@@ -35,9 +35,9 @@
 
 <p>Because new blocks take time to travel across the network, nodes sometimes see competing versions of history at once. When two chains grow side by side, nodes switch to the heavier one. For a few minutes, nodes followed a chain containing my payment; then a heavier chain without it took the lead, and they moved over.</p>
 
-<p>Anyone can add blocks, so a dishonest buyer can try to force that switch on purpose: he pays, receives the goods, and then builds a heavier chain that drops his payment. Here the ant analogy breaks: ants share the food, so no ant gains from a false trail. In Bitcoin, one participant can gain from a false chain, so every block must cost real work, and a false chain costs as much as a true one. The attack becomes a race, and the buyer starts behind: the seller waits for a few more blocks before calling the payment done and delivering the goods, as I waited for six. The buyer's chain must catch up and get ahead, and then the nodes move over to it. How likely is he to catch up? That is what Section 11 answers.</p>
+<p>Anyone can add blocks, so an attacker can try to force that switch on purpose: he pays, receives the goods, and then builds a heavier chain that drops his payment. Here the ant analogy breaks: ants share the food, so no ant gains from a false trail. In Bitcoin, one participant can gain from a false chain, so every block must cost real work, and a false chain costs as much as a true one. The attack becomes a race, and the attacker starts behind: the recipient waits for a few more blocks before calling the payment done and delivering the goods, as I waited for six. The attacker's chain must catch up and get ahead, and then the nodes move over to it. How likely is he to catch up? That is what Section 11 answers.</p>
 
-<p>Below is the text of section 11 as the paper gives it. Each equation has a button that colours it and explains it, with a derivation you can open. Underlined phrases open a short note. A quiz and flashcards are at the end.</p>
+<p class="dates">Below is the text of section 11 as the paper gives it. Each equation has a button that colours it and explains it, with a derivation you can open. Underlined phrases open a short note. A quiz and flashcards are at the end.</p>
 
 <h2 class="sec">11. Calculations</h2>
 
@@ -84,7 +84,7 @@
 \end{cases}
 \]</div><span class="num">(1)</span></div>
 
-<p class="where">where <i>p</i> is the chance that an honest node finds the next block, and <i>q</i> is the chance that the attacker finds the next block (<i>p</i> + <i>q</i> = 1).</p>
+<p class="where">where <i>p</i> is the chance that an <a class="note-ref" href="#" data-note="c-node">honest node</a> finds the next block, and <i>q</i> is the chance that the attacker finds the next block (<i>p</i> + <i>q</i> = 1).</p>
 
 <dl class="why">
 <dt><span class="tw t-d">Why <i>q</i>/<i>p</i></span></dt>
@@ -128,13 +128,13 @@
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
 
-<aside class="gloss">How long should the recipient wait to trust a payment? The attacker pays first, then tries to replace that payment with one to himself, hoping the recipient notices too late.</aside>
+<aside class="gloss">When the honest side has the majority, the attacker's chance shrinks quickly if he does not find enough blocks early.</aside>
 <p>Given our assumption that \(\class{sym-p}{p} &gt; \class{sym-q}{q}\), the probability drops exponentially as the number of blocks the attacker has to catch up with increases. With the odds against him, if he doesn't make a lucky lunge forward early on, his chances become vanishingly small as he falls further behind.</p>
 
-<aside class="gloss">When the honest side has the majority, the attacker's chance shrinks quickly if he does not find enough blocks early.</aside>
+<aside class="gloss">How long should the recipient wait to trust a payment? The attacker pays first, then tries to replace that payment with one to himself, hoping the recipient notices too late.</aside>
 <p>We now consider how long the recipient of a new transaction needs to wait before being sufficiently certain the sender can't change the transaction. We assume the sender is an attacker who wants to make the recipient believe he paid him for a while, then switch it to pay back to himself after some time has passed. The receiver will be alerted when that happens, but the sender hopes it will be too late.</p>
 
-<aside class="gloss">The receiver makes a new key pair right before signing, so the attacker cannot get a head start.</aside>
+<aside class="gloss">The recipient makes a new key pair right before signing, so the attacker cannot get a head start.</aside>
 <p>The receiver generates a new key pair and gives the public key to the sender shortly before signing. This prevents the sender from preparing a chain of blocks ahead of time by working on it continuously until he is lucky enough to get far enough ahead, then executing the transaction at that moment. Once the transaction is sent, the dishonest sender starts working in secret on a parallel chain containing an alternate version of his transaction.</p>
 
 <aside class="gloss">The recipient waits until a few blocks weigh down his payment. He cannot see the attacker's progress, but he can guess it from an attacker's average speed.</aside>
@@ -157,7 +157,7 @@
 
 <dl class="why">
 <dt><span class="tw t-e">Why <i>z</i></span></dt>
-<dd>The receiver waits until <i>z</i> blocks are added after his transaction. The paper assumes that each honest block took the average time. So the time that passed is the time the honest nodes need, on average, to find <i>z</i> blocks.</dd>
+<dd>The recipient waits until <i>z</i> blocks are added after his transaction. The paper assumes that each honest block took the average time. So the time that passed is the time the honest nodes need, on average, to find <i>z</i> blocks.</dd>
 <dt><span class="tw t-d">Why <i>q</i>/<i>p</i></span></dt>
 <dd><i>q</i>/<i>p</i> is the attacker's odds of finding the next block: his chance <i>q</i> divided by the chance that he does not find it, 1 &minus; <i>q</i> = <i>p</i>. The odds are also his mining speed divided by the honest nodes' mining speed (see the derivation). Example: with <i>q</i> = 0.1 and <i>p</i> = 0.9, the odds are 1 to 9. He is 9 times slower, so while the honest nodes find 9 blocks, he finds about 1. In equation (1) the same odds give his chance to ever win back one block.</dd>
 <dt><span class="tw t-b">Why "expected"</span></dt>
@@ -167,7 +167,7 @@
 <details class="der">
 <summary><h2>Derivation of <span class="tw t-b">&lambda;</span></h2></summary>
 <ol class="steps">
-<li><p><b>Name the speeds.</b> Mining speed is the average number of blocks found per unit of time, for example per hour. We need two speeds, so we use a small letter under <i>r</i> (a subscript) to tell them apart. <i>r</i> stands for rate.</p>
+<li><p><b>Name the speeds.</b> Mining speed is the average number of blocks found per unit of time, for example per hour. You need two speeds, so you use a small letter under <i>r</i> (a subscript) to tell them apart. <i>r</i> stands for rate.</p>
 <ul>
 <li><i>r<sub>h</sub></i>: the speed of the <b>h</b>onest nodes.</li>
 <li><i>r<sub>a</sub></i>: the speed of the <b>a</b>ttacker.</li>
@@ -176,7 +176,7 @@
 
 <li><p><b>Say what <i>p</i> and <i>q</i> are.</b> <i>p</i> is the chance that a block (the next one, or any one) is found by an honest node. <i>q</i> is the chance that it is found by the attacker. One of the two must find it, so <i>p</i> + <i>q</i> = 1.</p></li>
 
-<li><p><b>Get <i>p</i> and <i>q</i> from the speeds.</b> Watch for a long time <i>T</i>. The honest nodes find about <i>r<sub>h</sub></i>&middot;<i>T</i> blocks, and the attacker finds about <i>r<sub>a</sub></i>&middot;<i>T</i> blocks. So all blocks together are (<i>r<sub>h</sub></i> + <i>r<sub>a</sub></i>)&middot;<i>T</i>. The chance that a block is honest is the honest part divided by the whole. This is why we divide by the sum:</p>
+<li><p><b>Get <i>p</i> and <i>q</i> from the speeds.</b> Watch for a long time <i>T</i>. The honest nodes find about <i>r<sub>h</sub></i>&middot;<i>T</i> blocks, and the attacker finds about <i>r<sub>a</sub></i>&middot;<i>T</i> blocks. So all blocks together are (<i>r<sub>h</sub></i> + <i>r<sub>a</sub></i>)&middot;<i>T</i>. The chance that a block is honest is the honest part divided by the whole. This is why you divide by the sum:</p>
 <div class="m2">\[ p = \frac{r_h \, T}{(r_h + r_a)\, T} = \frac{r_h}{r_h + r_a} \qquad\qquad q = \frac{r_a}{r_h + r_a} \]</div>
 <p>In the example: <i>p</i> = 5.4/6 = 0.9 and <i>q</i> = 0.6/6 = 0.1. Because mining has no memory (step 6), this is exactly true for the next block too, not only on average.</p></li>
 
@@ -198,7 +198,7 @@
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
 
-<aside class="gloss">We do not know where the attacker is in the race. So for each possible point, we multiply the chance he is there by his chance to catch up with the honest chain from there.</aside>
+<aside class="gloss">No one knows where the attacker is in the race. So for each possible point, the paper multiplies the chance he is there by his chance to catch up with the honest chain from there.</aside>
 <p>To get the probability the attacker could still catch up now, we multiply the Poisson density for each amount of progress he could have made by the probability he could catch up from that point:</p>
 
 <section class="figure eqfig" id="fig-eq3" data-n="3">
@@ -231,7 +231,7 @@
 
 <dl class="why">
 <dt><span class="tw t-c">Why a sum over every <i>k</i></span></dt>
-<dd><p>In the real attack, <i>k</i> has one exact value. But nobody knows it, because he mines in secret. So the chance that we can give is a <b>weighted average</b> of the catch-up chance over every value that <i>k</i> could have. Each value counts with its own chance <i>P</i>(<i>k</i>). The weights add up to 1, so the sum is an average, even though it does not divide by anything. (A normal average is the special case where all weights are equal.)</p>
+<dd><p>In the real attack, <i>k</i> has one exact value. But nobody knows it, because he mines in secret. So the chance that you can give is a <b>weighted average</b> of the catch-up chance over every value that <i>k</i> could have. Each value counts with its own chance <i>P</i>(<i>k</i>). The weights add up to 1, so the sum is an average, even though it does not divide by anything. (A normal average is the special case where all weights are equal.)</p>
 <p>The sum goes up to infinity because <i>k</i> could be any number. Large values are very unlikely, so their terms are very small.</p>
 <p><b>Note:</b> the average of the catch-up chance is not the catch-up chance at the average <i>k</i>. With <i>q</i> = 0.1 and <i>z</i> = 6, if you put <i>k</i> = &lambda; &asymp; 0.67 into equation (1), you get 0.0000081. The sum gives 0.0002428, 30 times larger. The rare large head starts count much more than the common small ones.</p>
 <div class="exbox" data-nosym>
@@ -263,10 +263,10 @@
 <details class="der">
 <summary><h2>Derivation and a worked example</h2></summary>
 <ol class="steps">
-<li><p><b>Find what we do not know.</b> The receiver sees <i>z</i> honest blocks. He does not see the attacker's secret chain, so the attacker's progress <i>k</i> is unknown. It can be 0, 1, 2, and so on.</p></li>
+<li><p><b>Find what you do not know.</b> The recipient sees <i>z</i> honest blocks. He does not see the attacker's secret chain, so the attacker's progress <i>k</i> is unknown. It can be 0, 1, 2, and so on.</p></li>
 <li><p><b>Split into cases.</b> Make one case for each value of <i>k</i>. In each moment, exactly one case is true. So the total chance is the sum over all cases of (chance of the case) &times; (chance to succeed in that case):</p>
 <div class="m2">\[ \text{chance to catch up} = \color{#2F6FDB}{\sum_{k=0}^{\infty}} \; \color{#1F9D6B}{P(k)} \cdot P(\text{catch up} \mid k) \]</div>
-<p>The bar | means &ldquo;given that&rdquo;: <i>P</i>(catch up | <i>k</i>) is the chance to catch up when we know that he has <i>k</i> blocks.</p></li>
+<p>The bar | means &ldquo;given that&rdquo;: <i>P</i>(catch up | <i>k</i>) is the chance to catch up when you know that he has <i>k</i> blocks.</p></li>
 <li><p><b>Chance of each case.</b> From equation (2), the count is Poisson with mean &lambda;:</p>
 <div class="m2">\[ \color{#1F9D6B}{P(k) = \frac{\lambda^{k} e^{-\lambda}}{k!}} \]</div></li>
 <li><p><b>Chance to succeed in each case.</b> With <i>k</i> blocks he is <i>z</i> &minus; <i>k</i> behind. Mining has no memory, so the race from now on starts fresh, and equation (1) applies with gap <i>z</i> &minus; <i>k</i>. If he is already ahead, he has succeeded:</p>
@@ -451,7 +451,7 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 <summary><span class="when-closed">Show as a graph</span><span class="when-open">Hide the graph</span></summary>
 <div class="glegend"></div>
 <div class="gbox"><svg class="graph" role="img" aria-label="P (the chance the attacker catches up) against z (blocks waited) for each table, on a log scale. The same numbers are in the tables above."></svg><div class="gtip" hidden></div></div>
-<p class="gnote"><b>What to look for.</b> Every line falls as <i>z</i> grows: each extra block the receiver waits makes the attack less likely. The line with the larger <i>q</i> (a stronger attacker) falls more slowly, so it needs about five times as many blocks to reach the same tiny chance. The vertical scale is <button type="button" class="scale-word"><span class="v-log">logarithmic</span><span class="v-lin">linear</span></button><span class="v-log">: each gridline is ten times smaller than the one above, so a line that looks nearly straight is shrinking by the same factor at every step.</span><span class="v-lin">: each gridline is the same distance from the next, so you see the real curve, a steep fall at first and then a long flat tail close to zero.</span> The hollow dots are the paper's own values: click one, or a row in a table, to see where it sits in the other.</p>
+<p class="gnote"><b>What to look for.</b> Every line falls as <i>z</i> grows: each extra block the recipient waits makes the attack less likely. The line with the larger <i>q</i> (a stronger attacker) falls more slowly, so it needs about five times as many blocks to reach the same tiny chance. The vertical scale is <button type="button" class="scale-word"><span class="v-log">logarithmic</span><span class="v-lin">linear</span></button><span class="v-log">: each gridline is ten times smaller than the one above, so a line that looks nearly straight is shrinking by the same factor at every step.</span><span class="v-lin">: each gridline is the same distance from the next, so you see the real curve, a steep fall at first and then a long flat tail close to zero.</span> The hollow dots are the paper's own values: click one, or a row in a table, to see where it sits in the other.</p>
 </details>
 </section>
 
@@ -503,6 +503,8 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 <li><p><b>What waiting costs.</b> A block takes about 10 minutes. For <i>P</i> &lt; 0.001 an attacker with <i>q</i> = 0.10 needs 5 blocks: about 50 minutes. With <i>q</i> = 0.30 it is 24 blocks: about 4 hours.</p></li>
 <li><p><b>If you repeat it.</b> A shop with 100 payments a day would lose one about every 10 days, and a rare event is not an impossible one.</p></li>
 </ol></template>
+<template data-note="c-node"><h3><span class="kind">Comment:</span> Node and miner</h3><p>A node keeps a copy of the chain, checks every transaction and block, and follows the heaviest valid chain. A miner is a node that also tries to find new blocks. In the formulas, <i>p</i> and <i>q</i> are shares of the mining work, not of the number of nodes.</p></template>
+<template data-note="c-testnet"><h3><span class="kind">Comment:</span> Watch it live</h3><p>On this page you can see new transactions wait, then get included in a block.</p><p class="from"><a href="https://mempool.space/testnet4" target="_blank" rel="noopener">mempool.space/testnet4</a></p></template>
 <template data-note="c-corrections"><h3><span class="kind">Comment:</span> TO WRITE</h3><p class="todo">TO WRITE: the later corrections to these numbers.</p><p class="from">Sources: C. Grunspan and R. P&eacute;rez-Marco, <a href="https://arxiv.org/abs/1702.02867" target="_blank" rel="noopener">Double spend races</a> (2017; Int. J. Theor. Appl. Finance, 2018)</p></template>
 </aside>
 
