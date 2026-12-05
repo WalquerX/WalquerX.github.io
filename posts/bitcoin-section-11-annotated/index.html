@@ -34,7 +34,7 @@
 <aside class="gloss">An attacker who wins the race can only revert his own payments.</aside>
 <p>We consider the scenario of an attacker trying to generate an alternate chain faster than the honest chain. Even if this is accomplished, it does not throw the system open to arbitrary changes, such as creating value out of thin air or taking money that never belonged to the attacker. Nodes are not going to accept an invalid transaction as payment, and honest nodes will never accept a block containing them. An attacker can only try to change one of his own transactions to <a class="note-ref" href="#" data-note="double-spend">take back money he recently spent</a>.</p>
 
-<aside class="gloss">The race can be modeled by a binomial random walk</aside>
+<aside class="gloss">The race results behave like a series of biased coin flips.</aside>
 <p>The race between the honest chain and an attacker chain can be characterized as a Binomial Random Walk. The success event is the honest chain being extended by one block, increasing its lead by \(+1\), and the failure event is the attacker's chain being extended by one block, reducing the gap by \(-1\).</p>
 
 <aside class="gloss">The chance that an attacker catches up when behind is analogous to the gambler's ruin problem.</aside>
