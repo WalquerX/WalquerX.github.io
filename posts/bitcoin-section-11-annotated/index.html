@@ -25,26 +25,35 @@
 <p class="dates">Published <time datetime="2026-11-30">30 Nov 2026</time> &middot; Updated <time datetime="2026-12-05">5 Dec 2026</time></p>
 </header>
 <h2 class="sec">Some context</h2>
+<aside class="gloss">My payments kept falling out of blocks until six more blocks sat on top.</aside>
 <p>At a previous job, I wrote the Bitcoin part of a wallet. As part of that I sent many payments on <a class="note-ref" href="#" data-note="c-testnet">Testnet</a>, which is a copy of Bitcoin, but free. After a few minutes, a payment would often appear in a <a class="note-ref" href="#" data-note="c-block">block</a>, only to get pushed out and left waiting again. The first time it happened, I thought something was wrong with my program and the transaction had been rejected. I also thought it was strange that a transaction already in a block could just be kicked out to the queue. Soon I got used to waiting for six more blocks on top of the one that held my payment before calling it "done". I learned it just by experience: I saw the transaction with one block on top, checked my balance, and nothing. With two, all fine. Then I kept testing and it reverted. Only with 5 or 6 blocks on top was everything fine, so then I just waited. But that meant 45 minutes on average each time I had to test, and I tested about 10 times in a working day.</p>
 
 <p>Later, digging into it, I learned why that was normal and expected:</p>
 
+<aside class="gloss">Many computers share one history, and all are watching, so no one can change it unnoticed.</aside>
 <p>Anything digital is easy to copy. Bitcoin is a type of <a class="note-ref" href="#" data-note="c-money">special purpose</a> digital money. Being digital, it has the same problem: without a shared, trusted record, someone could spend the same coins twice. Bitcoin has no central owner, so many independent computers, which are called <a class="note-ref" href="#" data-note="c-node">nodes</a>, must agree on one history, or order of events: one chain of blocks. So no one can change it alone.</p>
 
+<aside class="gloss">The vote can be understood, imperfectly, as a clapping contest.</aside>
 <p>When there is no authority, an agreement between many is usually solved with a vote. Even Satoshi, in the Bitcoin paper, calls the answer "one-CPU-one-vote," though it is not a normal election. Since anyone can create fake digital identities for free, we can't count nodes. Instead Bitcoin counts work: the heaviest chain is the one with the most work behind it. This was for me a very tricky idea to grasp. Satoshi decided he wanted a digital coin without asking the participants their names, and without knowing how many they are. How do you make an election when you don't know who is voting, or how many voters there are?! A very helpful but incomplete analogy that helped me was: let's decide by clapping. It is a clapping election. Imagine we are in a room trying to decide something. We are many people, but we don't know how many or who we are; we only know that we are a bunch of people. Let's decide by clapping: the one who gets more claps wins the contest. Clever.</p>
 
+<aside class="gloss">Clapping costs energy; that is the work in proof of work.</aside>
 <p>And you can extend it a bit: that is why it is called proof of work. While clapping you are paying your vote with energy, or working for it, and you are kind of wasting energy to vote. But, as I said, it is a useful but imperfect analogy.</p>
 
+<aside class="gloss">Unlike clapping, luck decides each round: the first to roll a six picks the next step.</aside>
 <p>It is imperfect because the side with more claps always wins. In Bitcoin there is also luck involved: it is actually more like rolling dice until you get a six, and then you start moving. The nodes do work at the same time, but they don't mine the same block together. In each round only one wins, and that node decides the next step alone, so it is an ongoing decision.</p>
 
+<aside class="gloss">Like ants on the strongest trail, nodes follow the heaviest chain.</aside>
 <p>Ants solve a similar problem. When they are moving there is no leader, yet they agree on one path to food. Each ant follows the strongest trail and reinforces it, while weaker trails fade. Bitcoin nodes do the same with chains: each node follows the heaviest chain and works to extend it, and rival branches are dropped.</p>
 
 <p>A very good image for this would be: each node has a die and keeps rolling it. When someone rolls a six, that node has the right to choose the next step of the path, and then they start rolling again.</p>
 
+<aside class="gloss">When two chains grow side by side, nodes jump to the heavier one, and my payment fell off.</aside>
 <p>At each step all nodes should update their version of the chain of blocks. Because new blocks take time to reach all the <a class="note-ref" href="#" data-note="c-world">nodes</a>. Nodes sometimes see competing versions of history at once. When two chains grow side by side, nodes switch to the heavier one. At this point I found why my transactions were being kicked out. For a few minutes, the nodes followed a chain containing my payment; then a heavier chain without it took the lead, and they moved over. But that is just how the system works.</p>
 
+<aside class="gloss">An attacker would want to kick out his transaction on purpose.</aside>
 <p>Now suppose someone wants that switch to happen on purpose. An attacker would want to pay, receive the goods, and then build a heavier chain in secret, one that leaves out his payment. Then, when his chain is the heaviest, the nodes move to it and the payment is gone. He wins the election. Here the ants analogy stops helping. No ant gains from a false trail, but an attacker does. To solve it, every block costs real work, and a false chain costs as much as a true one.</p>
 
+<aside class="gloss">The attacker starts behind. How many blocks should the recipient wait?</aside>
 <p>And this makes the attack a race, because the attacker starts behind. The recipient of the payment waits until a few more <a class="note-ref" href="#" data-note="c-confirmations">blocks</a> are added on top of the payment before delivering the goods. The attacker's chain must catch up and pass the honest one. And then the question appears: how many blocks should the recipient wait? Just six, like I did? Section 11 of the paper answers it with a calculation.</p>
 
 <p>Below is the text of section 11 as the paper gives it. Each equation has a button that colours it and explains it, with a derivation you can open. Underlined phrases open a short note. A quiz and flashcards are at the end.</p>
