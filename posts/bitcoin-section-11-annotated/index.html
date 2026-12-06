@@ -7,12 +7,25 @@
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="stylesheet" href="../../assets/refs.css">
 <link rel="stylesheet" href="../../assets/post.css?v=6">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../../assets/paper.css?v=4">
+<link rel="stylesheet" href="../../assets/paper.css?v=5">
 <link rel="stylesheet" href="figures.css?v=8">
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script>
-<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+<link rel="preload" href="../../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- all the modules main.js imports, so the browser fetches them at once instead of one level at a time -->
+<link rel="modulepreload" href="main.js">
+<link rel="modulepreload" href="data.js">
+<link rel="modulepreload" href="model.js">
+<link rel="modulepreload" href="figures/equation.js">
+<link rel="modulepreload" href="figures/code.js">
+<link rel="modulepreload" href="figures/tables.js">
+<link rel="modulepreload" href="figures/notes.js">
+<link rel="modulepreload" href="figures/check.js">
+<link rel="modulepreload" href="figures/symbols.js">
+<link rel="modulepreload" href="figures/graph.js">
+<link rel="modulepreload" href="../../assets/lib/store.js">
+<link rel="modulepreload" href="../../assets/lib/adjust.js">
+<link rel="modulepreload" href="../../assets/lib/dom.js">
+<link rel="modulepreload" href="../../assets/lib/chart.js">
+<script defer src="../../assets/math.js"></script>
 <script src="../../assets/gloss.js"></script>
 <script src="../../assets/theme.js?v=2"></script>
 </head>
