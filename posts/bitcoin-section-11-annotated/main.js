@@ -1,4 +1,4 @@
-/* Wires the post together: one store, the figures, and the actions that text references can call. */
+/* Wires the post together: one store, the figures, and the copy buttons. */
 import {createStore} from '../../assets/lib/store.js';
 import * as equation from './figures/equation.js';
 import * as code from './figures/code.js';
@@ -29,9 +29,3 @@ document.addEventListener('click',async e=>{
   try{await navigator.clipboard.writeText(el.textContent);b.textContent='Copied'}catch{b.textContent='Select and copy'}
   setTimeout(()=>b.textContent='Copy',1600);
 });
-
-/* data-action="name:args" in a text reference calls one of these */
-window.ACTIONS={
-  note:id=>store.set({note:id}),          /* note:poisson  opens a note */
-  colour:n=>store.emit('colour',+n)       /* colour:3      shows equation 3 coloured */
-};

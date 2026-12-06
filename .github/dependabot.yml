@@ -1,0 +1,21 @@
+# Once a month, Dependabot opens a pull request when a newer version exists of
+# - the actions in .github/workflows (they are pinned to exact commits),
+# - the build tools in package.json (MathJax, esbuild; they run only in CI, never in the reader's browser).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      build-tools:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: mathjax-full   # version 4 is a different package (@mathjax/src) with a new formula font: upgrade on purpose

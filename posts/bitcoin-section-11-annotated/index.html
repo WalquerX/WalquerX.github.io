@@ -4,30 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Section 11 of the Bitcoin paper, annotated</title>
-<link rel="stylesheet" href="../../assets/site.css">
-<link rel="stylesheet" href="../../assets/refs.css">
-<link rel="stylesheet" href="../../assets/post.css?v=6">
-<link rel="stylesheet" href="../../assets/paper.css?v=5">
-<link rel="stylesheet" href="figures.css?v=8">
+<meta name="description" content="The attacker's race behind Bitcoin's double-spend risk.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="figures.css">
 <link rel="preload" href="../../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
-<!-- all the modules main.js imports, so the browser fetches them at once instead of one level at a time -->
-<link rel="modulepreload" href="main.js">
-<link rel="modulepreload" href="data.js">
-<link rel="modulepreload" href="model.js">
-<link rel="modulepreload" href="figures/equation.js">
-<link rel="modulepreload" href="figures/code.js">
-<link rel="modulepreload" href="figures/tables.js">
-<link rel="modulepreload" href="figures/notes.js">
-<link rel="modulepreload" href="figures/check.js">
-<link rel="modulepreload" href="figures/symbols.js">
-<link rel="modulepreload" href="figures/graph.js">
-<link rel="modulepreload" href="../../assets/lib/store.js">
-<link rel="modulepreload" href="../../assets/lib/adjust.js">
-<link rel="modulepreload" href="../../assets/lib/dom.js">
-<link rel="modulepreload" href="../../assets/lib/chart.js">
 <script defer src="../../assets/math.js"></script>
 <script src="../../assets/gloss.js"></script>
-<script src="../../assets/theme.js?v=2"></script>
+<script src="../../assets/theme.js"></script>
 </head>
 <body><main>
 <nav class="back"><a href="../../">&larr; All posts</a></nav>
@@ -91,7 +75,7 @@
 <dt>\(q_z\)</dt><dd>probability the attacker will ever catch up from \(z\) blocks behind</dd>
 </dl>
 
-<section class="figure eqfig" id="fig-eq1" data-n="1">
+<section class="figure eqfig" id="fig-eq1">
 <h2>Equation (1) <small>chance to ever catch up from z blocks behind</small></h2>
 <div class="eq-plain">
 <div class="eqrow"><div class="math">\[q_z =
@@ -172,7 +156,7 @@
 <aside class="gloss">The recipient waits until a few blocks weigh down his payment. He cannot see the attacker's progress, but he can guess it from an attacker's average speed.</aside>
 <p>The recipient waits until the transaction has been added to a block and \(\class{sym-z}{z}\) blocks have been linked after it. He doesn't know the exact amount of progress the attacker has made, but assuming the honest blocks took the average expected time per block, the attacker's potential progress will be a Poisson distribution with expected value:</p>
 
-<section class="figure eqfig" id="fig-eq2" data-n="2">
+<section class="figure eqfig" id="fig-eq2">
 <h2>Equation (2) <small>the attacker&#x27;s expected progress</small></h2>
 <div class="eq-plain">
 <div class="eqrow"><div class="math">\[\lambda = z \, \frac{q}{p}\]</div><span class="num">(2)</span></div>
@@ -233,7 +217,7 @@
 <aside class="gloss">No one knows where the attacker is in the race. So for each possible point, the paper multiplies the chance he is there by his chance to catch up with the honest chain from there.</aside>
 <p>To get the probability the attacker could still catch up now, we multiply the Poisson density for each amount of progress he could have made by the probability he could catch up from that point:</p>
 
-<section class="figure eqfig" id="fig-eq3" data-n="3">
+<section class="figure eqfig" id="fig-eq3">
 <h2>Equation (3) <small>chance to catch up now, as an infinite sum</small></h2>
 <div class="eq-plain">
 <div class="eqrow"><div class="math">\[\sum_{k=0}^{\infty} \frac{\lambda^{k} e^{-\lambda}}{k!} \cdot
@@ -332,7 +316,7 @@
 <aside class="gloss">The infinite sum can be rewritten as a finite sum, so a computer can calculate it exactly.</aside>
 <p>Rearranging to avoid summing the infinite tail of the distribution...</p>
 
-<section class="figure eqfig" id="fig-eq4" data-n="4">
+<section class="figure eqfig" id="fig-eq4">
 <h2>Equation (4) <small>the same chance, as a finite sum</small></h2>
 <div class="eq-plain">
 <div class="eqrow"><div class="math">\[1 - \sum_{k=0}^{z} \frac{\lambda^{k} e^{-\lambda}}{k!}
@@ -545,5 +529,4 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 </aside>
 
 <script type="module" src="main.js"></script>
-<script src="../../assets/refs.js"></script>
 </body></html>

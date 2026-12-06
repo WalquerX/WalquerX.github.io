@@ -1,29 +1,34 @@
 # Blog
 
-Plain HTML and ES modules, served by GitHub Pages. One build step, run by CI: formulas are turned into SVG before publishing.
+Plain HTML, CSS and ES modules. CI builds the published copy (formulas as SVG, minified, only the files pages use)
+and GitHub Pages serves it.
 
 ```
 index.html                       list of posts
 assets/
-  site.css                       colour tokens, base type, buttons and controls (every page)
-  paper.css                      paper look (serif, thin rules); declares the Source Serif 4 font
-  fonts/                         Source Serif 4 (woff2), served from the site, no Google Fonts request
-  math.js                        loads MathJax only when a page still has TeX (a local preview)
-  post.css                       article layer: title block, headings, prose, framed figures (every post)
-  refs.js, refs.css              text references that highlight a part of a figure
+  style.css                      the look of every page: font, colours, type, figures, controls, light/dark
+  fonts/                         Source Serif 4 (woff2), served from the site; OFL.txt is its licence
+  favicon.svg                    the browser tab icon
+  theme.js                       light/dark button (in <head>, so the page never flashes the wrong theme)
+  gloss.js                       show/hide the paragraph summaries
+  math.js                        loads MathJax only when a page still has TeX (a local preview, or data-math="live")
+  refs.js, refs.css              text references that highlight a part of a figure (only posts that use them)
   lib/
     store.js                     tiny shared store: state + events, so figures never call each other
     stats.js                     seeded random numbers, confidence interval, number formatting
     chart.js                     SVG helpers: gridlines, labels, line paths
     dom.js                       within(root): find an element by id inside a figure
+    adjust.js                    numbers the reader can drag or step (styles in style.css)
 tools/
-  build.mjs                      builds _site/: copies the site, turns TeX into SVG (CI runs it)
-.github/workflows/pages.yml      on every push to master: build, then publish to GitHub Pages
+  build.mjs                      builds _site/ (see "Publish")
+.github/
+  workflows/pages.yml            on every push to master: build, then publish to GitHub Pages
+  dependabot.yml                 monthly pull requests for newer actions and build tools
 posts/
   _template/                     copy this to start a post (the underscore keeps it off the published site)
   <slug>/
-    index.html                   prose, plus an empty <section class="figure" id="fig-..."> per figure
-    main.js                      creates the store, mounts the figures, defines the reference actions
+    index.html                   prose, plus a <section class="figure" id="fig-..."> per figure
+    main.js                      creates the store, mounts the figures
     model.js, data.js            the maths and the numbers (no DOM)
     figures.css                  styles for this post's figures only
     figures/<name>.js            one file per figure: export function mount(root, store)
@@ -52,18 +57,22 @@ python3 -m http.server -d _site
 2. Add a link to it in the root `index.html`.
 3. For each figure: add a `<section class="figure" id="fig-x">` with the elements it needs (give them ids),
    write `figures/x.js`, and add it to `FIGURES` in `main.js`.
-4. In `<head>`, keep one `<link rel="modulepreload" href="...">` per module that `main.js` imports, directly or not.
-   The browser then fetches them all at once. A missing line breaks nothing; that module just loads a little later.
+4. Write the `<meta name="description">`: one sentence. Search results and link previews show it, and the build stops without it.
+
+Rules the published site enforces (its Content-Security-Policy), so they hold in the source too:
+no inline `<script>` or `<style>`, no `onclick="..."`; code goes in a `.js` file, styles in a `.css` file.
+`style="..."` attributes are fine. Load nothing from other sites: put the file in the repository.
 
 ## Formulas
 
 Write TeX in the HTML: `\( ... \)` in a line, `\[ ... \]` on its own line, as for MathJax.
 Keep `<script defer src="../../assets/math.js"></script>` in `<head>`.
 
-- Published site: CI turns every formula into SVG, including the ones in note `<template>`s, so readers never download MathJax.
-  A TeX typo stops the publish and GitHub emails you; the live site keeps the last good version.
+- Published site: CI turns every formula into SVG, including the ones in note `<template>`s, and removes `math.js`,
+  so readers never download MathJax. A TeX typo stops the publish and GitHub emails you; the live site keeps the last good version.
 - A figure that writes new TeX while the reader uses it (for example a formula that changes with a slider):
-  put `data-math="live"` on `<html>`. That post then loads MathJax for real, and the figure calls `MathJax.typesetPromise([element])`.
+  put `data-math="live"` on `<html>`. That post then loads MathJax for real (from jsDelivr; its security policy allows that),
+  and the figure calls `MathJax.typesetPromise([element])`.
 
 `posts/_template/figures/counter.js` is the smallest example of a figure.
 
@@ -84,13 +93,22 @@ export function mount(root, store) {
 - A figure that needs data from another reads it from the store. It never imports another figure.
 - Put maths in `model.js` (plain functions, no DOM) so it can be tested and reused.
 
-## Publish with GitHub Pages
+## Publish
 
-Push to `master`. The workflow `.github/workflows/pages.yml` builds `_site/` and publishes it; after about a minute the site is at `https://walquerx.github.io/`.
-Its progress is in the repository's Actions tab.
-
+Push to `master`. The workflow `.github/workflows/pages.yml` runs `npm run build` and publishes `_site/`;
+about a minute later the site is at `https://walquerx.github.io/`. Progress is in the repository's Actions tab.
 The repository's Settings > Pages > Source must be "GitHub Actions".
-Not published: README, `tools/`, `package*.json`, and every file or folder whose name starts with `_` or `.` (so `posts/_template`).
+
+What the build (`tools/build.mjs`) does to each page (every `.html` outside folders that start with `_` or `.`):
+
+- turns the TeX into SVG;
+- publishes only the files the page uses, found from its `<link>`, `<script>`, `<img>` and `<a>` tags (and `url()` in CSS).
+  CSS and scripts are minified, and `main.js` is bundled with all its imports into one file.
+  Each file gets its content's hash in its name, so readers never get an old file with a new page. No `?v=` by hand;
+- adds the Content-Security-Policy, a canonical link and link-preview tags (from `<title>` and the description);
+- removes HTML comments.
+
+It stops with an error on a TeX error, a missing description, a link to a page that does not exist, or a missing file.
 
 ## Write a reference in the text
 

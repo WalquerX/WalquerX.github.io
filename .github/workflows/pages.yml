@@ -1,5 +1,7 @@
 # Publishes the site on every push to master: tools/build.mjs builds _site/ (formulas turned into SVG), then GitHub Pages serves it.
 # Needs Settings > Pages > Source: "GitHub Actions".
+# Actions are pinned to an exact commit (the tag is in the comment), so a moved tag cannot change what runs here.
+# Dependabot (.github/dependabot.yml) proposes updates as pull requests.
 name: Publish site
 
 on:
@@ -7,10 +9,7 @@ on:
     branches: [master]
   workflow_dispatch:          # a "Run workflow" button in the Actions tab, to republish by hand
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}                # nothing by default; each job asks only for what it needs
 
 concurrency:                  # a newer push replaces a publish that is still waiting
   group: pages
@@ -19,24 +18,31 @@ concurrency:                  # a newer push replaces a publish that is still wa
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false   # the build never pushes, so the token is not kept on disk
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: 24
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         with:
           path: _site
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write                     # publish to GitHub Pages
+      id-token: write                  # prove to Pages that this run is from this repository
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

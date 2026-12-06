@@ -1,0 +1,140 @@
+/* The look of every page: a reprint of a technical paper. White page, serif text, formulas set off by thin rules,
+   and a notes panel that opens to the right of the centred column.
+   Every page loads it first; a post adds its own figures.css after it.
+   In <head> also: the font preload (see the font section) and assets/theme.js for the light/dark button. */
+
+/* ---- font: Source Serif 4, served from assets/fonts (files from Google Fonts, SIL Open Font License, fonts/OFL.txt).
+   Split by script like Google does: the browser downloads a file only when the page uses a letter in its range.
+   The upright files are one variable font: weights 400 to 600 and the optical sizes. The italic has weight 400 only.
+   Preload the main file in <head>, so the text font starts early:
+   <link rel="preload" href="../../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin> */
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/source-serif-4-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/source-serif-4-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/source-serif-4-greek.woff2) format("woff2");
+  unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-italic-latin.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-italic-latin-ext.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-italic-greek.woff2) format("woff2");
+  unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+
+/* ---- tokens. Dark mode only when the reader picks it with the button (assets/theme.js), never from the system setting.
+   --hon / --att: the honest nodes and the attacker in charts. */
+:root{color-scheme:light;--bg:#fff;--ink:#111;--mute:#5b5f66;--rule:#dcdde0;--soft:#f4f5f7;--acc:#1d3f8f;--hl:#e6ecfb;--okbg:#e7f6ef;--nobg:#fbeceb;
+  --hon:#bdbdbd;--att:#2a2a2a;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --col:720px;--pad:max(4vw,18px);--side:360px;--shift:200px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141518;--ink:#e8e8ea;--mute:#a0a4ab;--rule:#2e3036;--soft:#1d1f24;--acc:#9db6ff;--hl:#1f2a48;--okbg:#12271e;--nobg:#2a1514;
+  --hon:#5a5a5a;--att:#e0e0e0}
+
+/* ---- base */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--serif)}
+p{margin:0 0 8px;max-width:75ch}
+a{color:inherit}
+svg{display:block}
+h2{font-size:16px;margin:28px 0 4px;font-weight:700}
+h2 small{font-weight:400;color:var(--mute);font-size:13px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* ---- one centred text column. When a note opens (body.note-open), the column slides left
+   to make room for the notes panel on its right. */
+main{position:relative;max-width:calc(var(--col) + 2*var(--pad));margin:0 auto;padding:clamp(28px,5vw,72px) var(--pad) 80px;transition:transform .25s}
+@media(min-width:1200px){body.note-open main{transform:translateX(calc(-1*var(--shift)))}}
+@media(prefers-reduced-motion:reduce){main{transition:none}}
+
+/* ---- top bar: link back to the list of posts, and the light/dark button */
+nav.back{display:flex;align-items:center;gap:12px;min-height:32px;font-family:var(--sans);font-size:14px;margin:0 0 28px}
+.theme-toggle{margin-left:auto;width:32px;height:32px;min-height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer}
+.theme-toggle:hover{color:var(--ink);background:var(--soft)}
+nav.back a{color:var(--mute);text-decoration:none}
+nav.back a:hover,nav.back a:focus-visible{color:var(--acc);text-decoration:underline}
+
+/* ---- title block */
+header.post{border-bottom:1px solid var(--rule);padding-bottom:18px;margin:0 0 28px}
+.kicker{font-size:14px;color:var(--mute);margin:0 0 6px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.byline{font-size:14px;color:var(--mute)}
+.dates{font-family:var(--sans);font-size:12.5px;color:var(--mute);margin:8px 0 0}
+
+/* ---- prose */
+main>p,main>dl{font-size:17px;line-height:1.65;max-width:none}
+main>p{margin:0 0 1.05em;text-align:justify;hyphens:auto}
+main>dl dt{color:var(--acc)}
+h2.sec{font-size:22px;font-weight:600;margin:40px 0 12px}
+@media(max-width:600px){main>p{text-align:left}}
+.mute{color:var(--mute);font-size:12px}
+.todo{background:var(--soft);border-left:3px solid var(--rule);padding:6px 10px;font-size:14px!important;color:var(--mute)}
+
+/* ---- paragraph summaries: <aside class="gloss"> just before a paragraph. An empty one is not shown.
+   1400px and more: in the left margin, beside the paragraph; hidden while a note is open (the column moves left).
+   Narrower: a small line above the paragraph. Sans, like all words that are not the paper's. */
+.gloss{font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--mute);margin:0 0 4px}
+.gloss:empty{display:none}
+@media(min-width:1400px){
+  .gloss{position:absolute;left:calc(var(--pad) - 28px - var(--gloss,190px));width:var(--gloss,190px);margin:0;padding-top:.2em;text-align:right;transition:opacity .2s}
+  body.note-open .gloss{opacity:0;visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){.gloss{transition:none}}
+/* the reader can hide them all with the button in the top bar (assets/gloss.js) */
+:root[data-gloss=off] .gloss{display:none}
+.gloss-toggle{margin-left:auto;min-height:32px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:var(--mute);font-family:var(--sans);font-size:13px;cursor:pointer}
+.gloss-toggle:hover{color:var(--ink);background:var(--soft)}
+.gloss-toggle+.theme-toggle{margin-left:0}
+
+/* ---- figures: no frame; an equation sits between two thin rules, as in a printed paper */
+section.figure{margin:26px 0 30px}
+section.figure h2{margin-top:14px}
+section.figure>h2{font-size:15px;font-weight:600;margin:0 0 8px}
+section.figure>h2 small{font-size:14px}
+section.figure.eqfig{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0 12px}
+section.figure.eqfig>h2{display:none}
+.scroll{overflow-x:auto}
+.fig svg{width:100%;height:200px;cursor:crosshair}
+.status{font-size:15px;font-weight:600;margin:10px 0 0;min-height:1.4em}
+figure.photo{margin:16px 0}.ph{height:220px;border:2px dashed var(--rule);border-radius:6px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--mute);font-size:13px}
+figcaption{font-size:12px;color:var(--mute);margin-top:6px}
+
+/* ---- controls */
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+button{font:inherit;font-size:15px;min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--acc)}
+button.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+select,input{font:inherit;font-size:15px}
+select,input[type=number]{min-height:36px;padding:0 8px;border:1px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink)}
+input[type=number]{width:6ch}
+.lab{color:var(--mute);font-size:13px;margin:14px 0 6px}
+.ctl2{display:grid;grid-template-columns:auto minmax(0,1fr) 3ch;gap:4px 10px;align-items:center;max-width:560px}
+.ctl2 label{font-size:13px;font-weight:600}.ctl2 input{height:28px;accent-color:var(--ink)}.ctl2 output{font-variant-numeric:tabular-nums}
+.chk{font-size:13px;display:flex;gap:6px;align-items:center}
+
+/* ---- adjustable numbers (assets/lib/adjust.js). At rest: the number with a dashed line under it.
+   Point at it or tap it: − and + appear on each side, without moving the text. Changed: accent colour and a ↺ button.
+   The arrows and ↺ float beside the number, so showing them never moves the text. */
+.adj{position:relative;display:inline-block;white-space:nowrap}
+.adj-v{cursor:ew-resize;border-bottom:1px dashed var(--acc);padding:0 1px;font-variant-numeric:tabular-nums;border-radius:2px}
+.adj.changed .adj-v{color:var(--acc);border-bottom-style:solid}
+.adj-dn,.adj-up{position:absolute;top:50%;transform:translateY(-50%);width:22px;height:22px;min-height:0;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--bg);color:var(--ink);
+  font:14px/1 var(--sans);display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .12s;z-index:2}
+.adj-dn{right:calc(100% + 3px)}.adj-up{left:calc(100% + 3px)}
+.adj:hover .adj-dn,.adj:hover .adj-up,.adj:focus-within .adj-dn,.adj:focus-within .adj-up,.adj.dragging .adj-dn,.adj.dragging .adj-up{opacity:1;visibility:visible}
+/* ↺ has one fixed place, past the + arrow, so it never moves away from the pointer */
+.adj-reset{display:none;position:absolute;top:50%;transform:translateY(-50%);left:calc(100% + 28px);min-height:0;padding:0 2px;border:0;background:var(--bg);color:var(--mute);font-size:.85em;line-height:1;cursor:pointer;z-index:2}
+.adj.changed .adj-reset{display:block}
+.adj-dn::before{content:"\2212"}.adj-up::before{content:"+"}.adj-reset::before{content:"\21BA"}
+.adj-reset:hover{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){.adj-dn,.adj-up{transition:none}}
+
+/* ---- the list of posts (home page) */
+ul.posts{list-style:none;margin:0;padding:0}
+ul.posts li{border-bottom:1px solid var(--rule)}
+ul.posts a{display:block;padding:22px 0;text-decoration:none;color:inherit}
+ul.posts .pk{display:block;font-family:var(--sans);font-size:13px;color:var(--mute);margin-bottom:4px}
+ul.posts .pt{display:block;font-size:24px;font-weight:600;line-height:1.2;margin-bottom:6px}
+ul.posts .pd{display:block;font-size:16px;color:var(--mute);line-height:1.5}
+ul.posts a:hover .pt,ul.posts a:focus-visible .pt{color:var(--acc);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+footer.site{font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:40px}
