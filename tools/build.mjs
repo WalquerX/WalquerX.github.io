@@ -10,6 +10,7 @@
        an old file with a new page, and no ?v= numbers are needed by hand;
    - head: a Content-Security-Policy, a canonical link and link-preview (Open Graph) tags from <title> and the description;
    - HTML comments are removed.
+   Also sitemap.xml (every page) and robots.txt (which points to it).
    The build stops with an error (and the live site keeps its last version) on: a TeX error, a missing description,
    a link to a page that does not exist, a file that does not exist. */
 import {execFileSync} from 'node:child_process';
@@ -157,4 +158,9 @@ for(const page of PAGES){
   const n=await build(page);
   console.log(page+(n?`: ${n} formulas`:''));
 }
+/* for search engines: every page's address, and where that list is */
+const address=page=>SITE+'/'+(dirname(page)==='.'?'':dirname(page)+'/');
+writeFileSync(join(OUT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  +PAGES.map(p=>`<url><loc>${address(p)}</loc></url>\n`).join('')+'</urlset>\n');
+writeFileSync(join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`built ${OUT}/: ${PAGES.length} pages, ${done.size} other files`);

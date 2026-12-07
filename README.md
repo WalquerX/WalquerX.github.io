@@ -108,6 +108,8 @@ What the build (`tools/build.mjs`) does to each page (every `.html` outside fold
 - adds the Content-Security-Policy, a canonical link and link-preview tags (from `<title>` and the description);
 - removes HTML comments.
 
+It also writes `sitemap.xml` (every page) and `robots.txt` for search engines.
+
 It stops with an error on a TeX error, a missing description, a link to a page that does not exist, or a missing file.
 
 ## Write a reference in the text
