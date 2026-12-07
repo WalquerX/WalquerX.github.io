@@ -35,12 +35,13 @@ const OUT='_site';
 const TARGET='es2020';                               /* JavaScript the published files may use: every browser since 2020 */
 /* Content-Security-Policy: the browser refuses anything not listed. No inline <script>, <style> or onclick="...":
    put code in a .js file and styles in a .css file. style="..." attributes are allowed (MathJax and the figures set them).
+   connect-src 'self': a page may fetch files from this site (data for a figure), nothing from elsewhere.
    A page with <html data-math="live"> also allows MathJax from jsDelivr and the <style> it adds. */
 const CSP=live=>[
   "default-src 'none'",
   live?"script-src 'self' https://cdn.jsdelivr.net":"script-src 'self'",
   live?"style-src 'self' 'unsafe-inline'":"style-src 'self'","style-src-attr 'unsafe-inline'",
-  "font-src 'self'","img-src 'self'","connect-src 'none'","base-uri 'none'","form-action 'none'"
+  "font-src 'self'","img-src 'self'","connect-src 'self'","base-uri 'none'","form-action 'none'"
 ].join('; ');
 
 const adaptor=liteAdaptor();
