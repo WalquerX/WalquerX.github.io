@@ -48,10 +48,14 @@ main{position:relative;max-width:calc(var(--col) + 2*var(--pad));margin:0 auto;p
 
 /* ---- top bar: link back to the list of posts, and the light/dark button */
 nav.back{display:flex;align-items:center;gap:12px;min-height:32px;font-family:var(--sans);font-size:14px;margin:0 0 28px}
+nav.back>*{white-space:nowrap}
 .theme-toggle{margin-left:auto;width:32px;height:32px;min-height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer}
 .theme-toggle:hover{color:var(--ink);background:var(--soft)}
 nav.back a{color:var(--mute);text-decoration:none}
 nav.back a:hover,nav.back a:focus-visible{color:var(--acc);text-decoration:underline}
+/* the link to the same page in the other language (added by the build, see assets/lang.js); the buttons follow it on the right */
+.lang-switch{margin-left:auto}
+.lang-switch~.gloss-toggle,.lang-switch~.theme-toggle{margin-left:0}
 
 /* ---- title block */
 header.post{border-bottom:1px solid var(--rule);padding-bottom:18px;margin:0 0 28px}

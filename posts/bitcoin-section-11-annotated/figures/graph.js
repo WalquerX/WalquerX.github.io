@@ -17,7 +17,7 @@ const visible=P=>lin||P>=10**LMIN;                            /* on a log scale,
 const fmt=P=>P>=1e-7?P.toFixed(7):'< 0.0000001';
 const T=(x,y,s,o)=>text(x,y,s,{size:13,...o});   /* the shared text helper, a little larger than its default */
 
-export function mount(root,store){
+export function mount(root,store,{UI:{graph:G}}){
   const svg=root.querySelector('svg.graph'),tip=root.querySelector('.gtip'),legend=root.querySelector('.glegend');
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
 
@@ -26,7 +26,7 @@ export function mount(root,store){
     const {rq,sel,scale}=store.get();
     const picked=sel?samePoint(sel.t,sel.z):[];   /* all the results at the selected point */
     lin=scale==='linear';root.dataset.scale=scale;
-    const tip2=`Click to switch to the ${lin?'logarithmic':'linear'} scale`;   /* hover text, on the axis label and on the word in the note */
+    const tip2=G.scaleTip(lin);   /* hover text, on the axis label and on the word in the note */
     scaleWord.title=tip2;
     let g='';
     const ticks=lin?[0,0.2,0.4,0.6,0.8,1].map(v=>[v,v.toFixed(1)])      /* linear: 0, 0.2 ... 1 */
@@ -34,8 +34,8 @@ export function mount(root,store){
     for(const[v,label]of ticks)
       g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" style="stroke:var(--rule)"/>`+T(m.l-8,sy(v)+4,label,{anchor:'end'});
     for(let z=0;z<=ZMAX;z+=10)g+=T(sx(z),H-m.b+20,z,{anchor:'middle'});
-    g+=T((m.l+W-m.r)/2,H-8,'<tspan font-style="italic">z</tspan>: blocks the receiver waits',{anchor:'middle',fill:'var(--ink)'});
-    g+=`<text transform="translate(16 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" style="fill:var(--ink)"><title>${tip2}</title><tspan font-style="italic">P</tspan>: chance the attacker catches up · <tspan class="scale-toggle" text-decoration="underline" style="cursor:pointer">${lin?'linear':'logarithmic'} scale</tspan></text>`;
+    g+=T((m.l+W-m.r)/2,H-8,G.xAxis,{anchor:'middle',fill:'var(--ink)'});
+    g+=`<text transform="translate(16 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" style="fill:var(--ink)"><title>${tip2}</title>${G.yAxis} · <tspan class="scale-toggle" text-decoration="underline" style="cursor:pointer">${G.scale(lin)}</tspan></text>`;
     PAPER.forEach(([q0,rows],i)=>{
       const q=rq[i],pts=[];
       for(let z=0;z<=ZMAX;z++){const P=attackerP(q,z);if(!visible(P))break;pts.push([z,P])}
@@ -52,8 +52,8 @@ export function mount(root,store){
     });
     g+=`<line class="gx" y1="${m.t}" y2="${H-m.b}" style="stroke:var(--mute)" visibility="hidden"/><rect class="ghit" x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent"/>`;
     svg.innerHTML=g;
-    legend.innerHTML=PAPER.map((_,i)=>`<span><i class="sw" style="background:var(--s${i+1})"></i><i>q</i> = ${+rq[i].toFixed(2)}: the attacker has ${Math.round(rq[i]*100)}% of the hash power</span>`).join('')
-      +`<span><i class="dot"></i>the paper's values (click one to find its table row)</span>`;
+    legend.innerHTML=PAPER.map((_,i)=>`<span><i class="sw" style="background:var(--s${i+1})"></i><i>q</i> = ${+rq[i].toFixed(2)}: ${G.legend(Math.round(rq[i]*100))}</span>`).join('')
+      +`<span><i class="dot"></i>${G.paperDots}</span>`;
   };
 
   /* pointing: a vertical line at the nearest z, and the values there */

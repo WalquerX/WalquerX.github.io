@@ -10,6 +10,7 @@ assets/
   fonts/                         Source Serif 4 (woff2), served from the site; OFL.txt is its licence
   favicon.svg                    the browser tab icon
   theme.js                       light/dark button (in <head>, so the page never flashes the wrong theme)
+  lang.js                        remembers the reader's language; moves to the chosen version of a page
   gloss.js                       show/hide the paragraph summaries
   math.js                        loads MathJax only when a page still has TeX (a local preview, or data-math="live")
   refs.js, refs.css              text references that highlight a part of a figure (only posts that use them)
@@ -28,10 +29,11 @@ posts/
   _template/                     copy this to start a post (the underscore keeps it off the published site)
   <slug>/
     index.html                   prose, plus a <section class="figure" id="fig-..."> per figure
-    main.js                      creates the store, mounts the figures
+    main.js                      creates the store, mounts the figures (a translated post: see "Spanish version")
     model.js, data.js            the maths and the numbers (no DOM)
     figures.css                  styles for this post's figures only
     figures/<name>.js            one file per figure: export function mount(root, store)
+es/                              the Spanish versions, at the same paths: es/index.html, es/posts/<slug>/index.html
 ```
 
 ## Preview
@@ -92,6 +94,25 @@ export function mount(root, store) {
 - **Events** (`store.emit`, `store.on`): requests and one-off things, such as "recount with these settings" or "show this race".
 - A figure that needs data from another reads it from the store. It never imports another figure.
 - Put maths in `model.js` (plain functions, no DOM) so it can be tested and reused.
+
+## Spanish version
+
+Write the post in English first. When it is stable, add its Spanish version at the same path under `es/`:
+`es/posts/<slug>/index.html` for `posts/<slug>/index.html`, with `<html lang="es">`, and a line for it in `es/index.html`
+(a post that has no Spanish version yet is listed there with its English link, marked "en inglés").
+
+- Only the HTML is copied. The Spanish page uses the English post's files: `../../../posts/<slug>/figures.css`
+  and `../../../posts/<slug>/main.es.js`.
+- Words inside the figures (buttons, labels, quiz, tooltips) live in `text.en.js` and `text.es.js`, with the same names.
+  `main.js` and `main.es.js` each pass their language to `app.js`: `start(text)`, and every figure gets it as
+  a third argument, `mount(root, store, text)`. A post without a Spanish version can keep the words in its figures.
+- The build links the two versions to each other (a link in the top bar, `hreflang` for search engines) only when both exist.
+  The reader's choice is remembered: after clicking it, pages open in that language when they have it.
+- The build stops if the two versions differ in structure: figures (`section.figure` ids), notes and note links,
+  summaries (`aside.gloss`), sections (`h2.sec`) or the number of formulas. So a figure or note added in English
+  must be added in Spanish too, before publishing. The words themselves are not checked.
+- Numbers keep the decimal point (0.1), as in the paper's tables and the code.
+- `assets/theme.js` and `assets/gloss.js` take their button words from `<html lang>`.
 
 ## Publish
 

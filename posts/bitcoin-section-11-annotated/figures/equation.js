@@ -4,11 +4,11 @@
 const RGB={a:'214,69,61',b:'31,157,107',c:'47,111,219',d:'138,79,209',e:'201,138,0',f:'14,143,166'};
 const NS='http://www.w3.org/2000/svg';
 
-export function mount(root,store){
+export function mount(root,store,{UI}){
   const plain=root.querySelector('.eq-plain'),cz=root.querySelector('.cz'),tog=root.querySelector('.eq-toggle');
   const show=on=>{
     cz.hidden=!on;plain.hidden=on;tog.setAttribute('aria-pressed',String(on));
-    tog.textContent=on?'Show the plain equation':'Colour this equation and explain it';
+    tog.textContent=on?UI.colourOff:UI.colourOn;
   };
   tog.onclick=()=>show(cz.hidden);
 

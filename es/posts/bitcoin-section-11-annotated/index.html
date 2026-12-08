@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La sección 11 del artículo de Bitcoin, anotada</title>
+<meta name="description" content="La carrera del atacante detrás del riesgo de doble gasto en Bitcoin.">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/style.css">
+<link rel="stylesheet" href="../../../posts/bitcoin-section-11-annotated/figures.css">
+<link rel="preload" href="../../../assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script defer src="../../../assets/math.js"></script>
+<script src="../../../assets/gloss.js"></script>
+<script src="../../../assets/theme.js"></script>
+<script src="../../../assets/lang.js"></script>
+</head>
+<body><main>
+<nav class="back"><a href="../../">&larr; Entradas</a></nav>
+<header class="post">
+<p class="kicker">Artículo anotado</p>
+<h1>La sección 11 del artículo de Bitcoin, anotada</h1>
+<p class="byline">El texto citado es la sección 11 de Satoshi Nakamoto, <a href="https://bitcoin.org/bitcoin.pdf">Bitcoin: A Peer-to-Peer Electronic Cash System</a> (2008), en traducción propia</p>
+<p class="dates">Publicado el <time datetime="2026-11-30">30 nov 2026</time> &middot; Actualizado el <time datetime="2026-12-05">5 dic 2026</time> &middot; Traducido el <time datetime="2026-12-08">8 dic 2026</time></p>
+</header>
+<h2 class="sec">Un poco de contexto</h2>
+<aside class="gloss">Mis pagos se caían de los bloques hasta que otros seis bloques se apilaban encima.</aside>
+<p>En un trabajo anterior, escribí la parte de Bitcoin de una billetera. Como parte de eso envié muchos pagos en <a class="note-ref" href="#" data-note="c-testnet">Testnet</a>, que es una copia de Bitcoin, pero gratis. Después de unos minutos, un pago solía aparecer en un <a class="note-ref" href="#" data-note="c-block">bloque</a>, solo para ser expulsado y quedar esperando otra vez. La primera vez que pasó, pensé que algo andaba mal con mi programa y que la transacción había sido rechazada. También me pareció raro que una transacción que ya estaba en un bloque pudiera ser devuelta a la cola así sin más. Pronto me acostumbré a esperar seis bloques más encima del que tenía mi pago antes de darlo por "hecho". Lo aprendí solo por experiencia: veía la transacción con un bloque encima, revisaba mi saldo, y nada. Con dos, todo bien. Luego seguía probando y se revertía. Solo con 5 o 6 bloques encima todo estaba bien, así que entonces simplemente esperaba. Pero eso significaba 45 minutos en promedio cada vez que tenía que probar, y probaba unas 10 veces en un día de trabajo.</p>
+
+<p>Más tarde, investigando, aprendí por qué eso era normal y esperable:</p>
+
+<aside class="gloss">Muchas computadoras comparten una sola historia, y todas están mirando, así que nadie puede cambiarla sin que se note.</aside>
+<p>Todo lo digital es fácil de copiar. Bitcoin es un tipo de dinero digital de <a class="note-ref" href="#" data-note="c-money">propósito específico</a>. Al ser digital, tiene el mismo problema: sin un registro compartido y confiable, alguien podría gastar las mismas monedas dos veces. Bitcoin no tiene un dueño central, así que muchas computadoras independientes, llamadas <a class="note-ref" href="#" data-note="c-node">nodos</a>, deben ponerse de acuerdo en una sola historia, u orden de los hechos: una sola cadena de bloques. Así nadie puede cambiarla solo.</p>
+
+<aside class="gloss">La votación puede entenderse, de forma imperfecta, como un concurso de aplausos.</aside>
+<p>Cuando no hay una autoridad, un acuerdo entre muchos suele resolverse con una votación. Incluso Satoshi, en el artículo de Bitcoin, llama a la respuesta "una CPU, un voto", aunque no es una elección normal. Como cualquiera puede crear identidades digitales falsas gratis, no podemos contar nodos. En cambio, Bitcoin cuenta trabajo: la cadena más pesada es la que tiene más trabajo detrás. Para mí fue una idea muy difícil de captar. Satoshi decidió que quería una moneda digital sin preguntarles su nombre a los participantes, y sin saber cuántos son. ¿¡Cómo haces una elección cuando no sabes quién vota, ni cuántos votantes hay!? Una analogía muy útil, aunque incompleta, que me ayudó fue: decidamos aplaudiendo. Es una elección por aplausos. Imagina que estamos en una sala tratando de decidir algo. Somos mucha gente, pero no sabemos cuántos ni quiénes somos; solo sabemos que somos un montón de personas. Decidamos aplaudiendo: quien reciba más aplausos gana el concurso. Ingenioso.</p>
+
+<aside class="gloss">Aplaudir cuesta energía; ese es el trabajo de la prueba de trabajo.</aside>
+<p>Y se puede extender un poco: por eso se llama prueba de trabajo. Al aplaudir estás pagando tu voto con energía, o trabajando por él, y de alguna forma estás gastando energía para votar. Pero, como dije, es una analogía útil pero imperfecta.</p>
+
+<aside class="gloss">A diferencia del aplauso, en cada ronda decide la suerte: el primero que saca un seis elige el siguiente paso.</aside>
+<p>Es imperfecta porque el lado con más aplausos siempre gana. En Bitcoin también interviene la suerte: en realidad se parece más a tirar dados hasta sacar un seis, y entonces empiezas a moverte. Los nodos trabajan al mismo tiempo, pero no minan el mismo bloque juntos. En cada ronda solo uno gana, y ese nodo decide el siguiente paso solo, así que es una decisión continua.</p>
+
+<aside class="gloss">Como hormigas en el rastro más fuerte, los nodos siguen la cadena más pesada.</aside>
+<p>Las hormigas resuelven un problema parecido. Cuando se mueven no hay líder, y aun así se ponen de acuerdo en un solo camino hacia la comida. Cada hormiga sigue el rastro más fuerte y lo refuerza, mientras los rastros más débiles se desvanecen. Los nodos de Bitcoin hacen lo mismo con las cadenas: cada nodo sigue la cadena más pesada y trabaja para extenderla, y las ramas rivales se abandonan.</p>
+
+<p>Una muy buena imagen para esto sería: cada nodo tiene un dado y lo tira una y otra vez. Cuando alguien saca un seis, ese nodo tiene el derecho de elegir el siguiente paso del camino, y luego todos vuelven a tirar.</p>
+
+<aside class="gloss">Cuando dos cadenas crecen lado a lado, los nodos saltan a la más pesada, y mi pago se cayó.</aside>
+<p>En cada paso todos los nodos deberían actualizar su versión de la cadena de bloques. Los bloques nuevos tardan en llegar a todos los <a class="note-ref" href="#" data-note="c-world">nodos</a>, así que a veces ven versiones de la historia que compiten entre sí. Cuando dos cadenas crecen lado a lado, los nodos se cambian a la más pesada. En este punto encontré por qué mis transacciones eran expulsadas. Durante unos minutos, los nodos siguieron una cadena que contenía mi pago; luego una cadena más pesada sin él tomó la delantera, y se pasaron a ella. Pero así es como funciona el sistema.</p>
+
+<aside class="gloss">Un atacante querría expulsar su transacción a propósito.</aside>
+<p>Ahora supón que alguien quiere que ese cambio ocurra a propósito. Un atacante querría pagar, recibir la mercancía, y luego construir en secreto una cadena más pesada, una que deje fuera su pago. Entonces, cuando su cadena sea la más pesada, los nodos se pasan a ella y el pago desaparece. Gana la elección. Aquí la analogía de las hormigas deja de ayudar. Ninguna hormiga gana nada con un rastro falso, pero un atacante sí. Para resolverlo, cada bloque cuesta trabajo real, y una cadena falsa cuesta tanto como una verdadera.</p>
+
+<aside class="gloss">El atacante empieza atrás. ¿Cuántos bloques debe esperar el receptor?</aside>
+<p>Y esto convierte el ataque en una carrera, porque el atacante empieza atrás. El receptor del pago espera a que se añadan unos cuantos <a class="note-ref" href="#" data-note="c-confirmations">bloques</a> más encima del pago antes de entregar la mercancía. La cadena del atacante debe alcanzar a la honesta y pasarla. Y entonces aparece la pregunta: ¿cuántos bloques debe esperar el receptor? ¿Solo seis, como hice yo? La sección 11 del artículo la responde con un cálculo.</p>
+
+<p class="dates">Abajo está el texto de la sección 11 tal como lo da el artículo. Cada ecuación tiene un botón que la colorea y la explica, con una deducción que puedes abrir. Las frases subrayadas abren una nota breve. Al final hay un cuestionario y tarjetas de repaso.</p>
+
+<h2 class="sec">11. Cálculos</h2>
+
+
+<aside class="gloss">Un atacante que gana la carrera solo puede revertir sus propios pagos.</aside>
+<p>Consideramos el escenario de un atacante que intenta generar una cadena alternativa más rápido que la cadena honesta. Aunque lo logre, eso no deja al sistema expuesto a cambios arbitrarios, como crear valor de la nada o tomar dinero que nunca perteneció al atacante. Los nodos no van a aceptar una transacción inválida como pago, y los nodos honestos nunca aceptarán un bloque que las contenga. Un atacante solo puede intentar cambiar una de sus propias transacciones para <a class="note-ref" href="#" data-note="double-spend">recuperar dinero que gastó hace poco</a>.</p>
+
+<aside class="gloss">Los resultados de la carrera se comportan como una serie de lanzamientos de una moneda cargada.</aside>
+<p>La carrera entre la cadena honesta y la cadena de un atacante puede caracterizarse como un paseo aleatorio binomial. El evento de éxito es que la cadena honesta se extienda en un bloque, aumentando su ventaja en \(+1\), y el evento de fracaso es que la cadena del atacante se extienda en un bloque, reduciendo la brecha en \(-1\).</p>
+
+<aside class="gloss">La probabilidad de que un atacante que va atrás alcance la cadena es análoga al problema de la ruina del jugador.</aside>
+<p>La probabilidad de que un atacante alcance la cadena desde un déficit dado es análoga al problema de la ruina del jugador. Supón que un jugador con crédito ilimitado empieza con un déficit y juega potencialmente un número infinito de rondas para tratar de quedar a mano. Podemos calcular la probabilidad de que alguna vez quede a mano, o de que un atacante alguna vez alcance la cadena honesta, de la siguiente manera <a class="note-ref" href="#" data-note="ref-8">[8]</a>:</p>
+
+<dl>
+<dt>\(p\)</dt><dd>probabilidad de que un nodo honesto encuentre el siguiente bloque</dd>
+<dt>\(q\)</dt><dd>probabilidad de que el atacante encuentre el siguiente bloque</dd>
+<dt>\(q_z\)</dt><dd>probabilidad de que el atacante alcance alguna vez la cadena desde \(z\) bloques atrás</dd>
+</dl>
+
+<section class="figure eqfig" id="fig-eq1">
+<h2>Ecuación (1) <small>probabilidad de alcanzar alguna vez desde z bloques atrás</small></h2>
+<div class="eq-plain">
+<div class="eqrow"><div class="math">\[q_z =
+\begin{cases}
+1 &amp; \text{si } p \le q \\
+\left( \dfrac{q}{p} \right)^{z} &amp; \text{si } p &gt; q
+\end{cases}\]</div><span class="num">(1)</span></div>
+<details class="src"><summary>Código LaTeX</summary><div class="tex"><button type="button" data-copy="tex-1">Copiar</button><pre id="tex-1">q_z =
+\begin{cases}
+1 &amp; \text{si } p \le q \\
+\left( \dfrac{q}{p} \right)^{z} &amp; \text{si } p &gt; q
+\end{cases}</pre></div></details>
+</div>
+<div class="cz" hidden>
+<p class="lead">La <span class="tw t-a">probabilidad de que el atacante alcance alguna vez la cadena desde <i>z</i> bloques atrás</span> es <span class="tw t-b">certeza</span> si <span class="tw t-c">él encuentra bloques al menos tan seguido como los nodos honestos</span>. Si <span class="tw t-f">los nodos honestos son más rápidos</span>, la probabilidad total es <span class="tw t-d">su probabilidad de recuperar alguna vez un bloque</span>, <span class="tw t-e">una vez por cada bloque que va atrás</span>, todas multiplicadas entre sí.</p>
+
+<div class="eqrow"><div class="math">\[
+\class{t-a}{\color{#D6453D}{q_z}} =
+\begin{cases}
+\class{t-b}{\color{#1F9D6B}{1}} & \text{si } \class{t-c}{\color{#2F6FDB}{p \le q}} \\
+\class{t-d}{\color{#8A4FD1}{\left( \dfrac{q}{p} \right)}}^{\class{t-e}{\color{#C98A00}{z}}} & \text{si } \class{t-f}{\color{#0E8FA6}{p > q}}
+\end{cases}
+\]</div><span class="num">(1)</span></div>
+
+<p class="where">donde <i>p</i> es la probabilidad de que un <a class="note-ref" href="#" data-note="c-node">nodo honesto</a> encuentre el siguiente bloque, y <i>q</i> es la probabilidad de que el atacante encuentre el siguiente bloque (<i>p</i> + <i>q</i> = 1).</p>
+
+<dl class="why">
+<dt><span class="tw t-d">Por qué <i>q</i>/<i>p</i></span></dt>
+<dd>Cada bloque nuevo cambia la brecha en uno. Con probabilidad <i>q</i> lo encuentra el atacante, y la brecha se achica en un bloque. Con probabilidad <i>p</i> lo encuentra un nodo honesto, y la brecha crece en un bloque. Cuando <i>p</i> &gt; <i>q</i>, la brecha tiende a crecer, así que puede no lograr cerrar ni un solo bloque, nunca. La probabilidad de que alguna vez cierre un bloque es <span class="tw t-d"><i>q</i>/<i>p</i></span>, que es menor que 1. Abre la deducción de abajo para ver por qué.</dd>
+<dt><span class="tw t-e">Por qué la potencia <i>z</i></span></dt>
+<dd>Para cerrar <i>z</i> bloques primero debe cerrar uno, luego el siguiente, y así sucesivamente. Cada paso es otra vez el mismo problema, así que las probabilidades se multiplican: <i>q</i>/<i>p</i> &times; <i>q</i>/<i>p</i> &times; &hellip;, <i>z</i> veces. Por eso la probabilidad cae exponencialmente con <i>z</i>. Ejemplo: con <i>q</i> = 0.1 y <i>p</i> = 0.9, un bloque da 1/9 &asymp; 0.11, y <i>z</i> = 6 bloques dan (1/9)<sup>6</sup> &asymp; 0.0000019.</dd>
+<dt><span class="tw t-b">Por qué 1</span></dt>
+<dd>Si <span class="tw t-c">es al menos igual de rápido</span>, nada aleja la brecha de él. Con tiempo ilimitado, alcanza la cadena honesta con certeza.</dd>
+</dl>
+
+<details class="der">
+<summary><h2>Deducción de <span class="tw t-d"><i>q</i>/<i>p</i></span></h2></summary>
+<p>Sea <span class="tw t-d"><i>x</i></span> la probabilidad de que el atacante cierre alguna vez una brecha de un bloque. Mira solo el siguiente bloque.</p>
+<ol>
+<li>Con probabilidad <i>q</i>, lo encuentra el atacante. La brecha se cierra. Listo.</li>
+<li>Con probabilidad <i>p</i>, lo encuentra un nodo honesto. Ahora la brecha es de dos bloques. Para cerrar dos bloques, debe cerrar un bloque (probabilidad <span class="tw t-d"><i>x</i></span>) y luego un bloque más (probabilidad <span class="tw t-d"><i>x</i></span> otra vez, porque es el mismo problema). Así que la probabilidad es <span class="tw t-d"><i>x</i></span>&sup2;.</li>
+</ol>
+<p>Ahora junta los dos casos. Para cada caso, multiplica la probabilidad de que el caso ocurra por la probabilidad de que cierre la brecha en ese caso. Luego suma los dos resultados.</p>
+<table class="cases">
+<thead><tr><th>Caso</th><th>Probabilidad del caso</th><th>Probabilidad de cerrar la brecha después</th><th>Producto</th></tr></thead>
+<tbody>
+<tr><td>El atacante encuentra el bloque</td><td><i>q</i></td><td>1 (la brecha ya está cerrada)</td><td><i>q</i> &times; 1</td></tr>
+<tr><td>Un nodo honesto encuentra el bloque</td><td><i>p</i></td><td><span class="tw t-d"><i>x</i></span>&sup2; (ahora hay dos bloques por cerrar)</td><td><i>p</i> &times; <span class="tw t-d"><i>x</i></span>&sup2;</td></tr>
+</tbody></table>
+<p>Los dos casos son los únicos posibles, y solo uno de ellos puede ocurrir. Así que la probabilidad total <span class="tw t-d"><i>x</i></span> es la suma de los dos productos:</p>
+<div class="m2">\[ \color{#8A4FD1}{x} = q \cdot 1 + p \cdot \color{#8A4FD1}{x}^2 = q + p\,\color{#8A4FD1}{x}^2 \]</div>
+<p>Escríbela como una ecuación cuadrática y resuélvela:</p>
+<div class="m2">\[ p\,x^2 - x + q = 0 \qquad\Rightarrow\qquad x = \frac{1 \pm \sqrt{1 - 4pq}}{2p} \]</div>
+<p>Usa <i>p</i> + <i>q</i> = 1. Entonces 1 &minus; 4<i>pq</i> = (<i>p</i> + <i>q</i>)&sup2; &minus; 4<i>pq</i> = (<i>p</i> &minus; <i>q</i>)&sup2;, así que la raíz cuadrada es |<i>p</i> &minus; <i>q</i>|. Las dos raíces son:</p>
+<div class="m2">\[ x = \frac{1 + (p-q)}{2p} = \frac{2p}{2p} = 1 \qquad\text{y}\qquad x = \frac{1 - (p-q)}{2p} = \frac{2q}{2p} = \color{#8A4FD1}{\frac{q}{p}} \]</div>
+<p>¿Cuál raíz es la respuesta?</p>
+<ul>
+<li>Si <span class="tw t-f"><i>p</i> &gt; <i>q</i></span>, la respuesta es <span class="tw t-d"><i>q</i>/<i>p</i></span>. La brecha tiende a crecer, así que alcanzar no puede ser seguro, y la raíz 1 es incorrecta. (La regla exacta: la probabilidad es la menor raíz no negativa).</li>
+<li>Si <span class="tw t-c"><i>p</i> &le; <i>q</i></span>, entonces <i>q</i>/<i>p</i> &ge; 1, y una probabilidad no puede ser mayor que 1. La respuesta es <span class="tw t-b">1</span>. Esta es la primera línea de la ecuación (1).</li>
+</ul>
+<p>Para una brecha de <span class="tw t-e"><i>z</i></span> bloques, debe cerrar un bloque <span class="tw t-e"><i>z</i></span> veces seguidas. Cada vez es el mismo problema, así que las probabilidades se multiplican: <span class="tw t-a"><i>q<sub>z</sub></i></span> = (<span class="tw t-d"><i>q</i>/<i>p</i></span>)<sup><span class="tw t-e"><i>z</i></span></sup>.</p>
+</details>
+
+<p class="hint">Señala o toca una frase coloreada o una parte de la fórmula para ver la relación.</p>
+</div>
+<div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colorear esta ecuación y explicarla</button></div>
+</section>
+
+<aside class="gloss">Cuando el lado honesto tiene la mayoría, la probabilidad del atacante se encoge rápido si no encuentra suficientes bloques al principio.</aside>
+<p>Dada nuestra suposición de que \(\class{sym-p}{p} &gt; \class{sym-q}{q}\), la probabilidad cae exponencialmente a medida que aumenta el número de bloques que el atacante tiene que alcanzar. Con las probabilidades en su contra, si no da un golpe de suerte temprano, sus posibilidades se vuelven ínfimas a medida que se queda más atrás.</p>
+
+<aside class="gloss">¿Cuánto debe esperar el receptor para confiar en un pago? El atacante paga primero, luego intenta reemplazar ese pago por uno a sí mismo, con la esperanza de que el receptor se dé cuenta demasiado tarde.</aside>
+<p>Ahora consideramos cuánto tiempo necesita esperar el receptor de una transacción nueva antes de estar suficientemente seguro de que el remitente no puede cambiar la transacción. Suponemos que el remitente es un atacante que quiere hacer creer al receptor que le pagó durante un tiempo, y luego cambiarla para pagarse a sí mismo después de que haya pasado algo de tiempo. El receptor será alertado cuando eso ocurra, pero el remitente espera que sea demasiado tarde.</p>
+
+<aside class="gloss">El receptor crea un par de claves nuevo justo antes de firmar, así el atacante no puede tomar ventaja por adelantado.</aside>
+<p>El receptor genera un par de claves nuevo y le da la clave pública al remitente poco antes de firmar. Esto impide que el remitente prepare una cadena de bloques por adelantado, trabajando en ella continuamente hasta que tenga la suerte de ir lo bastante adelante, y ejecutando la transacción en ese momento. Una vez enviada la transacción, el remitente deshonesto empieza a trabajar en secreto en una cadena paralela que contiene una versión alternativa de su transacción.</p>
+
+<aside class="gloss">El receptor espera hasta que unos cuantos bloques pesen sobre su pago. No puede ver el avance del atacante, pero puede estimarlo con la velocidad promedio de un atacante.</aside>
+<p>El receptor espera hasta que la transacción haya sido añadida a un bloque y se hayan enlazado \(\class{sym-z}{z}\) bloques después de ella. No sabe exactamente cuánto ha avanzado el atacante, pero suponiendo que los bloques honestos tardaron el tiempo promedio esperado por bloque, el avance potencial del atacante será una distribución de Poisson con valor esperado:</p>
+
+<section class="figure eqfig" id="fig-eq2">
+<h2>Ecuación (2) <small>el avance esperado del atacante</small></h2>
+<div class="eq-plain">
+<div class="eqrow"><div class="math">\[\lambda = z \, \frac{q}{p}\]</div><span class="num">(2)</span></div>
+<details class="src"><summary>Código LaTeX</summary><div class="tex"><button type="button" data-copy="tex-2">Copiar</button><pre id="tex-2">\lambda = z \, \frac{q}{p}</pre></div></details>
+</div>
+<div class="cz" hidden>
+<p class="lead">El <span class="tw t-b">número de bloques que se espera que el atacante haya encontrado hasta ahora</span> es <span class="tw t-e">el número de bloques que han encontrado los nodos honestos</span>, por <span class="tw t-d">sus probabilidades a favor de encontrar el siguiente bloque</span>.</p>
+
+<div class="eqrow"><div class="math">\[
+\class{t-b}{\color{#1F9D6B}{\lambda}} = \class{t-e}{\color{#C98A00}{z}} \, \class{t-d}{\color{#8A4FD1}{\frac{q}{p}}}
+\]</div><span class="num">(2)</span></div>
+
+<p class="where">donde <i>z</i> es el número de bloques añadidos después de la transacción, <i>p</i> es la probabilidad de que un nodo honesto encuentre el siguiente bloque, y <i>q</i> es la probabilidad de que lo encuentre el atacante (<i>p</i> + <i>q</i> = 1).</p>
+
+<dl class="why">
+<dt><span class="tw t-e">Por qué <i>z</i></span></dt>
+<dd>El receptor espera hasta que se añadan <i>z</i> bloques después de su transacción. El artículo supone que cada bloque honesto tardó el tiempo promedio. Así que el tiempo que pasó es el tiempo que los nodos honestos necesitan, en promedio, para encontrar <i>z</i> bloques.</dd>
+<dt><span class="tw t-d">Por qué <i>q</i>/<i>p</i></span></dt>
+<dd><i>q</i>/<i>p</i> son las probabilidades a favor del atacante para el siguiente bloque: su probabilidad <i>q</i> dividida entre la probabilidad de que no lo encuentre, 1 &minus; <i>q</i> = <i>p</i>. También son su velocidad de minado dividida entre la velocidad de minado de los nodos honestos (mira la deducción). Ejemplo: con <i>q</i> = 0.1 y <i>p</i> = 0.9, las probabilidades a favor son 1 a 9. Es 9 veces más lento, así que mientras los nodos honestos encuentran 9 bloques, él encuentra más o menos 1. En la ecuación (1), las mismas probabilidades a favor dan su probabilidad de recuperar alguna vez un bloque.</dd>
+<dt><span class="tw t-b">Por qué "esperado"</span></dt>
+<dd>El atacante encuentra bloques en momentos aleatorios, así que su número real de bloques puede ser mayor o menor que <span class="tw t-b">&lambda;</span>. El artículo usa una distribución de Poisson con media <span class="tw t-b">&lambda;</span> para ese número. Por eso la ecuación (3) suma todos los números posibles <i>k</i>.</dd>
+</dl>
+
+<details class="der">
+<summary><h2>Deducción de <span class="tw t-b">&lambda;</span></h2></summary>
+<ol class="steps">
+<li><p><b>Nombra las velocidades.</b> La velocidad de minado es el número promedio de bloques encontrados por unidad de tiempo, por ejemplo por hora. Necesitas dos velocidades, así que usas una letra pequeña debajo de la <i>r</i> (un subíndice) para distinguirlas. <i>r</i> viene de <i>rate</i>, tasa en inglés.</p>
+<ul>
+<li><i>r<sub>h</sub></i>: la velocidad de los nodos <b>h</b>onestos.</li>
+<li><i>r<sub>a</sub></i>: la velocidad del <b>a</b>tacante.</li>
+</ul>
+<p>Ejemplo: <i>r<sub>h</sub></i> = 5.4 y <i>r<sub>a</sub></i> = 0.6 bloques por hora. Juntos encuentran 6 bloques por hora, la velocidad normal de Bitcoin.</p></li>
+
+<li><p><b>Di qué son <i>p</i> y <i>q</i>.</b> <i>p</i> es la probabilidad de que un bloque (el siguiente, o cualquiera) lo encuentre un nodo honesto. <i>q</i> es la probabilidad de que lo encuentre el atacante. Uno de los dos tiene que encontrarlo, así que <i>p</i> + <i>q</i> = 1.</p></li>
+
+<li><p><b>Obtén <i>p</i> y <i>q</i> a partir de las velocidades.</b> Observa durante un tiempo largo <i>T</i>. Los nodos honestos encuentran unos <i>r<sub>h</sub></i>&middot;<i>T</i> bloques, y el atacante encuentra unos <i>r<sub>a</sub></i>&middot;<i>T</i> bloques. Así que todos los bloques juntos son (<i>r<sub>h</sub></i> + <i>r<sub>a</sub></i>)&middot;<i>T</i>. La probabilidad de que un bloque sea honesto es la parte honesta dividida entre el total. Por eso se divide entre la suma:</p>
+<div class="m2">\[ p = \frac{r_h \, T}{(r_h + r_a)\, T} = \frac{r_h}{r_h + r_a} \qquad\qquad q = \frac{r_a}{r_h + r_a} \]</div>
+<p>En el ejemplo: <i>p</i> = 5.4/6 = 0.9 y <i>q</i> = 0.6/6 = 0.1. Como minar no tiene memoria (paso 6), esto es exactamente cierto también para el siguiente bloque, no solo en promedio.</p></li>
+
+<li><p><b>Divide <i>q</i> entre <i>p</i>.</b> La suma es la misma en ambas, así que se cancela. Las probabilidades a favor son la razón de las velocidades:</p>
+<div class="m2">\[ \color{#8A4FD1}{\frac{q}{p}} = \frac{r_a / (r_h + r_a)}{r_h / (r_h + r_a)} = \frac{r_a}{r_h} \]</div>
+<p>En el ejemplo: 0.6/5.4 = 1/9.</p></li>
+
+<li><p><b>Cuenta los bloques del atacante.</b> Los nodos honestos encuentran <span class="tw t-e"><i>z</i></span> bloques. A la velocidad <i>r<sub>h</sub></i>, esto toma en promedio un tiempo de <span class="tw t-e"><i>z</i></span>/<i>r<sub>h</sub></i>. En ese tiempo, el atacante encuentra en promedio su velocidad por el tiempo:</p>
+<div class="m2">\[ \color{#1F9D6B}{\lambda} = r_a \cdot \frac{\color{#C98A00}{z}}{r_h} = \color{#C98A00}{z} \, \color{#8A4FD1}{\frac{r_a}{r_h}} = \color{#C98A00}{z} \, \color{#8A4FD1}{\frac{q}{p}} \]</div>
+<p>En el ejemplo, con <i>z</i> = 6: &lambda; = 6 &times; 1/9 &asymp; 0.67 bloques.</p></li>
+
+<li><p><b>Di qué tan probable es cada conteo.</b> <a class="note-ref" href="#" data-note="sha256">Minar no tiene memoria</a>: cada intento de hash es un intento nuevo al azar, y los intentos fallidos anteriores no acercan a un <a class="note-ref" href="#" data-note="c-node">minero</a> a la meta. Así que el número de bloques que el atacante encuentra en un tiempo fijo tiene una <a class="note-ref" href="#" data-note="poisson">distribución de Poisson</a>, con media <span class="tw t-b">&lambda;</span>. Haz clic en las palabras subrayadas para ver una nota.</p></li>
+</ol>
+<p>Una aproximación: el artículo fija el tiempo en su valor promedio. En realidad el tiempo de <i>z</i> bloques honestos también es aleatorio. Si se incluye eso, el conteo del atacante sigue una distribución binomial negativa, no una distribución de Poisson, y las probabilidades del atacante salen algo mayores.</p>
+</details>
+
+<p class="hint">Señala o toca una frase coloreada o una parte de la fórmula para ver la relación.</p>
+</div>
+<div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colorear esta ecuación y explicarla</button></div>
+</section>
+
+<aside class="gloss">Nadie sabe dónde va el atacante en la carrera. Así que para cada punto posible, el artículo multiplica la probabilidad de que esté ahí por su probabilidad de alcanzar la cadena honesta desde ahí.</aside>
+<p>Para obtener la probabilidad de que el atacante todavía pueda alcanzar la cadena ahora, multiplicamos la densidad de Poisson para cada cantidad de avance que podría haber logrado por la probabilidad de que pueda alcanzarla desde ese punto:</p>
+
+<section class="figure eqfig" id="fig-eq3">
+<h2>Ecuación (3) <small>probabilidad de alcanzar ahora, como una suma infinita</small></h2>
+<div class="eq-plain">
+<div class="eqrow"><div class="math">\[\sum_{k=0}^{\infty} \frac{\lambda^{k} e^{-\lambda}}{k!} \cdot
+\begin{cases}
+\left( \dfrac{q}{p} \right)^{(z-k)} &amp; \text{si } k \le z \\
+1 &amp; \text{si } k &gt; z
+\end{cases}\]</div><span class="num">(3)</span></div>
+<details class="src"><summary>Código LaTeX</summary><div class="tex"><button type="button" data-copy="tex-3">Copiar</button><pre id="tex-3">\sum_{k=0}^{\infty} \frac{\lambda^{k} e^{-\lambda}}{k!} \cdot
+\begin{cases}
+\left( \dfrac{q}{p} \right)^{(z-k)} &amp; \text{si } k \le z \\
+1 &amp; \text{si } k &gt; z
+\end{cases}</pre></div></details>
+</div>
+<div class="cz" hidden>
+<p class="lead">La probabilidad de que el atacante todavía pueda alcanzar la cadena ahora es la suma, <span class="tw t-c">sobre cada número <i>k</i> de bloques que puede haber encontrado hasta ahora</span>, de <span class="tw t-b">la probabilidad de que haya encontrado exactamente <i>k</i> bloques</span> por su probabilidad de alcanzarla desde ahí. Esa probabilidad es <span class="tw t-d">su probabilidad de alcanzar de la ecuación (1)</span> <span class="tw t-e">para los <i>z</i> &minus; <i>k</i> bloques que todavía va atrás</span>, <span class="tw t-f">si no ha pasado a la cadena honesta</span>, y es <span class="tw t-a">certeza, si ya la pasó</span>.</p>
+
+<div class="eqrow"><div class="math">\[
+\mathop{\class{t-c}{\color{#2F6FDB}{\sum}}}\limits_{\class{t-c}{\color{#2F6FDB}{k=0}}}^{\class{t-c}{\color{#2F6FDB}{\infty}}}
+\class{t-b}{\color{#1F9D6B}{\frac{\lambda^{k} e^{-\lambda}}{k!}}} \cdot
+\begin{cases}
+\class{t-d}{\color{#8A4FD1}{\left( \dfrac{q}{p} \right)}}^{\class{t-e}{\color{#C98A00}{(z-k)}}} & \text{si } \class{t-f}{\color{#0E8FA6}{k \le z}} \\
+\class{t-a}{\color{#D6453D}{1}} & \text{si } \class{t-a}{\color{#D6453D}{k > z}}
+\end{cases}
+\]</div><span class="num">(3)</span></div>
+
+<p class="where">donde <i>k</i> es el número de bloques que el atacante puede haber encontrado hasta ahora, &lambda; es su número esperado de la ecuación (2), y <i>z</i> es el número de bloques honestos después de la transacción. <i>k</i>! (&ldquo;<i>k</i> factorial&rdquo;) es 1 &times; 2 &times; &hellip; &times; <i>k</i>, y 0! = 1.</p>
+
+<dl class="why">
+<dt><span class="tw t-c">Por qué una suma sobre cada <i>k</i></span></dt>
+<dd><p>En el ataque real, <i>k</i> tiene un valor exacto. Pero nadie lo conoce, porque él mina en secreto. Así que la probabilidad que puedes dar es un <b>promedio ponderado</b> de la probabilidad de alcanzar sobre cada valor que <i>k</i> podría tener. Cada valor cuenta con su propia probabilidad <i>P</i>(<i>k</i>). Los pesos suman 1, así que la suma es un promedio, aunque no divida entre nada. (Un promedio normal es el caso especial en que todos los pesos son iguales).</p>
+<p>La suma llega hasta infinito porque <i>k</i> podría ser cualquier número. Los valores grandes son muy improbables, así que sus términos son muy pequeños.</p>
+<p><b>Nota:</b> el promedio de la probabilidad de alcanzar no es la probabilidad de alcanzar en la <i>k</i> promedio. Con <i>q</i> = 0.1 y <i>z</i> = 6, si pones <i>k</i> = &lambda; &asymp; 0.67 en la ecuación (1), obtienes 0.0000081. La suma da 0.0002428, 30 veces más. Las ventajas grandes y raras pesan mucho más que las pequeñas y comunes.</p>
+<div class="exbox" data-nosym>
+<p><b>Ejemplo sencillo.</b> Lanza una moneda justa hasta que salga cara. Sea <i>k</i> el número de cruces antes de la primera cara. <i>k</i> puede ser 0, 1, 2, &hellip; sin límite superior, como los bloques del atacante. Sus probabilidades son 1/2, 1/4, 1/8, &hellip;, y suman 1.</p>
+<p>Ahora usa una regla con la misma forma que la ecuación (3): con <i>k</i> = 0 ganas con probabilidad 0, con <i>k</i> = 1 con probabilidad 1/2, y con <i>k</i> &ge; 2 ganas con certeza.</p>
+<div class="scroll"><table class="cases ex">
+<thead><tr><th><i>k</i></th><th>Probabilidad de <i>k</i></th><th>Probabilidad de ganar</th><th>Producto</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>1/2</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1/4</td><td>1/2</td><td>1/8</td></tr>
+<tr><td>2</td><td>1/8</td><td>1</td><td>1/8</td></tr>
+<tr><td>3</td><td>1/16</td><td>1</td><td>1/16</td></tr>
+<tr><td>4</td><td>1/32</td><td>1</td><td>1/32</td></tr>
+<tr><td>&hellip;</td><td>&hellip;</td><td>1</td><td>&hellip;</td></tr>
+<tr class="sum"><td>Suma</td><td>1</td><td></td><td>3/8</td></tr>
+</tbody></table></div>
+<p>Las filas para <i>k</i> &ge; 2 nunca terminan, pero juntas suman 1/8 + 1/16 + 1/32 + &hellip; = 1/4. Así que el total es 0 + 1/8 + 1/4 = <b>3/8</b>.</p>
+<p>Juegas solo una vez, y <i>k</i> toma un solo valor. Pero antes de mirar, tu probabilidad de ganar es 3/8: el promedio ponderado sobre todos los valores que <i>k</i> podría tomar.</p>
+<p>La trampa otra vez: la <i>k</i> promedio es 1 (0&middot;1/2 + 1&middot;1/4 + 2&middot;1/8 + &hellip; = 1). En <i>k</i> = 1 la probabilidad de ganar es 1/2, no 3/8.</p>
+</div></dd>
+<dt><span class="tw t-b">Por qué este término</span></dt>
+<dd>Es la probabilidad de Poisson de exactamente <i>k</i> bloques, con la media &lambda; de la ecuación (2). Ejemplo: con <i>q</i> = 0.1 y <i>z</i> = 6, &lambda; &asymp; 0.67, y la probabilidad de <i>k</i> = 0 es de unos 0.51, la de <i>k</i> = 1 de unos 0.34, la de <i>k</i> = 2 de unos 0.11.</dd>
+<dt><span class="tw t-d">Por qué</span> <span class="tw t-e">la potencia <i>z</i> &minus; <i>k</i></span></dt>
+<dd>Si tiene <i>k</i> bloques, ahora va <i>z</i> &minus; <i>k</i> bloques atrás. De aquí en adelante, la carrera es la misma que en la ecuación (1), solo que con una brecha menor. Así que su probabilidad de alcanzar alguna vez la cadena es (<i>q</i>/<i>p</i>)<sup><i>z</i>&minus;<i>k</i></sup>.</dd>
+<dt><span class="tw t-a">Por qué 1</span></dt>
+<dd>Si <i>k</i> &gt; <i>z</i>, su cadena secreta ya es más larga que la cadena honesta. Puede publicarla ahora, así que tiene éxito con certeza. En <i>k</i> = <i>z</i> los dos casos coinciden: (<i>q</i>/<i>p</i>)<sup>0</sup> = 1.</dd>
+</dl>
+
+<details class="der">
+<summary><h2>Deducción y un ejemplo resuelto</h2></summary>
+<ol class="steps">
+<li><p><b>Encuentra lo que no sabes.</b> El receptor ve <i>z</i> bloques honestos. No ve la cadena secreta del atacante, así que el avance del atacante, <i>k</i>, es desconocido. Puede ser 0, 1, 2, y así sucesivamente.</p></li>
+<li><p><b>Divide en casos.</b> Haz un caso para cada valor de <i>k</i>. En cada momento, exactamente un caso es cierto. Así que la probabilidad total es la suma sobre todos los casos de (probabilidad del caso) &times; (probabilidad de tener éxito en ese caso):</p>
+<div class="m2">\[ \text{prob. de alcanzar} = \color{#2F6FDB}{\sum_{k=0}^{\infty}} \; \color{#1F9D6B}{P(k)} \cdot P(\text{alcanzar} \mid k) \]</div>
+<p>La barra | significa &ldquo;dado que&rdquo;: <i>P</i>(alcanzar | <i>k</i>) es la probabilidad de alcanzar cuando sabes que tiene <i>k</i> bloques.</p></li>
+<li><p><b>Probabilidad de cada caso.</b> Por la ecuación (2), el conteo es de Poisson con media &lambda;:</p>
+<div class="m2">\[ \color{#1F9D6B}{P(k) = \frac{\lambda^{k} e^{-\lambda}}{k!}} \]</div></li>
+<li><p><b>Probabilidad de tener éxito en cada caso.</b> Con <i>k</i> bloques va <i>z</i> &minus; <i>k</i> atrás. Minar no tiene memoria, así que la carrera de aquí en adelante empieza de cero, y se aplica la ecuación (1) con brecha <i>z</i> &minus; <i>k</i>. Si ya va adelante, ya tuvo éxito:</p>
+<div class="m2">\[ P(\text{alcanzar} \mid k) = \begin{cases} \color{#8A4FD1}{\left( \dfrac{q}{p} \right)}^{\color{#C98A00}{(z-k)}} & \text{si } \color{#0E8FA6}{k \le z} \\ \color{#D6453D}{1} & \text{si } \color{#D6453D}{k > z} \end{cases} \]</div></li>
+<li><p><b>Pon los pasos 3 y 4 en el paso 2.</b> Esto da la ecuación (3).</p></li>
+</ol>
+<p><b>Ejemplo resuelto</b> con <i>q</i> = 0.1, <i>p</i> = 0.9, <i>z</i> = 6, así que &lambda; = 6 &times; 0.1/0.9 &asymp; 0.667:</p>
+<div class="scroll"><table class="cases ex">
+<thead><tr><th><i>k</i></th><th>Probabilidad de <i>k</i></th><th>Probabilidad de alcanzar desde ahí</th><th>Producto</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0.513</td><td>0.0000019</td><td>0.0000010</td></tr>
+<tr><td>1</td><td>0.342</td><td>0.0000169</td><td>0.0000058</td></tr>
+<tr><td>2</td><td>0.114</td><td>0.000152</td><td>0.0000174</td></tr>
+<tr><td>3</td><td>0.0254</td><td>0.00137</td><td>0.0000348</td></tr>
+<tr><td>4</td><td>0.00423</td><td>0.0123</td><td>0.0000522</td></tr>
+<tr><td>5</td><td>0.000563</td><td>0.111</td><td>0.0000626</td></tr>
+<tr><td>6</td><td>0.0000626</td><td>1</td><td>0.0000626</td></tr>
+<tr><td>7 o más</td><td>0.0000065</td><td>1</td><td>0.0000065</td></tr>
+<tr class="sum"><td>Suma</td><td></td><td></td><td>0.0002428</td></tr>
+</tbody></table></div>
+<p>La suma, 0.0002428, es el valor de la tabla del artículo para <i>q</i> = 0.1, <i>z</i> = 6. Aquí <i>z</i> = 6 son los seis bloques de la introducción. Un atacante con el 10 % del trabajo de minado tiene una probabilidad de alrededor de 0.024 % de alcanzar la cadena.</p>
+<p>Mira de dónde viene el total. Los casos probables (<i>k</i> = 0, 1, 2) no aportan casi nada, porque desde ahí la brecha es demasiado grande. La mayor parte del total viene de <i>k</i> = 4, 5 y 6: ventajas improbables, pero desde las que alcanzar es fácil. Este es el &ldquo;golpe de suerte temprano&rdquo; que describe el texto del artículo.</p>
+<p>Un detalle: aquí &ldquo;alcanzar&rdquo; significa que su cadena llega a ser tan larga como la cadena honesta. En la práctica, su cadena debe llegar a ser más larga que la cadena honesta, así que esta fórmula le da probabilidades un poco mejores de las que realmente tiene.</p>
+</details>
+
+<p class="hint">Señala o toca una frase coloreada o una parte de la fórmula para ver la relación.</p>
+</div>
+<div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colorear esta ecuación y explicarla</button></div>
+</section>
+
+<aside class="gloss">La suma infinita puede reescribirse como una suma finita, así una computadora puede calcularla exactamente.</aside>
+<p>Reordenando para evitar sumar la cola infinita de la distribución...</p>
+
+<section class="figure eqfig" id="fig-eq4">
+<h2>Ecuación (4) <small>la misma probabilidad, como una suma finita</small></h2>
+<div class="eq-plain">
+<div class="eqrow"><div class="math">\[1 - \sum_{k=0}^{z} \frac{\lambda^{k} e^{-\lambda}}{k!}
+\left( 1 - \left( \frac{q}{p} \right)^{(z-k)} \right)\]</div><span class="num">(4)</span></div>
+<details class="src"><summary>Código LaTeX</summary><div class="tex"><button type="button" data-copy="tex-4">Copiar</button><pre id="tex-4">1 - \sum_{k=0}^{z} \frac{\lambda^{k} e^{-\lambda}}{k!}
+\left( 1 - \left( \frac{q}{p} \right)^{(z-k)} \right)</pre></div></details>
+</div>
+<div class="cz" hidden>
+<p class="lead">La probabilidad de que el atacante todavía pueda alcanzar la cadena ahora es <span class="tw t-a">1 menos la probabilidad de que fracase</span>. Solo puede fracasar <span class="tw t-c">si no ha pasado a la cadena honesta, o sea para <i>k</i> de 0 a <i>z</i></span>. Sobre esos casos, suma <span class="tw t-b">la probabilidad de que haya encontrado exactamente <i>k</i> bloques</span> por <span class="tw t-f">su probabilidad de no alcanzarla nunca</span> <span class="tw t-e">desde los <i>z</i> &minus; <i>k</i> bloques que todavía va atrás</span>.</p>
+
+<div class="eqrow"><div class="math">\[
+\class{t-a}{\color{#D6453D}{1 -}}
+\mathop{\class{t-c}{\color{#2F6FDB}{\sum}}}\limits_{\class{t-c}{\color{#2F6FDB}{k=0}}}^{\class{t-c}{\color{#2F6FDB}{z}}}
+\class{t-b}{\color{#1F9D6B}{\frac{\lambda^{k} e^{-\lambda}}{k!}}}
+\class{t-f}{\color{#0E8FA6}{\left( 1 - \class{t-d}{\color{#8A4FD1}{\left( \frac{q}{p} \right)}}^{\class{t-e}{\color{#C98A00}{(z-k)}}} \right)}}
+\]</div><span class="num">(4)</span></div>
+
+<p class="where">Los símbolos son los mismos que en la ecuación (3). Esta ecuación da el mismo número que la ecuación (3), pero tiene solo <i>z</i> + 1 términos en lugar de un número infinito.</p>
+
+<dl class="why">
+<dt><span class="tw t-a">Por qué &ldquo;1 menos&rdquo;</span></dt>
+<dd>En cada caso el atacante o alcanza la cadena o fracasa. Así que la probabilidad de que la alcance es 1 menos la probabilidad de que fracase. Los fracasos son más fáciles de sumar, porque solo ocurren en unos pocos casos.</dd>
+<dt><span class="tw t-c">Por qué solo hasta <i>z</i></span></dt>
+<dd>Si <i>k</i> &gt; <i>z</i>, ya pasó a la cadena honesta, así que su probabilidad de fracasar es 0. Todos esos términos son 0, y la cola infinita de la ecuación (3) desaparece. Esto es lo que el artículo quiere decir con &ldquo;reordenando para evitar sumar la cola infinita&rdquo;. Ahora una computadora puede calcular el resultado exacto con un ciclo corto.</dd>
+<dt><span class="tw t-f">Por qué 1 &minus; (<i>q</i>/<i>p</i>)<sup><i>z</i>&minus;<i>k</i></sup></span></dt>
+<dd>(<span class="tw t-d"><i>q</i>/<i>p</i></span>)<sup><span class="tw t-e"><i>z</i>&minus;<i>k</i></span></sup> es su probabilidad de alcanzar alguna vez la cadena desde <i>z</i> &minus; <i>k</i> bloques atrás (ecuación 1). Así que 1 menos eso es su probabilidad de no alcanzarla nunca.</dd>
+</dl>
+
+<details class="der">
+<summary><h2>Deducción a partir de la ecuación (3), el código en C y un ejemplo resuelto</h2></summary>
+<ol class="steps">
+<li><p><b>Separa la ecuación (3) en sus dos casos.</b> Los casos en que no va adelante (<i>k</i> &le; <i>z</i>) dan una suma finita. Los casos en que va adelante (<i>k</i> &gt; <i>z</i>) valen 1, y dan una suma infinita:</p>
+<div class="m2">\[ \sum_{k=0}^{z} P(k) \left( \frac{q}{p} \right)^{(z-k)} \; + \; \sum_{k=z+1}^{\infty} P(k) \]</div>
+<p>Aquí <i>P</i>(<i>k</i>) es el término de Poisson &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!.</p></li>
+<li><p><b>Elimina la suma infinita.</b> Las probabilidades de todos los valores de <i>k</i> suman 1. Así que las probabilidades para <i>k</i> &gt; <i>z</i> son 1 menos las probabilidades para <i>k</i> &le; <i>z</i>:</p>
+<div class="m2">\[ \sum_{k=z+1}^{\infty} P(k) = 1 - \sum_{k=0}^{z} P(k) \]</div></li>
+<li><p><b>Vuelve a ponerla y une las dos sumas finitas.</b> Ahora ambas sumas van de 0 a <i>z</i>, así que puedes sacar <i>P</i>(<i>k</i>) como factor común:</p>
+<div class="m2">\[ \sum_{k=0}^{z} P(k) \left( \frac{q}{p} \right)^{(z-k)} + 1 - \sum_{k=0}^{z} P(k) \;=\; \color{#D6453D}{1 -} \color{#2F6FDB}{\sum_{k=0}^{z}} \color{#1F9D6B}{P(k)} \color{#0E8FA6}{\left( 1 - \left( \frac{q}{p} \right)^{(z-k)} \right)} \]</div>
+<p>Esta es la ecuación (4).</p></li>
+</ol>
+
+<p><b>La misma ecuación en el código en C del artículo</b> (también en Rust y Python). Cada color muestra la parte de la ecuación (4) que calcula la línea:</p>
+<div class="langs"><div class="ltabs" role="tablist" aria-label="Lenguaje de programación"><button type="button" role="tab" data-lang="c" aria-selected="true">C</button><button type="button" role="tab" data-lang="rust" aria-selected="false">Rust</button><button type="button" role="tab" data-lang="py" aria-selected="false">Python</button></div><div class="tex"><pre data-lang="c">double p = 1.0 - q;
+double lambda = z * (q / p);
+<span class="tw t-a">double sum = 1.0;</span>
+int i, k;
+<span class="tw t-c">for (k = 0; k &lt;= z; k++)</span>
+{
+    <span class="tw t-b">double poisson = exp(-lambda);</span>
+    <span class="tw t-b">for (i = 1; i &lt;= k; i++)</span>
+    <span class="tw t-b">    poisson *= lambda / i;</span>
+    <span class="tw t-a">sum -=</span> poisson * <span class="tw t-f">(1 - pow(q / p, z - k))</span>;
+}
+return sum;</pre><pre data-lang="rust" hidden>let p = 1.0 - q;
+let lambda = z as f64 * (q / p);
+<span class="tw t-a">let mut sum = 1.0;</span>
+<span class="tw t-c">for k in 0..=z {</span>
+    <span class="tw t-b">let mut poisson = (-lambda).exp();</span>
+    <span class="tw t-b">for i in 1..=k {</span>
+    <span class="tw t-b">    poisson *= lambda / i as f64;</span>
+    <span class="tw t-b">}</span>
+    <span class="tw t-a">sum -=</span> poisson * <span class="tw t-f">(1.0 - (q / p).powi((z - k) as i32))</span>;
+}
+sum</pre><pre data-lang="py" hidden>p = 1.0 - q
+lam = z * (q / p)
+<span class="tw t-a">total = 1.0</span>
+<span class="tw t-c">for k in range(z + 1):</span>
+    <span class="tw t-b">poisson = exp(-lam)</span>
+    <span class="tw t-b">for i in range(1, k + 1):</span>
+    <span class="tw t-b">    poisson *= lam / i</span>
+    <span class="tw t-a">total -=</span> poisson * <span class="tw t-f">(1 - (q / p) ** (z - k))</span>
+return total</pre></div></div>
+<p>El código empieza con 1 y le resta cada término de fracaso. Construye el término de Poisson sin una función factorial: empieza con e<sup>&minus;&lambda;</sup> y multiplica por &lambda;/1, &lambda;/2, &hellip;, &lambda;/<i>k</i>. Esto da &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!.</p>
+
+<p><b>Ejemplo resuelto</b> con <i>q</i> = 0.1, <i>z</i> = 6, &lambda; &asymp; 0.667, el mismo caso que en la ecuación (3):</p>
+<div class="scroll"><table class="cases ex">
+<thead><tr><th><i>k</i></th><th>Probabilidad de <i>k</i></th><th>Probabilidad de no alcanzar nunca</th><th>Producto</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0.513417</td><td>0.9999981</td><td>0.5134162</td></tr>
+<tr><td>1</td><td>0.342278</td><td>0.9999831</td><td>0.3422723</td></tr>
+<tr><td>2</td><td>0.114093</td><td>0.9998476</td><td>0.1140753</td></tr>
+<tr><td>3</td><td>0.025354</td><td>0.9986283</td><td>0.0253192</td></tr>
+<tr><td>4</td><td>0.004226</td><td>0.9876543</td><td>0.0041735</td></tr>
+<tr><td>5</td><td>0.000563</td><td>0.8888889</td><td>0.0005008</td></tr>
+<tr><td>6</td><td>0.000063</td><td>0</td><td>0</td></tr>
+<tr class="sum"><td>Suma</td><td></td><td></td><td>0.9997572</td></tr>
+</tbody></table></div>
+<p>Probabilidad de alcanzar = 1 &minus; 0.9997572 = <b>0.0002428</b>. Es el mismo resultado que en la ecuación (3), con 7 términos en lugar de un número infinito.</p>
+</details>
+
+<p class="hint">Señala o toca una frase coloreada, una parte de la fórmula o del código para ver la relación.</p>
+</div>
+<div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colorear esta ecuación y explicarla</button></div>
+</section>
+
+<aside class="gloss">El artículo da una función corta en C que calcula el resultado.</aside>
+<p>Convirtiéndolo a código en C...</p>
+<section class="figure" id="fig-code">
+<h2>El código del artículo <small>en C, con la misma función en Rust y Python</small></h2>
+<div class="langs"><div class="ltabs" role="tablist" aria-label="Lenguaje de programación"><button type="button" role="tab" data-lang="c" aria-selected="true">C</button><button type="button" role="tab" data-lang="rust" aria-selected="false">Rust</button><button type="button" role="tab" data-lang="py" aria-selected="false">Python</button></div><div class="tex"><button type="button" class="cp" data-copy="ccode">Copiar</button><pre id="ccode" data-lang="c">#include &lt;math.h&gt;
+double AttackerSuccessProbability(double q, int z)
+{
+    double p = 1.0 - q;
+    double lambda = z * (q / p);
+    double sum = 1.0;
+    int i, k;
+    for (k = 0; k &lt;= z; k++)
+    {
+        double poisson = exp(-lambda);
+        for (i = 1; i &lt;= k; i++)
+            poisson *= lambda / i;
+        sum -= poisson * (1 - pow(q / p, z - k));
+    }
+    return sum;
+}</pre><pre id="rcode" data-lang="rust" hidden>fn attacker_success_probability(q: f64, z: u32) -&gt; f64 {
+    let p = 1.0 - q;
+    let lambda = z as f64 * (q / p);
+    let mut sum = 1.0;
+    for k in 0..=z {
+        let mut poisson = (-lambda).exp();
+        for i in 1..=k {
+            poisson *= lambda / i as f64;
+        }
+        sum -= poisson * (1.0 - (q / p).powi((z - k) as i32));
+    }
+    sum
+}</pre><pre id="pycode" data-lang="py" hidden>from math import exp
+
+def attacker_success_probability(q: float, z: int) -&gt; float:
+    p = 1.0 - q
+    lam = z * (q / p)
+    total = 1.0
+    for k in range(z + 1):
+        poisson = exp(-lam)
+        for i in range(1, k + 1):
+            poisson *= lam / i
+        total -= poisson * (1 - (q / p) ** (z - k))
+    return total</pre></div></div>
+</section>
+
+
+<aside class="gloss">La probabilidad de éxito cae exponencialmente a medida que el receptor espera más bloques.</aside>
+<p>Calculando algunos resultados, podemos ver que la probabilidad cae exponencialmente con \(\class{sym-z}{z}\).</p>
+<section class="figure" id="fig-results" data-table="results">
+<h2>Probabilidad de éxito del atacante P <small>del artículo</small></h2>
+<div class="tables"></div>
+<details class="gwrap">
+<summary><span class="when-closed">Mostrar como gráfica</span><span class="when-open">Ocultar la gráfica</span></summary>
+<div class="glegend"></div>
+<div class="gbox"><svg class="graph" role="img" aria-label="P (la probabilidad de que el atacante alcance la cadena) frente a z (bloques esperados) para cada tabla. Los mismos números están en las tablas de arriba."></svg><div class="gtip" hidden></div></div>
+<p class="gnote"><b>Qué observar.</b> Cada línea cae a medida que crece <i>z</i>: cada bloque más que espera el receptor hace el ataque menos probable. La línea con la <i>q</i> más grande (un atacante más fuerte) cae más despacio, así que necesita unas cinco veces más bloques para llegar a la misma probabilidad diminuta. La escala vertical es <button type="button" class="scale-word"><span class="v-log">logarítmica</span><span class="v-lin">lineal</span></button><span class="v-log">: cada línea de la cuadrícula es diez veces menor que la de arriba, así que una línea que se ve casi recta se encoge por el mismo factor en cada paso.</span><span class="v-lin">: cada línea de la cuadrícula está a la misma distancia de la siguiente, así que ves la curva real, una caída fuerte al principio y luego una cola larga y plana cerca de cero.</span> Los puntos huecos son los valores del propio artículo: haz clic en uno, o en una fila de una tabla, para ver dónde está en la otra.</p>
+</details>
+</section>
+
+
+<aside class="gloss">Esta tabla muestra cuántos bloques debe esperar el receptor para que la probabilidad del atacante sea menor que 0.1 %, según cuánto poder tenga el atacante.</aside>
+<p><a class="note-ref" href="#" data-note="c-corrections">Resolviendo para \(P\) menor que 0.1 %...</a></p>
+<section class="figure" id="fig-solve" data-table="solve">
+<h2>Bloques por esperar para P &lt; <a class="note-ref" href="#" data-note="how-big">0.001</a> <small>del artículo</small></h2>
+<div class="tables"></div>
+</section>
+
+<h2 class="sec">Ponte a prueba</h2>
+<p>Preguntas sobre los principios, las formas de los resultados, tu intuición sobre el modelo y la notación. Usa el cuestionario para ponerte a prueba, o las tarjetas para repasar.</p>
+<section class="figure" id="fig-check">
+<div class="dbar">
+<div class="seg" role="tablist" aria-label="Modo"><button type="button" role="tab" data-mode="quiz" aria-selected="true">Cuestionario</button><button type="button" role="tab" data-mode="cards" aria-selected="false">Tarjetas</button></div>
+<div class="chips" id="chips" aria-label="Tema"></div>
+</div>
+<div id="stage" aria-live="polite"></div>
+</section>
+
+</main>
+
+<aside class="notes" id="fig-notes" aria-label="Notas">
+<button type="button" class="note-close">Cerrar</button>
+<div class="note-body" aria-live="polite"></div>
+<template data-note="double-spend"><h3>El problema del doble gasto</h3><p>El doble gasto es el gasto no autorizado del mismo dinero (digital o convencional) más de una vez. Como con el <a href="https://es.wikipedia.org/wiki/Falsificaci%C3%B3n_de_moneda" target="_blank" rel="noopener">dinero falsificado</a>, el doble gasto lleva a una <a href="https://es.wikipedia.org/wiki/Inflaci%C3%B3n" target="_blank" rel="noopener">inflación de la oferta</a> al crear una cantidad nueva de moneda copiada que antes no existía. También puede devaluar la moneda y reducir la confianza de los usuarios en ella.</p><p class="from">Fuente: <a href="https://en.wikipedia.org/wiki/Double-spending">Wikipedia</a> (en inglés)</p></template>
+<template data-note="poisson"><h3>Distribución de Poisson</h3><p>La distribución de Poisson da la probabilidad de exactamente <i>k</i> eventos en un tiempo fijo, cuando los eventos ocurren de uno en uno, de forma independiente, a una tasa promedio constante.</p>
+<p>\[ P(k) = \frac{\lambda^{k} e^{-\lambda}}{k!} \]</p>
+<p>Aquí &lambda; es el número promedio de eventos en ese tiempo. Tanto la media como la varianza valen &lambda;.</p>
+<p>De dónde viene: toma un número muy grande de intentos, cada uno con una probabilidad de éxito muy pequeña, de modo que el número promedio de éxitos sea &lambda;. La distribución binomial de los éxitos se convierte entonces en la distribución de Poisson. Minar es este caso: muchos miles de millones de intentos de hash, cada uno con una probabilidad diminuta.</p>
+<p>Ejemplo con &lambda; = 0.67 (ecuación 2 con <i>q</i> = 0.1, <i>z</i> = 6): <i>P</i>(0) &asymp; 0.51, <i>P</i>(1) &asymp; 0.34, <i>P</i>(2) &asymp; 0.11. Así que más o menos la mitad de las veces el atacante todavía no tiene ningún bloque.</p>
+<p>La ecuación (3) usa <i>P</i>(<i>k</i>) como el peso de cada <i>k</i> posible.</p><p class="from">Fuente: <a href="https://es.wikipedia.org/wiki/Distribuci%C3%B3n_de_Poisson">Wikipedia</a></p></template>
+<template data-note="sha256"><h3>Por qué minar no tiene memoria (SHA-256)</h3><p>Un bloque es válido solo cuando el hash de su encabezado está por debajo de un número objetivo. Bitcoin usa SHA-256, aplicado dos veces.</p>
+<p>SHA-256 se comporta como una función aleatoria. Si cambias un poco la entrada (por ejemplo el nonce), la salida cambia por completo, y nadie puede predecirla. La salida nueva no tiene relación con las salidas anteriores.</p>
+<p>Así que cada intento tiene la misma probabilidad diminuta de éxito, el objetivo dividido entre 2<sup>256</sup>, y no depende de los intentos anteriores. Un minero que ha fallado mil millones de veces tiene la misma probabilidad en el siguiente intento que un minero que acaba de empezar. No hay progreso parcial. Esto es lo que significa "sin memoria".</p>
+<p>Los resultados:</p>
+<ul><li>el tiempo hasta el siguiente bloque tiene una distribución exponencial,</li><li>el número de bloques en un tiempo fijo tiene una distribución de Poisson,</li><li>la probabilidad de un minero de encontrar el siguiente bloque es su parte de la velocidad total (paso 3).</li></ul>
+<p>Un límite: no está demostrado que SHA-256 sea aleatorio. Esto es un modelo (el modelo del oráculo aleatorio). Coincide con todos los resultados conocidos en la práctica.</p><p class="from">Fuente: <a href="https://es.wikipedia.org/wiki/Sistema_de_prueba_de_trabajo">Wikipedia</a></p></template>
+<template data-note="ref-8"><h3>Referencia [8]</h3><p class="from">W. Feller, &ldquo;<a href="https://bitcoinwords.github.io/assets/papers/an-introduction-to-probability-theory-and-its-applications.pdf" target="_blank" rel="noopener">An introduction to probability theory and its applications</a>,&rdquo; 1957. (La referencia [8] del artículo; en español, <i>Introducción a la teoría de probabilidades y sus aplicaciones</i>).</p></template>
+<template data-note="how-big"><h3>¿Qué tan grande es 0.001?</h3>
+<ol class="big">
+<li><p><b>1 de cada 1000.</b> De 1000 ataques, uno funciona. Cada punto es un ataque; el rojo es el ataque que funciona.</p>
+<div class="dots1k" role="img" aria-label="1000 puntos en una cuadrícula, uno de ellos rojo"><i></i></div></li>
+<li><p><b>Lo que esperas perder.</b> Multiplica por el monto. Si un atacante apunta a un pago de 1000 dólares, esperas perder alrededor de 1 dólar. Con 1 000 000 de dólares, son alrededor de 1000 dólares. Cuanto más dinero está en juego, menor es la <i>P</i> que quieres.</p></li>
+<li><p><b>Lo que cuesta esperar.</b> Un bloque tarda unos 10 minutos. Para <i>P</i> &lt; 0.001, un atacante con <i>q</i> = 0.10 necesita 5 bloques: unos 50 minutos. Con <i>q</i> = 0.30 son 24 bloques: unas 4 horas.</p></li>
+<li><p><b>Si lo repites.</b> Supón que un atacante apunta a cada uno de los 100 pagos diarios de una tienda, y <i>P</i> = 0.001. La tienda perdería uno más o menos cada 10 días. Un evento raro no es un evento imposible.</p></li>
+</ol></template>
+<template data-note="c-node"><h3><span class="kind">Comentario:</span> Nodo y minero</h3><p>Un nodo guarda una copia de la cadena, revisa cada transacción y cada bloque, y sigue la cadena válida más pesada. Un minero es un nodo que además intenta encontrar bloques nuevos. En las fórmulas, <i>p</i> y <i>q</i> son partes del trabajo de minado, no del número de nodos.</p></template>
+<template data-note="c-testnet"><h3><span class="kind">Comentario:</span> Míralo en vivo</h3><p>En esta página puedes ver cómo las transacciones nuevas esperan y luego se incluyen en un bloque.</p><p class="from"><a href="https://mempool.space/testnet4" target="_blank" rel="noopener">mempool.space/testnet4</a></p></template>
+<template data-note="c-money"><h3><span class="kind">Comentario:</span> ¿Dinero?</h3><p>Bitcoin es un dinero digital de propósito específico. Es específico porque no tiene todas las características del dinero. Las tarjetas de regalo son otro ejemplo: funcionan como dinero, pero no son "dinero dinero".</p></template>
+<template data-note="c-block"><h3><span class="kind">Comentario:</span> Bloque</h3><p>Algunas transacciones juntas, como en una caja, y añadidas al registro compartido.</p></template>
+<template data-note="c-world"><h3><span class="kind">Comentario:</span> Nodos</h3><p>Los nodos están por todo el mundo.</p></template>
+<template data-note="c-confirmations"><h3><span class="kind">Comentario:</span> Confirmaciones</h3><p>Las billeteras las llaman "confirmaciones", pero cuentan como la primera el bloque que contiene el pago.</p></template>
+<template data-note="c-corrections"><h3><span class="kind">Comentario:</span> Correcciones posteriores</h3><p>El artículo supone que cada bloque honesto tardó exactamente el tiempo promedio. En realidad ese tiempo también es aleatorio, así que la probabilidad real del atacante es un poco mayor que la de la tabla. Grunspan y P&eacute;rez-Marco encontraron la fórmula exacta. Con ella, para mantener la probabilidad por debajo de 0.001 el receptor debe esperar 6 bloques en lugar de 5 cuando <i>q</i> = 0.1, y 32 en lugar de 24 cuando <i>q</i> = 0.3.</p><p class="from">Fuentes: C. Grunspan y R. P&eacute;rez-Marco, <a href="https://arxiv.org/abs/1702.02867" target="_blank" rel="noopener">Double spend races</a> (2017; Int. J. Theor. Appl. Finance, 2018)</p></template>
+</aside>
+
+<script type="module" src="../../../posts/bitcoin-section-11-annotated/main.es.js"></script>
+</body></html>

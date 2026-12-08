@@ -9,10 +9,14 @@
        Every published file gets its content's hash in its name (style.3f9a1c20b4.css), so a browser never mixes
        an old file with a new page, and no ?v= numbers are needed by hand;
    - head: a Content-Security-Policy, a canonical link and link-preview (Open Graph) tags from <title> and the description;
+       the blocking scripts in <head> are joined into one file;
+   - languages: a Spanish version lives at the same path under es/ (es/posts/x/ for posts/x/). When both exist,
+       each gets a link to the other in its top bar and <link rel="alternate" hreflang>; when not, assets/lang.js is dropped.
+       The two must have the same figures, notes, summaries, sections and formulas;
    - HTML comments are removed.
    Also sitemap.xml (every page) and robots.txt (which points to it).
    The build stops with an error (and the live site keeps its last version) on: a TeX error, a missing description,
-   a link to a page that does not exist, a file that does not exist. */
+   a wrong <html lang>, a link to a page that does not exist, a file that does not exist, a translation whose structure differs. */
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {existsSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
@@ -57,6 +61,13 @@ const SKIP=f=>f.split('/').some(p=>p.startsWith('.')||p.startsWith('_'));
 const listed=execFileSync('git',['ls-files','-z','--cached','--others','--exclude-standard'],{encoding:'utf8'}).split('\0').filter(Boolean);
 const PAGES=listed.filter(f=>f.endsWith('.html')&&!SKIP(f)&&existsSync(f));
 const isPage=f=>PAGES.includes(f)||PAGES.includes(join(f,'index.html'));
+const addressOf=page=>SITE+'/'+(dirname(page)==='.'?'':dirname(page)+'/');
+
+/* ---- languages: English pages anywhere, their Spanish versions at the same path under es/ */
+const LANGS={en:'English',es:'Español'};
+const langOf=page=>page.startsWith('es/')?'es':'en';
+const twinOf=page=>{const t=langOf(page)==='es'?page.slice(3):'es/'+page;return PAGES.includes(t)?t:null};
+const shapes=new Map();                              /* page -> its structure, to compare a page with its twin */
 
 /* ---- published files: asset(source path, kind) writes it once, under its hashed name, and returns the output path */
 const done=new Map();
@@ -103,7 +114,22 @@ async function build(page){
   const svg=new SVG({fontCache:'global'});
   const doc=mathjax.document(readFileSync(page,'utf8'),{InputJax:tex,OutputJax:svg});
   doc.render();
-  const d=doc.document,head=adaptor.head(d),formulas=[...doc.math].length;
+  const d=doc.document,head=adaptor.head(d),html=adaptor.root(d),formulas=[...doc.math].length;
+  const lang=langOf(page),twin=twinOf(page);
+  if(adaptor.getAttribute(html,'lang')!==lang)fail(`${page} needs <html lang="${lang}">`);
+
+  /* its structure: the same in both languages, or the build stops (see the end of this file) */
+  const all=tag=>{const r=[];walk(html,n=>{if(adaptor.kind(n)===tag)r.push(n)});return r};
+  const attrs=(els,a)=>els.map(e=>adaptor.getAttribute(e,a)).filter(Boolean);
+  const cls=(e,c)=>(adaptor.getAttribute(e,'class')||'').split(/\s+/).includes(c);
+  shapes.set(page,{
+    'figures (section.figure ids)':attrs(all('section').filter(e=>cls(e,'figure')),'id').join(' '),
+    'notes (template data-note)':attrs(all('template'),'data-note').sort().join(' '),
+    'note links (a.note-ref data-note)':[...new Set(attrs(all('a').filter(e=>cls(e,'note-ref')),'data-note'))].sort().join(' '),
+    'summaries (aside.gloss)':all('aside').filter(e=>cls(e,'gloss')).length,
+    'sections (h2.sec)':all('h2').filter(e=>cls(e,'sec')).length,
+    'formulas':formulas
+  });
 
   /* formula styles: MathJax puts them in a <style> (which the security policy refuses); move them to one shared file */
   const built=new Set();                             /* elements this build added, already pointing at published files */
@@ -118,6 +144,29 @@ async function build(page){
   const live=adaptor.getAttribute(adaptor.root(d),'data-math')==='live';
   if(!live)
     for(const s of adaptor.tags(head,'script'))if(/(^|\/)assets\/math\.js$/.test(adaptor.getAttribute(s,'src')||''))adaptor.remove(s);
+
+  /* the other language: a link to it in the top bar, or no language script at all */
+  if(twin){
+    let bar=all('nav').find(e=>cls(e,'back'));
+    if(!bar){bar=adaptor.node('nav',{class:'back'});const main=all('main')[0]||adaptor.body(d);adaptor.insert(bar,adaptor.firstChild(main))}
+    const tl=langOf(twin);
+    adaptor.append(bar,adaptor.node('a',{class:'lang-switch',href:url(dir,dirname(twin))+'/',hreflang:tl,lang:tl},[adaptor.text(LANGS[tl])]));
+  }else for(const s of adaptor.tags(head,'script'))if(/(^|\/)assets\/lang\.js$/.test(adaptor.getAttribute(s,'src')||''))adaptor.remove(s);
+
+  /* the scripts that block drawing (in <head>, without defer): one file instead of several */
+  const blocking=adaptor.tags(head,'script').filter(e=>local(adaptor.getAttribute(e,'src'))&&!adaptor.hasAttribute(e,'defer')
+    &&!adaptor.hasAttribute(e,'async')&&adaptor.getAttribute(e,'type')!=='module');
+  if(blocking.length>1){
+    const srcs=blocking.map(e=>posix.normalize(join(dir,adaptor.getAttribute(e,'src'))));
+    const key='head:'+srcs.join(',');
+    if(!done.has(key)){
+      for(const f of srcs)if(!existsSync(f))fail(`missing file ${f}`);
+      const js=(await esbuild.transform(srcs.map(f=>readFileSync(f,'utf8')).join(';\n'),{loader:'js',minify:true,target:TARGET})).code;
+      done.set(key,emit(join(dirname(srcs[0]),'head.js'),js));
+    }
+    adaptor.setAttribute(blocking[0],'src',url(dir,done.get(key)));built.add(blocking[0]);
+    blocking.slice(1).forEach(e=>adaptor.remove(e));
+  }
 
   /* comments out; every file the page uses, published and renamed */
   const els=[];
@@ -141,11 +190,17 @@ async function build(page){
   if(!desc||desc.startsWith('TO WRITE'))fail(`${page} needs <meta name="description" content="..."> (one sentence about the page)`);
   const titleEl=adaptor.tags(head,'title')[0],title=titleEl&&adaptor.textContent(titleEl);
   if(!title)fail(`${page} needs a <title>`);
-  const address=SITE+'/'+(dir==='.'?'':dir+'/');
+  const address=addressOf(page);
   const charset=adaptor.tags(head,'meta').find(m=>adaptor.getAttribute(m,'charset'));
   if(!charset)fail(`${page} needs <meta charset="utf-8"> first in <head>`);
-  adaptor.insert(adaptor.node('meta',{'http-equiv':'Content-Security-Policy',content:CSP(live)}),adaptor.next(charset));
-  for(const [k,v] of [['og:type',dir==='.'?'website':'article'],['og:title',title],['og:description',desc],['og:url',address]])
+  const csp=adaptor.node('meta',{'http-equiv':'Content-Security-Policy',content:CSP(live)});
+  adaptor.insert(csp,adaptor.next(charset));
+  if(twin){                                          /* both versions, for search engines and assets/lang.js; before the scripts */
+    const versions=[[lang,page],[langOf(twin),twin]].sort(),after=adaptor.next(csp);
+    for(const[l,p]of versions)adaptor.insert(adaptor.node('link',{rel:'alternate',hreflang:l,href:addressOf(p)}),after);
+    adaptor.insert(adaptor.node('link',{rel:'alternate',hreflang:'x-default',href:addressOf(lang==='en'?page:twin)}),after);
+  }
+  for(const [k,v] of [['og:type',dir==='.'||dir==='es'?'website':'article'],['og:locale',lang==='es'?'es_ES':'en_US'],['og:title',title],['og:description',desc],['og:url',address]])
     adaptor.append(head,adaptor.node('meta',{property:k,content:v}));
   adaptor.append(head,adaptor.node('link',{rel:'canonical',href:address}));
 
@@ -159,9 +214,17 @@ for(const page of PAGES){
   const n=await build(page);
   console.log(page+(n?`: ${n} formulas`:''));
 }
+/* a page and its translation must have the same structure: same figures, notes, note links, summaries, sections, formulas.
+   It catches a figure or a note added in one language and forgotten in the other; it cannot check the words. */
+const drift=[];
+for(const page of PAGES.filter(p=>langOf(p)==='en'&&twinOf(p))){
+  const a=shapes.get(page),b=shapes.get(twinOf(page));
+  for(const k in a)if(a[k]!==b[k])drift.push(`  ${k}:\n    ${page}: ${a[k]}\n    ${twinOf(page)}: ${b[k]}`);
+}
+if(drift.length)fail('a page and its translation differ:\n'+drift.join('\n'));
+
 /* for search engines: every page's address, and where that list is */
-const address=page=>SITE+'/'+(dirname(page)==='.'?'':dirname(page)+'/');
 writeFileSync(join(OUT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-  +PAGES.map(p=>`<url><loc>${address(p)}</loc></url>\n`).join('')+'</urlset>\n');
+  +PAGES.map(p=>`<url><loc>${addressOf(p)}</loc></url>\n`).join('')+'</urlset>\n');
 writeFileSync(join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`built ${OUT}/: ${PAGES.length} pages, ${done.size} other files`);

@@ -3,27 +3,28 @@
      - drag the number sideways (mouse or pen)
      - or use the − / + arrows that appear when you point at the number or tap it
      - or focus it and use the arrow keys
-   Styles: .adj in post.css. The − + ↺ symbols come from CSS, so copying the text copies only the number.
+   Styles: .adj in style.css. The − + ↺ symbols come from CSS, so copying the text copies only the number.
 
-   adjustable(el, {value, min, max, step, label, format, onChange})
+   adjustable(el, {value, min, max, step, label, names, format, onChange})
      el        an empty element in the text; the widget is built inside it
      value     the paper's value (the start, and where ↺ goes back to)
      label     what the number is, for screen readers ("q")
+     names     the buttons' names for screen readers, in the page's language: {less, more, reset}
      format    value -> text (default: the value with the step's decimals)
      onChange  called with the new value
    It returns {get, set}. */
 
 const PX_PER_STEP=6;   /* drag distance for one step */
 
-export function adjustable(el,{value,min,max,step,label,format,onChange}){
+export function adjustable(el,{value,min,max,step,label,names={less:'Decrease',more:'Increase',reset:'Back to the first value'},format,onChange}){
   const paper=value,dec=(String(step).split('.')[1]||'').length;
   const fmt=format||(v=>v.toFixed(dec));
   const clamp=v=>Math.min(max,Math.max(min,+v.toFixed(dec)));
   el.classList.add('adj');
-  el.innerHTML=`<button type="button" class="adj-dn" tabindex="-1" aria-label="Decrease ${label}"></button>`
+  el.innerHTML=`<button type="button" class="adj-dn" tabindex="-1" aria-label="${names.less} ${label}"></button>`
     +`<span class="adj-v" role="slider" tabindex="0" aria-label="${label}" aria-valuemin="${min}" aria-valuemax="${max}"></span>`
-    +`<button type="button" class="adj-up" tabindex="-1" aria-label="Increase ${label}"></button>`
-    +`<button type="button" class="adj-reset" title="Back to the paper's value" aria-label="Back to the paper's value of ${label}"></button>`;
+    +`<button type="button" class="adj-up" tabindex="-1" aria-label="${names.more} ${label}"></button>`
+    +`<button type="button" class="adj-reset" title="${names.reset}" aria-label="${names.reset}: ${label}"></button>`;
   const v=el.querySelector('.adj-v');
   let cur=paper;
 

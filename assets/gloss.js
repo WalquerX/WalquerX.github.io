@@ -5,6 +5,7 @@
 (()=>{
   const KEY='gloss',root=document.documentElement;
   try{if(localStorage.getItem(KEY)==='off')root.dataset.gloss='off'}catch{}
+  const T={es:{show:'Mostrar resúmenes',hide:'Ocultar resúmenes'}}[root.lang]||{show:'Show summaries',hide:'Hide summaries'};   /* by <html lang> */
   addEventListener('DOMContentLoaded',()=>{
     if(![...document.querySelectorAll('.gloss')].some(g=>g.textContent.trim()))return;
     const bar=document.querySelector('nav.back');if(!bar)return;
@@ -12,7 +13,7 @@
     b.type='button';b.className='gloss-toggle';
     const sync=()=>{
       const off=root.dataset.gloss==='off';
-      b.textContent=off?'Show summaries':'Hide summaries';
+      b.textContent=off?T.show:T.hide;
       b.setAttribute('aria-pressed',String(!off));
     };
     b.onclick=()=>{

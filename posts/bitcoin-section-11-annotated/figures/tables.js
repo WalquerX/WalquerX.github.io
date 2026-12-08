@@ -7,7 +7,7 @@ import {RESULTS,SOLVE} from '../data.js';
 import {attackerP,samePoint} from '../model.js';
 import {adjustable} from '../../../assets/lib/adjust.js';
 
-export function mount(root,store){
+export function mount(root,store,{UI}){
   const box=root.querySelector('.tables');
   if(root.dataset.table==='results'){
     box.innerHTML=Object.entries(RESULTS).map(([q,rows],t)=>
@@ -16,7 +16,7 @@ export function mount(root,store){
     Object.entries(RESULTS).forEach(([q0,rows],t)=>{
       const table=box.children[t],cells=[...table.querySelectorAll('tbody td:last-child')];
       adjustable(table.querySelector('.qadj'),{
-        value:+q0,min:0.01,max:0.49,step:0.01,label:'q',
+        value:+q0,min:0.01,max:0.49,step:0.01,label:'q',names:UI.adj,
         format:v=>String(+v.toFixed(2)),            /* 0.1 like the paper, 0.15 when changed */
         onChange:q=>{
           const rq=[...store.get().rq];rq[t]=q;store.set({rq});   /* the graph under the tables follows */

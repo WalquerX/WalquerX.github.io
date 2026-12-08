@@ -1,10 +1,8 @@
 /* Symbol tooltips: point at (or tap) p, q, q_z, z, k or λ anywhere in the text to see what it stands for.
-   The definitions are SYMBOLS in data.js.
+   The definitions are SYMBOLS in text.en.js / text.es.js.
    Found automatically: <i>p</i>, <i>q</i>, <i>z</i>, <i>k</i>, <i>q<sub>z</sub></i>, and every λ in plain text.
    Inside MathJax, mark a symbol in the TeX with \class{sym-p}{p} (sym-q, sym-z, ...).
    Not marked: code, the quiz, the notes panel, and anything inside [data-nosym] (where a letter means something else). */
-import {SYMBOLS} from '../data.js';
-
 const SKIP='pre,code,script,template,mjx-container,#fig-check,.notes,[data-nosym]';
 
 function mark(root){
@@ -32,7 +30,7 @@ const symOf=el=>{
   return[null,null];
 };
 
-export function mount(root){
+export function mount(root,store,{SYMBOLS}){
   mark(root);
   const tip=document.createElement('div');tip.className='symtip';tip.id='symtip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);
   let cur=null;
