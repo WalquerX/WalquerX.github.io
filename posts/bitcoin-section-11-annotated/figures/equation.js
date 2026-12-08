@@ -10,7 +10,14 @@ export function mount(root,store,{UI}){
     cz.hidden=!on;plain.hidden=on;tog.setAttribute('aria-pressed',String(on));
     tog.textContent=on?UI.colourOff:UI.colourOn;
   };
-  tog.onclick=()=>show(cz.hidden);
+  /* The button is under the explanation. Opening it adds a long block above the button, and the browser would keep
+     the button in place, so the reader would land at the end. Instead the top of the figure stays where it was:
+     reading starts at the beginning of the coloured view. */
+  tog.onclick=()=>{
+    const top=root.getBoundingClientRect().top;
+    show(cz.hidden);
+    scrollBy({top:root.getBoundingClientRect().top-top,behavior:'instant'});
+  };
 
   /* In the formula (SVG from MathJax), draw a tinted box behind the highlighted part. */
   const boxes=k=>{
@@ -34,6 +41,14 @@ export function mount(root,store,{UI}){
     const k=m&&(m.getAttribute('class')||'').match(/(?:^|\s)t-([a-f])(?:\s|$)/);
     set(k?k[1]:null);
   };
+  /* The colour-coded Poisson term (.pcc, equation 3) has its own colours: each coloured element says color:var(--b), --o, --g or --p.
+     Pointing at one (or tapping it) lights every element of the same colour in the block. */
+  root.querySelectorAll('.pcc').forEach(pcc=>{
+    const key=e=>{const m=e.target.closest('[style*="color:var(--"]');return m&&pcc.contains(m)?(m.getAttribute('style').match(/color:var\(--([bogp])\)/)||[])[1]:null};
+    const hl=e=>{const k=key(e);if(k)pcc.dataset.hl=k;else delete pcc.dataset.hl};
+    pcc.addEventListener('mouseover',hl);pcc.addEventListener('click',hl);
+    pcc.addEventListener('mouseleave',()=>delete pcc.dataset.hl);
+  });
   cz.addEventListener('mouseover',pick);
   cz.addEventListener('click',pick);
   cz.addEventListener('mouseleave',()=>set(null));

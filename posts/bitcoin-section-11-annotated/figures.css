@@ -183,3 +183,18 @@ svg.graph{display:block;width:100%;height:auto;font-family:var(--sans);touch-act
 .notes ol.big li{margin-bottom:.4em}
 .dots1k{position:relative;width:280px;height:175px;background:radial-gradient(circle,var(--mute) 1.4px,transparent 1.9px) 0 0/7px 7px;margin:2px 0 6px}
 .dots1k i{position:absolute;left:161px;top:77px;width:7px;height:7px;border-radius:50%;background:var(--s2);box-shadow:0 0 0 3px color-mix(in srgb,var(--s2) 30%,transparent)}
+
+/* ---- the Poisson term, colour-coded (equation 3, "Why the term"): blue P(k), orange λ^k, green k!, purple e^−λ.
+   The block (class pcc) names its colours in its own style attribute; here its text variables take the blog's colours,
+   so it follows light and dark mode. In dark mode, blue, green and purple are too dark to read (under 3:1),
+   so lighter shades of the same colours replace them, in the block and in the derivation's formulas alike. */
+.pcc{--text-primary:var(--ink);--text-secondary:var(--mute);--font-voice:var(--serif)}
+:root[data-theme=dark] .pcc{--b:#6AA6E8!important;--g:#3DB892!important;--p:#9D95EC!important}
+:root[data-theme=dark] #fig-eq3 g[fill="#185FA5"]{fill:#6AA6E8;stroke:#6AA6E8}
+:root[data-theme=dark] #fig-eq3 g[fill="#0F6E56"]{fill:#3DB892;stroke:#3DB892}
+:root[data-theme=dark] #fig-eq3 g[fill="#534AB7"]{fill:#9D95EC;stroke:#9D95EC}
+/* pointing at a coloured part lights every part of that colour (figures/equation.js sets data-hl), like the other coloured explanations */
+.pcc [style*="color:var(--"]{border-radius:3px;transition:background .15s,box-shadow .15s;cursor:default}
+.pcc[data-hl=b] [style*="color:var(--b)"],.pcc[data-hl=o] [style*="color:var(--o)"],.pcc[data-hl=g] [style*="color:var(--g)"],.pcc[data-hl=p] [style*="color:var(--p)"]
+  {background:color-mix(in srgb,currentColor 16%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,currentColor 16%,transparent)}
+@media(prefers-reduced-motion:reduce){.pcc [style*="color:var(--"]{transition:none}}

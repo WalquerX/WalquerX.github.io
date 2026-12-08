@@ -264,7 +264,86 @@
 </div>
 <p><b>Una trampa:</b> no pongas la <i>k</i> promedio en la ecuación (1) en su lugar. En el juego, la <i>k</i> promedio es 1, y en <i>k</i> = 1 la probabilidad de ganar es 1/2, no 3/8. En el ataque, con <i>q</i> = 0.1 y <i>z</i> = 6, poner <i>k</i> = &lambda; &asymp; 0.67 en la ecuación (1) da 0.0000081, pero la suma da 0.0002428, 30 veces más. Las ventajas grandes y raras pesan mucho más que las pequeñas y comunes.</p></dd>
 <dt><span class="tw t-b">Por qué el término &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!</span></dt>
-<dd>Es la probabilidad de Poisson de exactamente <i>k</i> bloques, con la media &lambda; de la ecuación (2). Ejemplo: con <i>q</i> = 0.1 y <i>z</i> = 6, &lambda; &asymp; 0.67, y la probabilidad de <i>k</i> = 0 es de unos 0.51, la de <i>k</i> = 1 de unos 0.34, la de <i>k</i> = 2 de unos 0.11.</dd>
+<dd><div class="pcc" style="--o:#D85A30;--g:#0F6E56;--p:#534AB7;--b:#185FA5;padding:.25rem 0 .5rem;max-width:680px">
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">El término de Poisson con cada parte en un color, y una frase que usa los mismos colores.</h2>
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;margin:0 0 .9rem">
+<span style="color:var(--b)">P(k)</span><span>=</span>
+<span style="display:inline-flex;flex-direction:column;align-items:center">
+<span><span style="color:var(--o)">λ<sup>k</sup></span>&nbsp;<span style="color:var(--p)">e<sup>−λ</sup></span></span>
+<span style="border-top:1.5px solid var(--text-primary,#1f1f1f);width:100%;margin:4px 0"></span>
+<span style="color:var(--g)">k!</span></span>
+</div>
+<p style="font-size:17px;line-height:1.6;margin:0 0 .9rem;font-family:var(--font-voice,Georgia,serif)">
+Mientras el comerciante espera las confirmaciones, la <span style="color:var(--b);font-weight:500">probabilidad de que el atacante encuentre exactamente k bloques</span> es: <span style="color:var(--o);font-weight:500">encuentra k bloques, cada uno con λ de probabilidad</span>, <span style="color:var(--g);font-weight:500">en cualquier orden</span>, <span style="color:var(--p);font-weight:500">y no encuentra ningún otro bloque</span>.
+</p>
+<div style="display:grid;grid-template-columns:56px 1fr;gap:6px 12px;font-size:15px;line-height:1.5;align-items:baseline">
+<span style="color:var(--b);font-size:17px">P(k)</span><span style="color:var(--text-secondary,#666)">¿Qué tan probable es que el atacante tenga exactamente k bloques cuando el comerciante acepta?</span>
+<span style="color:var(--o);font-size:17px">λ<sup>k</sup></span><span style="color:var(--text-secondary,#666)">Encuentra k bloques. Cada bloque añade una λ más.</span>
+<span style="color:var(--g);font-size:17px">k!</span><span style="color:var(--text-secondary,#666)">Los bloques son idénticos, así que todos los órdenes cuentan como uno.</span>
+<span style="color:var(--p);font-size:17px">e<sup>−λ</sup></span><span style="color:var(--text-secondary,#666)">No encuentra ningún otro bloque. Cada intento de hash es una disminución muy pequeña en la probabilidad de cero bloques. Muchas disminuciones muy pequeñas multiplicadas entre sí dan 1/e por cada bloque de promedio, así que un promedio de λ da (1/e)<sup>λ</sup> = e<sup>−λ</sup>.</span>
+</div>
+</div>
+
+<details class="der">
+<summary><h2>Mostrar la deducción</h2></summary>
+<ol class="steps">
+<li><p><b>El promedio, lambda.</b> Los mineros honestos encuentran bloques a una tasa \(p\). El atacante encuentra bloques a una tasa \(q\). Por cada bloque honesto, el atacante encuentra \(q/p\) bloques en promedio. El comerciante espera \(z\) bloques honestos. Durante ese tiempo, el número esperado de bloques del atacante es</p>
+<div class="m2">\[ \lambda = z \frac{q}{p} \]</div></li>
+
+<li><p><b>Los intentos de hash son ensayos de Bernoulli.</b> Sea \(n\) el número de intentos de hash que hace el atacante en la ventana. Cada intento gana con probabilidad \(s = \text{objetivo} / 2^{256}\). Los intentos son independientes y tienen la misma probabilidad. El número esperado de victorias es \(n s\), así que</p>
+<div class="m2">\[ n s = \lambda \quad\Rightarrow\quad s = \frac{\lambda}{n} \]</div>
+<p>Fíjate en la dirección: el objetivo de dificultad da \(s\), y \(\lambda\) es una consecuencia. En la deducción escribimos \(s\) como \(\lambda / n\) solo para que el límite sea fácil.</p></li>
+
+<li><p><b>Exactamente k victorias en n intentos.</b></p>
+<p><b>Un patrón específico.</b> Ejemplo con \(n = 5\) y \(k = 2\): el patrón G G P P P (G gana, P pierde) tiene probabilidad \(s \cdot s \cdot (1-s)(1-s)(1-s) = s^2 (1-s)^3\). El patrón P G P P G tiene la misma probabilidad. En general, cada patrón con \(k\) victorias tiene probabilidad</p>
+<div class="m2">\[ s^k (1-s)^{n-k} \]</div>
+<p><b>El número de patrones.</b> Elige una posición para la primera victoria: \(n\) opciones. Para la segunda victoria: \(n-1\) opciones. Para \(k\) victorias, el conteo ordenado es \(n(n-1)\cdots(n-k+1)\). Las victorias son idénticas, así que el conteo ordenado incluye cada patrón \(k!\) veces (el número de formas de poner \(k\) elementos en orden). Por lo tanto</p>
+<div class="m2">\[ \binom{n}{k} = \frac{n(n-1)\cdots(n-k+1)}{k!} \]</div>
+<p>Ejemplo: \(n = 5\), \(k = 2\) da \(5 \cdot 4 = 20\) selecciones ordenadas, y \(20 / 2! = 10\) patrones.</p>
+<p><b>Juntando todo</b> (la fórmula binomial, exacta para \(n\) intentos):</p>
+<div class="m2">\[ P(k) = \binom{n}{k} s^k (1-s)^{n-k} \]</div></li>
+
+<li><p><b>Hacer n muy grande.</b> Pon \(s = \lambda / n\):</p>
+<div class="m2">\[ P(k) = \binom{n}{k} \left(\frac{\lambda}{n}\right)^k \left(1 - \frac{\lambda}{n}\right)^{n-k} \]</div>
+<p><b>Parte A: la parte de conteo y la parte de éxito.</b></p>
+<div class="m2">\[ \binom{n}{k}\frac{\lambda^k}{n^k} = \frac{\lambda^k}{k!} \cdot \frac{n}{n} \cdot \frac{n-1}{n} \cdots \frac{n-k+1}{n} \]</div>
+<p>Hay \(k\) fracciones, y \(k\) es pequeño. Cuando \(n\) es muy grande, cada fracción es casi 1 (para \(n = 10^6\), \((n-1)/n = 0.999999\)). Así que esta parte se convierte en \(\lambda^k / k!\).</p>
+<p>El \(n^k\) del conteo y el \(n^k\) de \(\lambda / n\) se cancelan. Más intentos dan más posiciones, pero cada intento tiene una probabilidad menor. Los dos efectos son iguales.</p>
+<p><b>Parte B: la parte de fracaso.</b></p>
+<div class="m2">\[ \left(1 - \frac{\lambda}{n}\right)^{n-k} = \left(1 - \frac{\lambda}{n}\right)^{n} \cdot \left(1 - \frac{\lambda}{n}\right)^{-k} \]</div>
+<p>El segundo factor se convierte en 1. El primer factor es la probabilidad de que fallen los \(n\) intentos. Con \(\lambda = 2\):</p>
+<div class="scroll"><table class="cases ex">
+<thead><tr><th>\(n\)</th><th>\((1 - 2/n)^n\)</th></tr></thead>
+<tbody>
+<tr><td>10</td><td>0.1074</td></tr>
+<tr><td>100</td><td>0.1326</td></tr>
+<tr><td>1000</td><td>0.1351</td></tr>
+<tr><td>límite</td><td>\(e^{-2} = 0.1353\)</td></tr>
+</tbody></table></div>
+<p>En general, \((1 - \lambda/n)^n \to e^{-\lambda}\). Es el mismo límite que el del interés compuesto continuo, con un signo menos. Así que \(e^{-\lambda}\) es la probabilidad de cero bloques del atacante en la ventana.</p>
+<p><b>Juntando todo:</b></p>
+<div class="m2">\[ \color{#185FA5}{P(k)} = \frac{\color{#D85A30}{\lambda^k} \color{#534AB7}{e^{-\lambda}}}{\color{#0F6E56}{k!}} \]</div>
+<div class="scroll"><table class="cases">
+<thead><tr><th>Parte</th><th>Color</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td>\(\color{#D85A30}{\lambda^k}\)</td><td>naranja</td><td>\(k\) intentos tienen éxito</td></tr>
+<tr><td>\(\color{#0F6E56}{1/k!}\)</td><td>verde</td><td>el orden de los \(k\) bloques no importa</td></tr>
+<tr><td>\(\color{#534AB7}{e^{-\lambda}}\)</td><td>morado</td><td>todos los demás intentos fallan</td></tr>
+</tbody></table></div>
+<p>Comprobación: para \(k = 0\), \(P(0) = e^{-\lambda}\), la probabilidad de que no haya ningún bloque del atacante. Esto coincide con la Parte B.</p></li>
+
+<li><p><b>En la fórmula de la sección 11.</b> Cuando el comerciante tiene \(z\) bloques, el atacante tiene \(k\) bloques:</p>
+<ul>
+<li>Si \(k &gt; z\), el atacante ya va adelante. Su probabilidad de ganar es 1.</li>
+<li>Si \(k \le z\), va \(z - k\) bloques atrás. Por la ruina del apostador, su probabilidad de alcanzar la cadena es \((q/p)^{z-k}\).</li>
+</ul>
+<p>Por la ley de la probabilidad total:</p>
+<div class="m2">\[ P = \sum_{k=0}^{\infty} \frac{\lambda^k e^{-\lambda}}{k!} \cdot \begin{cases} (q/p)^{z-k} &amp; k \le z \\ 1 &amp; k &gt; z \end{cases} \]</div>
+<p>Las probabilidades de Poisson para todas las \(k\) suman 1. Así que el paper escribe la suma infinita como una suma finita:</p>
+<div class="m2">\[ P = 1 - \sum_{k=0}^{z} \frac{\lambda^k e^{-\lambda}}{k!} \left(1 - (q/p)^{z-k}\right) \]</div></li>
+</ol>
+<p><b>Nota: esto es una aproximación.</b> El paper usa una \(\lambda\) fija. Pero el tiempo que necesita la cadena honesta para \(z\) bloques también es aleatorio. Por lo tanto el término de Poisson es una aproximación. Grunspan y Pérez-Marco ("Double spend races", 2017) dan la distribución exacta del avance del atacante, que es una distribución binomial negativa.</p>
+</details></dd>
 <dt><span class="tw t-d">Por qué</span> <span class="tw t-e">la potencia <i>z</i> &minus; <i>k</i></span></dt>
 <dd>Si tiene <i>k</i> bloques, ahora va <i>z</i> &minus; <i>k</i> bloques atrás. De aquí en adelante, la carrera es la misma que en la ecuación (1), solo que con una brecha menor. Así que su probabilidad de alcanzar alguna vez la cadena es (<i>q</i>/<i>p</i>)<sup><i>z</i>&minus;<i>k</i></sup>.</dd>
 <dt><span class="tw t-a">Por qué 1</span></dt>
