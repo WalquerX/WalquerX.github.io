@@ -4,7 +4,7 @@
    a right answer, or "Yes", removes it. The "To review" chip shows them. Keyed by the question text. */
 import {within} from '../../../assets/lib/dom.js';
 
-const TAGS=['All','Principle','Shape','Intuition','Notation'];
+const TAGS=['All','Principle','Shape','Intuition','Model'];
 const KEY='s11-review';
 let review=new Set();try{review=new Set(JSON.parse(localStorage.getItem(KEY))||[])}catch{}
 const mark=(q,wrong)=>{wrong?review.add(q.q):review.delete(q.q);try{localStorage.setItem(KEY,JSON.stringify([...review]))}catch{}};
