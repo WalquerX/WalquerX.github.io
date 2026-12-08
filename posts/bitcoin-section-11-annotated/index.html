@@ -257,7 +257,13 @@
 <li>Out of your sight, someone flips a coin until it shows heads. Each tail that comes before that heads gives you 1 point. Call those points <i>k</i>.</li>
 <li>Then you flip the coin one time. If it shows heads, you get 1 more point.</li>
 </ol>
-<p>You win if you reach 2 points. So with <i>k</i> = 0 you cannot win, with <i>k</i> = 1 you win if your flip shows heads, and with <i>k</i> of 2 or more you have already won. It has the same shape as the attack: <i>k</i> is a head start you cannot see, like the attacker's secret blocks, and what happens next depends on it.</p>
+<p>You win if you reach 2 points. What happens depends on how many points the hidden tails gave you, <i>k</i>:</p>
+<ul>
+<li><b>No tails (<i>k</i> = 0):</b> you have 0 points. Your flip gives you 1 point at most, so you cannot reach 2: you lose.</li>
+<li><b>One tail (<i>k</i> = 1):</b> you have 1 point and need 1 more. You win only if your flip shows heads.</li>
+<li><b>Two tails or more (<i>k</i> of 2 or more):</b> you already have 2 points. You won before your flip.</li>
+</ul>
+<p>It has the same shape as the attack: <i>k</i> is a head start you cannot see, like the attacker's secret blocks, and what happens next depends on it.</p>
 <p><b>How likely is a win, before you know <i>k</i>?</b> Count. Imagine the game played 1000 times. In half of them, 500, the first coin already shows heads: <i>k</i> = 0. In half of the other 500, so 250, it shows tails and then heads: <i>k</i> = 1. In the remaining 250 at least two tails come: <i>k</i> of 2 or more. Now count the wins in each group:</p>
 <div class="scroll"><table class="cases ex">
 <thead><tr><th><i>k</i></th><th>Games with this <i>k</i></th><th>Of those, games you win</th></tr></thead>

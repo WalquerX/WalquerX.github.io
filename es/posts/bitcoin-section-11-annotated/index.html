@@ -255,7 +255,13 @@
 <li>Sin que lo veas, alguien lanza una moneda hasta que sale cara. Cada cruz que sale antes de esa cara te da 1 punto. Llamamos <i>k</i> a esos puntos.</li>
 <li>Después tú lanzas la moneda una sola vez. Si sale cara, ganas 1 punto más.</li>
 </ol>
-<p>Ganas si llegas a 2 puntos. Así que con <i>k</i> = 0 no puedes ganar, con <i>k</i> = 1 ganas si tu lanzamiento sale cara, y con <i>k</i> de 2 o más ya ganaste. Es la misma forma que el ataque: <i>k</i> es una ventaja que no ves, como los bloques secretos del atacante, y lo que pase después depende de ella.</p>
+<p>Ganas si llegas a 2 puntos. Lo que pase depende de cuántos puntos te dieron las cruces escondidas, <i>k</i>:</p>
+<ul>
+<li><b>Ninguna cruz (<i>k</i> = 0):</b> tienes 0 puntos. Tu lanzamiento te da como mucho 1 punto, así que no llegas a 2: pierdes.</li>
+<li><b>Una cruz (<i>k</i> = 1):</b> tienes 1 punto y te falta 1. Ganas solo si tu lanzamiento sale cara.</li>
+<li><b>Dos cruces o más (<i>k</i> de 2 o más):</b> ya tienes 2 puntos. Ganaste antes de lanzar.</li>
+</ul>
+<p>Es la misma forma que el ataque: <i>k</i> es una ventaja que no ves, como los bloques secretos del atacante, y lo que pase después depende de ella.</p>
 <p><b>¿Qué tan probable es ganar, antes de saber <i>k</i>?</b> Cuenta. Imagina el juego jugado 1000 veces. En la mitad, 500, la primera moneda ya sale cara: <i>k</i> = 0. En la mitad de las otras 500, o sea 250, sale cruz y luego cara: <i>k</i> = 1. En las 250 restantes salen al menos dos cruces: <i>k</i> de 2 o más. Ahora cuenta las victorias en cada grupo:</p>
 <div class="scroll"><table class="cases ex">
 <thead><tr><th><i>k</i></th><th>Juegos con esta <i>k</i></th><th>De esos, juegos que ganas</th></tr></thead>
