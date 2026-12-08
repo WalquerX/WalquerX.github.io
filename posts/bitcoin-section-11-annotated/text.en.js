@@ -35,7 +35,7 @@ export const SYMBOLS={
   qz:{label:'<i>q<sub>z</sub></i>',def:'probability the attacker will ever catch up from <i>z</i> blocks behind'},
   z:{label:'<i>z</i>',def:'the number of blocks added after the transaction'},
   k:{label:'<i>k</i>',def:'the number of blocks the attacker may have found so far'},
-  lambda:{label:'&lambda;',def:'his expected number from equation (2)'}
+  lambda:{label:'&lambda;',def:'the number of blocks the attacker is expected to have found while the recipient waits (equation 2: &lambda; = <i>z</i>&middot;<i>q</i>/<i>p</i>)'}
 };
 
 /* Interface words of the figures. */
