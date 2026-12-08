@@ -59,6 +59,7 @@ table.res td:last-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-s
 .cz .ex td:not(:first-child),.cz .ex th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cz .ex tr.sum td{font-weight:700;border-top:1px solid var(--ink)}
 .cz .exbox{background:var(--code);border-radius:8px;padding:12px 14px 4px;margin:8px 0 6px}
+.cz .exbox ol{margin:0 0 .6em;padding-left:1.3em}
 .cz .tex pre .tw{font-weight:700}
 @media(max-width:600px){
   .math{font-size:16px}.cz .m2{font-size:15px}

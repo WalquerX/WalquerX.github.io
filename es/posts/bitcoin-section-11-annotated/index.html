@@ -250,7 +250,12 @@
 <p>Lo mismo como un conteo: imagina este momento muchas veces. Agrupa las veces según cuántos bloques tiene. Cuenta cuántas veces alcanza la cadena en cada grupo, y suma los grupos. Ese total, sobre todas las veces, es su probabilidad.</p>
 <p>La suma llega hasta infinito porque no hay un número máximo de bloques que pueda haber encontrado. Cada intento de hash puede tener éxito, pase lo que pase antes, así que con suficiente suerte podría encontrar cualquier número de bloques en ese tiempo. Cada bloque más es mucho menos probable, así que los términos para <i>k</i> grandes son diminutos.</p>
 <div class="exbox" data-nosym>
-<p><b>Ejemplo.</b> Un juego que juegas una sola vez. Alguien lanza una moneda hasta que salga cara, sin que lo veas. Sea <i>k</i> el número de cruces antes de la primera cara: 0 con probabilidad 1/2, 1 con probabilidad 1/4, 2 o más con probabilidad 1/4. Ganas con esta regla, que tiene la misma forma que la ecuación (3): con <i>k</i> = 0 pierdes, con <i>k</i> = 1 ganas la mitad de las veces, y con <i>k</i> &ge; 2 siempre ganas. ¿Cuál es tu probabilidad de ganar?</p>
+<p><b>Ejemplo.</b> Un juego que juegas una sola vez, en dos partes. Para ganar necesitas 2 puntos.</p>
+<ol>
+<li>Sin que lo veas, alguien lanza una moneda hasta que sale cara y cuenta las cruces que salieron antes. Ese número es <i>k</i>, y te da <i>k</i> puntos. <i>k</i> = 0 con probabilidad 1/2, <i>k</i> = 1 con probabilidad 1/4, y 2 o más con probabilidad 1/4.</li>
+<li>Después tú lanzas la moneda una sola vez: si sale cara, sumas 1 punto.</li>
+</ol>
+<p>Con <i>k</i> = 0 pierdes, porque con un solo lanzamiento llegas como mucho a 1 punto. Con <i>k</i> = 1 ganas si tu lanzamiento sale cara: la mitad de las veces. Con <i>k</i> &ge; 2 ya ganaste. Tiene la misma forma que la ecuación (3): <i>k</i> es una ventaja que no ves, como los bloques secretos del atacante, y tu probabilidad de ganar depende de ella. ¿Cuál es tu probabilidad de ganar, antes de saber <i>k</i>?</p>
 <p>Imagina el juego jugado 1000 veces, y agrupa los juegos según <i>k</i>:</p>
 <div class="scroll"><table class="cases ex">
 <thead><tr><th><i>k</i></th><th>Juegos con esta <i>k</i></th><th>De esos, juegos que ganas</th></tr></thead>
