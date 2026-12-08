@@ -10,13 +10,14 @@ export function mount(root,store,{UI}){
     cz.hidden=!on;plain.hidden=on;tog.setAttribute('aria-pressed',String(on));
     tog.textContent=on?UI.colourOff:UI.colourOn;
   };
-  /* The button is under the explanation. Opening it adds a long block above the button, and the browser would keep
-     the button in place, so the reader would land at the end. Instead the top of the figure stays where it was:
-     reading starts at the beginning of the coloured view. */
+  /* The button is under the explanation, so the page would jump when the explanation opens or closes.
+     Opening: the top of the figure stays where it was, so reading starts at the beginning of the coloured view.
+     Closing: the button stays where it was, so the plain equation is right above it and the paper's text right below:
+     the reader is back where they were, not further down the article. */
   tog.onclick=()=>{
-    const top=root.getBoundingClientRect().top;
-    show(cz.hidden);
-    scrollBy({top:root.getBoundingClientRect().top-top,behavior:'instant'});
+    const opening=cz.hidden,anchor=opening?root:tog,top=anchor.getBoundingClientRect().top;
+    show(opening);
+    scrollBy({top:anchor.getBoundingClientRect().top-top,behavior:'instant'});
   };
 
   /* In the formula (SVG from MathJax), draw a tinted box behind the highlighted part. */
