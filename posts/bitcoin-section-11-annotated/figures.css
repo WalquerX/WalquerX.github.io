@@ -205,3 +205,16 @@ svg.graph{display:block;width:100%;height:auto;font-family:var(--sans);touch-act
 .pcc[data-hl=b] [style*="color:var(--b)"],.pcc[data-hl=o] [style*="color:var(--o)"],.pcc[data-hl=g] [style*="color:var(--g)"],.pcc[data-hl=p] [style*="color:var(--p)"]
   {background:color-mix(in srgb,currentColor 16%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,currentColor 16%,transparent)}
 @media(prefers-reduced-motion:reduce){.pcc [style*="color:var(--"]{transition:none}}
+
+/* ---- the coin game as a tree (equation 3, example): flips from left to right, results in the last column */
+.cz .tree{display:block;width:100%;min-width:560px;height:auto;font-family:var(--sans);margin:4px 0 10px}
+.tree text{font-size:13px;fill:var(--ink)}
+.tree .h{font-size:11.5px;fill:var(--mute)}
+.tree .b{font-weight:600}
+.tree .k{fill:var(--mute)}
+.tree .n{font-size:11px;font-style:italic;fill:var(--mute)}
+.tree .win{fill:var(--ok);font-weight:600}
+.tree .lose{fill:var(--mute)}
+.tree path{fill:none;stroke:var(--mute);stroke-width:1.2}
+.tree .dash{stroke-dasharray:3 4}
+.tree .sum{stroke:var(--ink)}
