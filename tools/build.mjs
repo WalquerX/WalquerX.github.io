@@ -15,6 +15,7 @@
        The two must have the same figures, notes, summaries, sections and formulas;
    - HTML comments are removed.
    Also sitemap.xml (every page) and robots.txt (which points to it).
+   It also checks the house style of the explanations (checkStyle below; README "Writing explanations").
    The build stops with an error (and the live site keeps its last version) on: a TeX error, a missing description,
    a wrong <html lang>, a link to a page that does not exist, a file that does not exist, a translation whose structure differs. */
 import {execFileSync} from 'node:child_process';
@@ -68,6 +69,46 @@ const LANGS={en:['EN','English'],es:['ES','Español']};   /* the switch shows th
 const langOf=page=>page.startsWith('es/')?'es':'en';
 const twinOf=page=>{const t=langOf(page)==='es'?page.slice(3):'es/'+page;return PAGES.includes(t)?t:null};
 const shapes=new Map();                              /* page -> its structure, to compare a page with its twin */
+const warnings=[];
+
+/* ---- house style for the explanations of an equation (<div class="cz">), see README "Writing explanations".
+   Each rule is one that was broken before and made the explanations messy. */
+const FOLDS={en:['Derivation:','Example:'],es:['Deducción:','Ejemplo:']};
+function checkStyle(page,lang,source,doc,all,cls){
+  const errs=[];
+  if(/<[^>]*\sstyle\s*=/i.test(source.replace(/<pre[\s\S]*?<\/pre>/g,'')))
+    errs.push('an inline style="..." attribute: give the element a class and style it in style.css or figures.css');
+  const text=n=>{const t=[];(function w(x){for(const c of adaptor.childNodes(x)){const k=adaptor.kind(c);if(k==='#text')t.push(adaptor.value(c));else if(k!=='#comment')w(c)}})(n);
+    return t.join(' ').replace(/\s+/g,' ').trim()};                /* the text, with a space between elements (table cells!) */
+  const prevEl=n=>{let x=n;do x=adaptor.previous?adaptor.previous(x):null;while(x&&adaptor.kind(x)==='#text');return x};
+  for(const cz of all('div').filter(e=>cls(e,'cz'))){
+    const fig=adaptor.getAttribute(adaptor.parent(cz),'id')||'?';
+    /* the hint sits right under the coloured equation */
+    const hint=adaptor.childNodes(cz).find(e=>adaptor.kind(e)==='p'&&cls(e,'hint'));
+    if(hint){const prev=prevEl(hint);if(!prev||!cls(prev,'eqrow'))errs.push(`${fig}: the hint (p.hint) must come right after the coloured equation (div.eqrow)`)}
+    /* every fold is named "Derivation: ..." or "Example: ..." */
+    const sub=[];(function w(n){for(const c of adaptor.childNodes(n))if(!['#text','#comment'].includes(adaptor.kind(c))){sub.push(c);w(c)}})(cz);
+    for(const sm of sub.filter(e=>adaptor.kind(e)==='summary')){
+      const t=text(sm);if(!FOLDS[lang].some(f=>t.startsWith(f)))errs.push(`${fig}: fold "${t}" must start with ${FOLDS[lang].join(' or ')}`);
+    }
+    /* numbers: 1000 and 1 000 000, never 1,000 */
+    const m=text(cz).match(/\b\d{1,3},\d{3}\b/);if(m)errs.push(`${fig}: write ${m[0]} without the comma (1000, 1 000 000)`);
+    /* a "Why" answer is short; examples and derivations go in a fold under it */
+    for(const dd of sub.filter(e=>adaptor.kind(e)==='dd')){
+      let words=0;(function w(n){for(const c of adaptor.childNodes(n)){const k=adaptor.kind(c);
+        if(k==='#text')words+=adaptor.value(c).split(/\s+/).filter(Boolean).length;
+        else if(k!=='#comment'&&k!=='details'&&!cls(c,'pcc')&&k!=='mjx-container')w(c)}})(dd);
+      if(words>120)warnings.push(`${page} ${fig}: a "Why" answer has ${words} words outside folds; keep it short and move the rest into a fold`);
+    }
+  }
+  /* a single letter in the text is <i>k</i>, not \(k\); the math font is for formulas */
+  for(const item of doc.math){
+    if(item.display||!/^\s*(?:[A-Za-z]|\\lambda)\s*$/.test(item.math))continue;
+    let n=item.typesetRoot,inCz=false;while(n){if(adaptor.kind(n)!=='#text'&&cls(n,'cz')){inCz=true;break}n=adaptor.parent(n)}
+    if(inCz)errs.push(`\\(${item.math.trim()}\\) in an explanation: write it as <i>${item.math.trim().replace('\\lambda','&lambda;')}</i> (or &lambda;)`);
+  }
+  if(errs.length)fail(`${page} breaks the house style:\n  `+[...new Set(errs)].join('\n  '));
+}
 
 /* ---- published files: asset(source path, kind) writes it once, under its hashed name, and returns the output path */
 const done=new Map();
@@ -112,7 +153,8 @@ async function build(page){
     inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],
     formatError:(jax,err)=>fail(`TeX error in ${page}: ${err.message}`)});
   const svg=new SVG({fontCache:'global'});
-  const doc=mathjax.document(readFileSync(page,'utf8'),{InputJax:tex,OutputJax:svg});
+  const source=readFileSync(page,'utf8');
+  const doc=mathjax.document(source,{InputJax:tex,OutputJax:svg});
   doc.render();
   const d=doc.document,head=adaptor.head(d),html=adaptor.root(d),formulas=[...doc.math].length;
   const lang=langOf(page),twin=twinOf(page);
@@ -122,6 +164,7 @@ async function build(page){
   const all=tag=>{const r=[];walk(html,n=>{if(adaptor.kind(n)===tag)r.push(n)});return r};
   const attrs=(els,a)=>els.map(e=>adaptor.getAttribute(e,a)).filter(Boolean);
   const cls=(e,c)=>(adaptor.getAttribute(e,'class')||'').split(/\s+/).includes(c);
+  checkStyle(page,lang,source,doc,all,cls);
   shapes.set(page,{
     'figures (section.figure ids)':attrs(all('section').filter(e=>cls(e,'figure')),'id').join(' '),
     'notes (template data-note)':attrs(all('template'),'data-note').sort().join(' '),
@@ -227,4 +270,5 @@ if(drift.length)fail('a page and its translation differ:\n'+drift.join('\n'));
 writeFileSync(join(OUT,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   +PAGES.map(p=>`<url><loc>${addressOf(p)}</loc></url>\n`).join('')+'</urlset>\n');
 writeFileSync(join(OUT,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+for(const w of warnings)console.warn('warning: '+w);
 console.log(`built ${OUT}/: ${PAGES.length} pages, ${done.size} other files`);

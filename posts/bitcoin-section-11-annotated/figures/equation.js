@@ -41,11 +41,10 @@ export function mount(root,store,{UI}){
     const k=m&&(m.getAttribute('class')||'').match(/(?:^|\s)t-([a-f])(?:\s|$)/);
     set(k?k[1]:null);
   };
-  /* The colour-coded Poisson term (.pcc, equation 3) has its own colours: each coloured element says color:var(--b), --o, --g or --p.
-     Pointing at one (or tapping it) lights every element of the same colour in the block. */
+  /* The colour-coded Poisson term (.pcc, equation 3): each coloured part has the class c-b, c-o, c-g or c-p.
+     Pointing at one (or tapping it) lights every part of the same colour in the block. */
   root.querySelectorAll('.pcc').forEach(pcc=>{
-    const key=e=>{const m=e.target.closest('[style*="color:var(--"]');return m&&pcc.contains(m)?(m.getAttribute('style').match(/color:var\(--([bogp])\)/)||[])[1]:null};
-    const hl=e=>{const k=key(e);if(k)pcc.dataset.hl=k;else delete pcc.dataset.hl};
+    const hl=e=>{const m=e.target.closest('.c-b,.c-o,.c-g,.c-p');if(m&&pcc.contains(m))pcc.dataset.hl=m.className.match(/\bc-([bogp])\b/)[1];else delete pcc.dataset.hl};
     pcc.addEventListener('mouseover',hl);pcc.addEventListener('click',hl);
     pcc.addEventListener('mouseleave',()=>delete pcc.dataset.hl);
   });

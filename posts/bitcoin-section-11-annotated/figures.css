@@ -38,28 +38,32 @@ table.res td:last-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-s
 
 /* ---- coloured explanation */
 .cz{font-size:17px;line-height:1.6}
-.cz p{max-width:none}
+/* One spacing scale for every explanation, so blocks never set their own:
+   paragraph and list: .7em below; list item: .35em; numbered step: .9em; formula: .5em above, .8em below;
+   "Why" entry: 22px above; fold: 20px above, with a thin rule. The last thing in a block has no space below. */
+.cz p{max-width:none;margin:0 0 .7em}
 .cz .lead{font-size:21px;line-height:1.55;margin:8px 0 12px;text-wrap:pretty}
+.cz .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
 .cz .where{margin:10px 0 0;font-size:15px;color:var(--mute)}
 .cz .where i{color:var(--ink)}
-.cz .why{margin:16px 0 0}
-.cz .why dt{margin-top:12px;font-weight:400}.cz .why dd{margin:2px 0 0}
-.cz .why dd p{margin:0 0 .6em}
-.cz .hint{font-size:13px;color:var(--mute);margin:16px 0 0}
-.cz .m2{overflow-x:auto;text-align:center;font-size:18px;margin:8px 0 12px}
-.cz .der{margin-top:22px;border-top:1px solid var(--rule);padding-top:10px}
+.cz .why{margin:20px 0 0}
+.cz .why dt{margin:22px 0 0;font-weight:400}.cz .why dt:first-child{margin-top:0}
+.cz .why dd{margin:4px 0 0}
+.cz ol,.cz ul{margin:0 0 .7em;padding-left:1.3em}
+.cz li{margin:.35em 0}
+.cz .steps>li{margin:.9em 0}
+.cz .m2{overflow-x:auto;text-align:center;font-size:18px;margin:.5em 0 .8em}
+.cz .der{margin-top:20px;border-top:1px solid var(--rule);padding-top:10px}
 .cz .der>summary{color:var(--ink);font-size:16px;min-height:44px}
 .cz .der h2{font-size:17px;margin:0;display:inline}
 .cz .der[open]>summary{margin-bottom:8px}
-.cz .der ol,.cz .der ul{padding-left:1.3em}.cz .der li{margin:6px 0}
-.cz .steps>li{margin:12px 0}.cz .steps p{margin:0 0 .6em}
-.cz .cases{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0 12px}
+.cz :is(dd,li,.der,.exbox)>:last-child{margin-bottom:0}
+.cz .cases{border-collapse:collapse;width:100%;font-size:15px;margin:.5em 0 .8em}
 .cz .cases th,.cz .cases td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
 .cz .cases th{border-bottom-color:var(--ink)}
 .cz .ex td:not(:first-child),.cz .ex th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .cz .ex tr.sum td{font-weight:700;border-top:1px solid var(--ink)}
-.cz .exbox{background:var(--code);border-radius:8px;padding:12px 14px 4px;margin:8px 0 6px}
-.cz .exbox ol,.cz .exbox ul{margin:0 0 .6em;padding-left:1.3em}
+/* .exbox: an example's content; the fold around it is its frame (data-nosym on it keeps symbol tooltips out) */
 .cz .tex pre .tw{font-weight:700}
 @media(max-width:600px){
   .math{font-size:16px}.cz .m2{font-size:15px}
@@ -191,20 +195,27 @@ svg.graph{display:block;width:100%;height:auto;font-family:var(--sans);touch-act
 .dots1k{position:relative;width:280px;height:175px;background:radial-gradient(circle,var(--mute) 1.4px,transparent 1.9px) 0 0/7px 7px;margin:2px 0 6px}
 .dots1k i{position:absolute;left:161px;top:77px;width:7px;height:7px;border-radius:50%;background:var(--s2);box-shadow:0 0 0 3px color-mix(in srgb,var(--s2) 30%,transparent)}
 
-/* ---- the Poisson term, colour-coded (equation 3, "Why the term"): blue P(k), orange λ^k, green k!, purple e^−λ.
-   The block (class pcc) names its colours in its own style attribute; here its text variables take the blog's colours,
-   so it follows light and dark mode. In dark mode, blue, green and purple are too dark to read (under 3:1),
-   so lighter shades of the same colours replace them, in the block and in the derivation's formulas alike. */
-.pcc{--text-primary:var(--ink);--text-secondary:var(--mute);--font-voice:var(--serif)}
-:root[data-theme=dark] .pcc{--b:#6AA6E8!important;--g:#3DB892!important;--p:#9D95EC!important}
-:root[data-theme=dark] #fig-eq3 g[fill="#185FA5"]{fill:#6AA6E8;stroke:#6AA6E8}
-:root[data-theme=dark] #fig-eq3 g[fill="#0F6E56"]{fill:#3DB892;stroke:#3DB892}
-:root[data-theme=dark] #fig-eq3 g[fill="#534AB7"]{fill:#9D95EC;stroke:#9D95EC}
-/* pointing at a coloured part lights every part of that colour (figures/equation.js sets data-hl), like the other coloured explanations */
-.pcc [style*="color:var(--"]{border-radius:3px;transition:background .15s,box-shadow .15s;cursor:default}
-.pcc[data-hl=b] [style*="color:var(--b)"],.pcc[data-hl=o] [style*="color:var(--o)"],.pcc[data-hl=g] [style*="color:var(--g)"],.pcc[data-hl=p] [style*="color:var(--p)"]
+/* ---- the Poisson term, colour-coded (equation 3, "Why the term"): green P(k) (the same green as P(k) everywhere in
+   equation 3), orange λ^k, magenta k!, brown e^−λ. Each coloured part has the class c-b, c-o, c-g or c-p;
+   pointing at one lights every part of that colour (figures/equation.js sets data-hl). */
+.pcc{--b:#1F9D6B;--o:#D85A30;--g:#B83C8A;--p:#A0662E;padding:.25rem 0 .5rem;max-width:680px}
+:root[data-theme=dark] .pcc{--g:#E27BBE;--p:#C99A66}   /* magenta and brown are too dark to read on the dark page */
+.pcc .c-b{color:var(--b)}.pcc .c-o{color:var(--o)}.pcc .c-g{color:var(--g)}.pcc .c-p{color:var(--p)}
+.pcc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pcc-eq{display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;margin:0 0 .9rem}
+.pcc-frac{display:inline-flex;flex-direction:column;align-items:center}
+.pcc-bar{border-top:1.5px solid var(--ink);width:100%;margin:4px 0}
+.pcc-say span{font-weight:500}
+.pcc-grid{display:grid;grid-template-columns:56px 1fr;gap:6px 12px;font-size:15px;line-height:1.5;align-items:baseline}
+.pcc-sym{font-size:17px}
+.pcc-def{color:var(--mute)}
+/* the derivation's formulas use the same colours; in dark mode the same lighter shades */
+:root[data-theme=dark] #fig-eq3 g[fill="#B83C8A"]{fill:#E27BBE;stroke:#E27BBE}
+:root[data-theme=dark] #fig-eq3 g[fill="#A0662E"]{fill:#C99A66;stroke:#C99A66}
+.pcc :is(.c-b,.c-o,.c-g,.c-p){border-radius:3px;transition:background .15s,box-shadow .15s;cursor:default}
+.pcc[data-hl=b] .c-b,.pcc[data-hl=o] .c-o,.pcc[data-hl=g] .c-g,.pcc[data-hl=p] .c-p
   {background:color-mix(in srgb,currentColor 16%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,currentColor 16%,transparent)}
-@media(prefers-reduced-motion:reduce){.pcc [style*="color:var(--"]{transition:none}}
+@media(prefers-reduced-motion:reduce){.pcc :is(.c-b,.c-o,.c-g,.c-p){transition:none}}
 
 /* ---- the coin game as a tree (equation 3, example): flips from left to right, results in the last column */
 .cz .tree{display:block;width:100%;min-width:560px;height:auto;font-family:var(--sans);margin:4px 0 10px}

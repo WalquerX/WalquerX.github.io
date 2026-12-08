@@ -100,6 +100,7 @@
 \class{t-d}{\color{#8A4FD1}{\left( \dfrac{q}{p} \right)}}^{\class{t-e}{\color{#C98A00}{z}}} & \text{if } \class{t-f}{\color{#0E8FA6}{p > q}}
 \end{cases}
 \]</div><span class="num">(1)</span></div>
+<p class="hint">Point at or tap a coloured phrase or part of the formula to see the link.</p>
 
 <p class="where">where <i>p</i> is the chance that an <a class="note-ref" href="#" data-note="c-node">honest node</a> finds the next block, and <i>q</i> is the chance that the attacker finds the next block (<i>p</i> + <i>q</i> = 1).</p>
 
@@ -113,7 +114,7 @@
 </dl>
 
 <details class="der">
-<summary><h2>Derivation of <span class="tw t-d"><i>q</i>/<i>p</i></span></h2></summary>
+<summary><h2>Derivation: <span class="tw t-d"><i>q</i>/<i>p</i></span></h2></summary>
 <p>Let <span class="tw t-d"><i>x</i></span> be the chance that the attacker ever closes a gap of one block. Look only at the next block.</p>
 <ol>
 <li>With chance <i>q</i>, the attacker finds it. The gap is closed. Done.</li>
@@ -140,7 +141,6 @@
 <p>For a gap of <span class="tw t-e"><i>z</i></span> blocks, he must close one block <span class="tw t-e"><i>z</i></span> times in a row. Each time is the same problem, so the chances multiply: <span class="tw t-a"><i>q<sub>z</sub></i></span> = (<span class="tw t-d"><i>q</i>/<i>p</i></span>)<sup><span class="tw t-e"><i>z</i></span></sup>.</p>
 </details>
 
-<p class="hint">Point at or tap a coloured phrase or part of the formula to see the link.</p>
 </div>
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
@@ -169,6 +169,7 @@
 <div class="eqrow"><div class="math">\[
 \class{t-b}{\color{#1F9D6B}{\lambda}} = \class{t-e}{\color{#C98A00}{z}} \, \class{t-d}{\color{#8A4FD1}{\frac{q}{p}}}
 \]</div><span class="num">(2)</span></div>
+<p class="hint">Point at or tap a coloured phrase or part of the formula to see the link.</p>
 
 <p class="where">where <i>z</i> is the number of blocks added after the transaction, <i>p</i> is the chance that an honest node finds the next block, and <i>q</i> is the chance that the attacker finds it (<i>p</i> + <i>q</i> = 1).</p>
 
@@ -182,7 +183,7 @@
 </dl>
 
 <details class="der">
-<summary><h2>Derivation of <span class="tw t-b">&lambda;</span></h2></summary>
+<summary><h2>Derivation: <span class="tw t-b">&lambda;</span></h2></summary>
 <ol class="steps">
 <li><p><b>Name the speeds.</b> Mining speed is the average number of blocks found per unit of time, for example per hour. You need two speeds, so you use a small letter under <i>r</i> (a subscript) to tell them apart. <i>r</i> stands for rate.</p>
 <ul>
@@ -207,10 +208,9 @@
 
 <li><p><b>Say how likely each count is.</b> <a class="note-ref" href="#" data-note="sha256">Mining has no memory</a>: each hash attempt is a new random try, and earlier failed tries do not bring a <a class="note-ref" href="#" data-note="c-node">miner</a> closer. So the number of blocks the attacker finds in a fixed time has a <a class="note-ref" href="#" data-note="poisson">Poisson distribution</a>, with mean <span class="tw t-b">&lambda;</span>.</p></li>
 </ol>
-<p>One approximation: the paper sets the time to its average value. In reality the time for <i>z</i> honest blocks is random too. If you include that, the attacker's count follows a negative binomial distribution, not a Poisson distribution, and the attacker's chances come out somewhat higher.</p>
+<p>One approximation: the paper sets the time to its average value. See <a class="note-ref" href="#" data-note="c-corrections">later corrections</a>.</p>
 </details>
 
-<p class="hint">Point at or tap a coloured phrase or part of the formula to see the link.</p>
 </div>
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
@@ -243,16 +243,19 @@
 \class{t-a}{\color{#D6453D}{1}} & \text{if } \class{t-a}{\color{#D6453D}{k > z}}
 \end{cases}
 \]</div><span class="num">(3)</span></div>
+<p class="hint">Point at or tap a coloured phrase or part of the formula to see the link.</p>
 
 <p class="where">where <i>k</i> is the number of blocks the attacker may have found so far, &lambda; is his expected number from equation (2), and <i>z</i> is the number of honest blocks after the transaction. <i>k</i>! (&ldquo;<i>k</i> factorial&rdquo;) is 1 &times; 2 &times; &hellip; &times; <i>k</i>, and 0! = 1.</p>
 
 <dl class="why">
 <dt><span class="tw t-c">Why a sum over every <i>k</i></span></dt>
 <dd><p>The result is one probability: the chance that this one attack succeeds. In this attack <i>k</i> has one real value, but nobody knows it, because he mines in secret. So split the success into the ways it can happen: he has 0 blocks and catches up from there, or he has 1 block and catches up from there, or 2, and so on. Exactly one of these is what really happens, so their chances add up. The chance of each way is (the chance that he has <i>k</i> blocks) &times; (his chance to catch up from there), and that is one term of the sum.</p>
-<p>The same thing as a count: imagine this moment many times. Group the times by how many blocks he has. Count how many times he catches up in each group, and add the groups. That total, out of all the times, is his chance.</p>
 <p>The sum goes up to infinity because there is no largest number of blocks he could have found. Each hash try can succeed, whatever happened before, so with enough luck he could find any number of blocks in that time. Each extra block is much less likely, so the terms for large <i>k</i> are tiny.</p>
+<details class="der">
+<summary><h2>Example: a coin game</h2></summary>
 <div class="exbox" data-nosym>
-<p><b>Example.</b> A game you play once. To win you need 2 points.</p>
+<p>The same thing as a count: imagine this moment many times. Group the times by how many blocks he has. Count how many times he catches up in each group, and add the groups. That total, out of all the times, is his chance.</p>
+<p>A game you play once. To win you need 2 points.</p>
 <ol>
 <li>Out of your sight, someone flips a coin until it shows heads. Each tail that comes before that heads gives you 1 point. Call those points <i>k</i>.</li>
 <li>Then you flip the coin one time. If it shows heads, you get 1 more point.</li>
@@ -270,88 +273,89 @@
 <p><b>Why this is the same as equation (3).</b> Divide each group's count by 1000, and the two pieces of each term appear:</p>
 <div class="m2">\[ \begin{aligned} \frac{375}{1000} &= \overbrace{\underbrace{\class{t-b}{\color{#1F9D6B}{\frac{500}{1000}}}}_{\class{t-b}{\color{#1F9D6B}{\text{weight}}}} \cdot \underbrace{\class{t-d}{\color{#8A4FD1}{\frac{0}{500}}}}_{\class{t-d}{\color{#8A4FD1}{\text{chance to win}}}}}^{\class{t-c}{\color{#2F6FDB}{k=0}}} + \overbrace{\underbrace{\class{t-b}{\color{#1F9D6B}{\frac{250}{1000}}}}_{\class{t-b}{\color{#1F9D6B}{\text{weight}}}} \cdot \underbrace{\class{t-d}{\color{#8A4FD1}{\frac{125}{250}}}}_{\class{t-d}{\color{#8A4FD1}{\text{chance to win}}}}}^{\class{t-c}{\color{#2F6FDB}{k=1}}} + \overbrace{\underbrace{\class{t-b}{\color{#1F9D6B}{\frac{250}{1000}}}}_{\class{t-b}{\color{#1F9D6B}{\text{weight}}}} \cdot \underbrace{\class{t-d}{\color{#8A4FD1}{\frac{250}{250}}}}_{\class{t-d}{\color{#8A4FD1}{\text{chance to win}}}}}^{\class{t-c}{\color{#2F6FDB}{k\ge 2}}} \\[4pt] &= \class{t-b}{\color{#1F9D6B}{\tfrac{1}{2}}} \cdot \class{t-d}{\color{#8A4FD1}{0}} + \class{t-b}{\color{#1F9D6B}{\tfrac{1}{4}}} \cdot \class{t-d}{\color{#8A4FD1}{\tfrac{1}{2}}} + \class{t-b}{\color{#1F9D6B}{\tfrac{1}{4}}} \cdot \class{t-d}{\color{#8A4FD1}{1}} = \frac{3}{8} \end{aligned} \]</div>
 <p>The first fraction of each term (500/1000, 250/1000, 250/1000) is the share of the games that have that <i>k</i>: <span class="tw t-b">that is the weight, like <i>P</i>(<i>k</i>) in equation (3)</span>. The second (0/500, 125/250, 250/250) is the share of that group that wins: <span class="tw t-d">like the chance to catch up from <i>k</i></span>. Adding weight &times; chance to win over every <i>k</i> is the same as counting all the wins and dividing by all the games.</p>
+<p><b>A trap:</b> do not put the average <i>k</i> into equation (1) instead. In the game, the average <i>k</i> is 1, and at <i>k</i> = 1 the chance to win is 1/2, not 3/8. In the attack, with <i>q</i> = 0.1 and <i>z</i> = 6, putting <i>k</i> = &lambda; &asymp; 0.67 into equation (1) gives 0.0000081, but the sum gives 0.0002428, 30 times larger. The rare large head starts count much more than the common small ones.</p>
 </div>
-<p><b>A trap:</b> do not put the average <i>k</i> into equation (1) instead. In the game, the average <i>k</i> is 1, and at <i>k</i> = 1 the chance to win is 1/2, not 3/8. In the attack, with <i>q</i> = 0.1 and <i>z</i> = 6, putting <i>k</i> = &lambda; &asymp; 0.67 into equation (1) gives 0.0000081, but the sum gives 0.0002428, 30 times larger. The rare large head starts count much more than the common small ones.</p></dd>
+</details></dd>
 <dt><span class="tw t-b">Why the term &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!</span></dt>
-<dd><div class="pcc" style="--o:#D85A30;--g:#0F6E56;--p:#534AB7;--b:#185FA5;padding:.25rem 0 .5rem;max-width:680px">
-<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">The Poisson term with each part in a color, and a sentence that uses the same colors.</h2>
-<div style="display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;margin:0 0 .9rem">
-<span style="color:var(--b)">P(k)</span><span>=</span>
-<span style="display:inline-flex;flex-direction:column;align-items:center">
-<span><span style="color:var(--o)">λ<sup>k</sup></span>&nbsp;<span style="color:var(--p)">e<sup>−λ</sup></span></span>
-<span style="border-top:1.5px solid var(--text-primary,#1f1f1f);width:100%;margin:4px 0"></span>
-<span style="color:var(--g)">k!</span></span>
+<dd><div class="pcc">
+<h2 class="sr">The Poisson term with each part in a color, and a sentence that uses the same colors.</h2>
+<div class="pcc-eq">
+<span class="c-b"><i>P</i>(<i>k</i>)</span><span>=</span>
+<span class="pcc-frac">
+<span><span class="c-o">λ<sup><i>k</i></sup></span>&nbsp;<span class="c-p">e<sup>−λ</sup></span></span>
+<span class="pcc-bar"></span>
+<span class="c-g"><i>k</i>!</span></span>
 </div>
-<p style="font-size:17px;line-height:1.6;margin:0 0 .9rem;font-family:var(--font-voice,Georgia,serif)">
-While the merchant waits for confirmations, the <span style="color:var(--b);font-weight:500">chance that the attacker finds exactly k blocks</span> is: <span style="color:var(--o);font-weight:500">he finds k blocks, each with λ of chance</span>, <span style="color:var(--g);font-weight:500">in any order</span>, <span style="color:var(--p);font-weight:500">and he finds no other block</span>.
+<p class="pcc-say">
+While the merchant waits for confirmations, the <span class="c-b">chance that the attacker finds exactly <i>k</i> blocks</span> is: <span class="c-o">he finds <i>k</i> blocks, each with λ of chance</span>, <span class="c-g">in any order</span>, <span class="c-p">and he finds no other block</span>.
 </p>
-<div style="display:grid;grid-template-columns:56px 1fr;gap:6px 12px;font-size:15px;line-height:1.5;align-items:baseline">
-<span style="color:var(--b);font-size:17px">P(k)</span><span style="color:var(--text-secondary,#666)">How likely is it that the attacker has exactly k blocks when the merchant accepts?</span>
-<span style="color:var(--o);font-size:17px">λ<sup>k</sup></span><span style="color:var(--text-secondary,#666)">He finds k blocks. Each block adds one more λ.</span>
-<span style="color:var(--g);font-size:17px">k!</span><span style="color:var(--text-secondary,#666)">The blocks are identical, so all the orders count as one.</span>
-<span style="color:var(--p);font-size:17px">e<sup>−λ</sup></span><span style="color:var(--text-secondary,#666)">He finds no other block. Each hash attempt is a very small decrease in the chance of zero blocks. Many very small decreases multiplied together give 1/e for each block of average, so an average of λ gives (1/e)<sup>λ</sup> = e<sup>−λ</sup>.</span>
+<div class="pcc-grid">
+<span class="c-b pcc-sym"><i>P</i>(<i>k</i>)</span><span class="pcc-def">How likely is it that the attacker has exactly <i>k</i> blocks when the merchant accepts?</span>
+<span class="c-o pcc-sym">λ<sup><i>k</i></sup></span><span class="pcc-def">He finds <i>k</i> blocks. Each block adds one more λ.</span>
+<span class="c-g pcc-sym"><i>k</i>!</span><span class="pcc-def">The blocks are identical, so all the orders count as one.</span>
+<span class="c-p pcc-sym">e<sup>−λ</sup></span><span class="pcc-def">He finds no other block. Each hash attempt is a very small decrease in the chance of zero blocks. Many very small decreases multiplied together give 1/e for each block of average, so an average of λ gives (1/e)<sup>λ</sup> = e<sup>−λ</sup>.</span>
 </div>
 </div>
 
 <details class="der">
-<summary><h2>Show the derivation</h2></summary>
+<summary><h2>Derivation: the Poisson term</h2></summary>
 <ol class="steps">
-<li><p><b>The average, lambda.</b> Honest miners find blocks at rate \(p\). The attacker finds blocks at rate \(q\). For each honest block, the attacker finds \(q/p\) blocks on average. The merchant waits for \(z\) honest blocks. During that time, the expected number of attacker blocks is</p>
+<li><p><b>The average, &lambda;.</b> While the merchant waits for <i>z</i> honest blocks, the attacker finds &lambda; blocks on average. Equation (2) gives it, and its explanation shows why:</p>
 <div class="m2">\[ \lambda = z \frac{q}{p} \]</div></li>
 
-<li><p><b>Hash attempts are Bernoulli trials.</b> Let \(n\) be the number of hash attempts that the attacker makes in the window. Each attempt wins with chance \(s = \text{target} / 2^{256}\). The attempts are independent and have the same chance. The expected number of wins is \(n s\), so</p>
+<li><p><b>Hash attempts are Bernoulli trials.</b> Let <i>n</i> be the number of hash attempts that the attacker makes in the window. Each attempt wins with chance \(s = \text{target} / 2^{256}\). The attempts are independent and have the same chance. The expected number of wins is <i>ns</i>, so</p>
 <div class="m2">\[ n s = \lambda \quad\Rightarrow\quad s = \frac{\lambda}{n} \]</div>
-<p>Note the direction: the difficulty target gives \(s\), and \(\lambda\) is a consequence. In the derivation we write \(s\) as \(\lambda / n\) only to make the limit easy.</p></li>
+<p>Note the direction: the difficulty target gives <i>s</i>, and &lambda; is a consequence. In the derivation we write <i>s</i> as &lambda;/<i>n</i> only to make the limit easy.</p></li>
 
-<li><p><b>Exactly k wins in n attempts.</b></p>
-<p><b>One specific pattern.</b> Example with \(n = 5\) and \(k = 2\): the pattern W W L L L has chance \(s \cdot s \cdot (1-s)(1-s)(1-s) = s^2 (1-s)^3\). The pattern L W L L W has the same chance. In general, each pattern with \(k\) wins has chance</p>
+<li><p><b>Exactly <i>k</i> wins in <i>n</i> attempts.</b></p>
+<p><b>One specific pattern.</b> Example with <i>n</i> = 5 and <i>k</i> = 2: the pattern W W L L L has chance \(s \cdot s \cdot (1-s)(1-s)(1-s) = s^2 (1-s)^3\). The pattern L W L L W has the same chance. In general, each pattern with <i>k</i> wins has chance</p>
 <div class="m2">\[ s^k (1-s)^{n-k} \]</div>
-<p><b>The number of patterns.</b> Select a position for the first win: \(n\) options. For the second win: \(n-1\) options. For \(k\) wins, the ordered count is \(n(n-1)\cdots(n-k+1)\). The wins are identical, so the ordered count includes each pattern \(k!\) times (the number of ways to put \(k\) items in order). Thus</p>
+<p><b>The number of patterns.</b> Select a position for the first win: <i>n</i> options. For the second win: <i>n</i> &minus; 1 options. For <i>k</i> wins, the ordered count is \(n(n-1)\cdots(n-k+1)\). The wins are identical, so the ordered count includes each pattern <i>k</i>! times (the number of ways to put <i>k</i> items in order). Thus</p>
 <div class="m2">\[ \binom{n}{k} = \frac{n(n-1)\cdots(n-k+1)}{k!} \]</div>
-<p>Example: \(n = 5\), \(k = 2\) gives \(5 \cdot 4 = 20\) ordered selections, and \(20 / 2! = 10\) patterns.</p>
-<p><b>Together</b> (the binomial formula, exact for \(n\) attempts):</p>
+<p>Example: <i>n</i> = 5, <i>k</i> = 2 gives 5 &middot; 4 = 20 ordered selections, and 20/2! = 10 patterns.</p>
+<p><b>Together</b> (the binomial formula, exact for <i>n</i> attempts):</p>
 <div class="m2">\[ P(k) = \binom{n}{k} s^k (1-s)^{n-k} \]</div></li>
 
-<li><p><b>Make n very large.</b> Put \(s = \lambda / n\):</p>
+<li><p><b>Make <i>n</i> very large.</b> Put <i>s</i> = &lambda;/<i>n</i>:</p>
 <div class="m2">\[ P(k) = \binom{n}{k} \left(\frac{\lambda}{n}\right)^k \left(1 - \frac{\lambda}{n}\right)^{n-k} \]</div>
 <p><b>Part A: the counting part and the success part.</b></p>
 <div class="m2">\[ \binom{n}{k}\frac{\lambda^k}{n^k} = \frac{\lambda^k}{k!} \cdot \frac{n}{n} \cdot \frac{n-1}{n} \cdots \frac{n-k+1}{n} \]</div>
-<p>There are \(k\) fractions, and \(k\) is small. When \(n\) is very large, each fraction is almost 1 (for \(n = 10^6\), \((n-1)/n = 0.999999\)). So this part becomes \(\lambda^k / k!\).</p>
-<p>The \(n^k\) from counting and the \(n^k\) from \(\lambda / n\) cancel. More attempts give more positions, but each attempt has a smaller chance. The two effects are equal.</p>
+<p>There are <i>k</i> fractions, and <i>k</i> is small. When <i>n</i> is very large, each fraction is almost 1 (for <i>n</i> = 10<sup>6</sup>, (<i>n</i> &minus; 1)/<i>n</i> = 0.999999). So this part becomes &lambda;<sup><i>k</i></sup>/<i>k</i>!.</p>
+<p>The <i>n</i><sup><i>k</i></sup> from counting and the <i>n</i><sup><i>k</i></sup> from &lambda;/<i>n</i> cancel. More attempts give more positions, but each attempt has a smaller chance. The two effects are equal.</p>
 <p><b>Part B: the failure part.</b></p>
 <div class="m2">\[ \left(1 - \frac{\lambda}{n}\right)^{n-k} = \left(1 - \frac{\lambda}{n}\right)^{n} \cdot \left(1 - \frac{\lambda}{n}\right)^{-k} \]</div>
-<p>The second factor becomes 1. The first factor is the chance that all \(n\) attempts fail. With \(\lambda = 2\):</p>
+<p>The second factor becomes 1. The first factor is the chance that all <i>n</i> attempts fail. With &lambda; = 2:</p>
 <div class="scroll"><table class="cases ex">
-<thead><tr><th>\(n\)</th><th>\((1 - 2/n)^n\)</th></tr></thead>
+<thead><tr><th><i>n</i></th><th>\((1 - 2/n)^n\)</th></tr></thead>
 <tbody>
 <tr><td>10</td><td>0.1074</td></tr>
 <tr><td>100</td><td>0.1326</td></tr>
-<tr><td>1,000</td><td>0.1351</td></tr>
+<tr><td>1000</td><td>0.1351</td></tr>
 <tr><td>limit</td><td>\(e^{-2} = 0.1353\)</td></tr>
 </tbody></table></div>
-<p>In general, \((1 - \lambda/n)^n \to e^{-\lambda}\). This is the same limit as continuous compound interest, with a minus sign. So \(e^{-\lambda}\) is the chance of zero attacker blocks in the window.</p>
+<p>In general, \((1 - \lambda/n)^n \to e^{-\lambda}\). This is the same limit as continuous compound interest, with a minus sign. So e<sup>&minus;&lambda;</sup> is the chance of zero attacker blocks in the window.</p>
 <p><b>Together:</b></p>
-<div class="m2">\[ \color{#185FA5}{P(k)} = \frac{\color{#D85A30}{\lambda^k} \color{#534AB7}{e^{-\lambda}}}{\color{#0F6E56}{k!}} \]</div>
+<div class="m2">\[ \color{#1F9D6B}{P(k)} = \frac{\color{#D85A30}{\lambda^k} \color{#A0662E}{e^{-\lambda}}}{\color{#B83C8A}{k!}} \]</div>
 <div class="scroll"><table class="cases">
 <thead><tr><th>Part</th><th>Meaning</th></tr></thead>
 <tbody>
-<tr><td>\(\color{#D85A30}{\lambda^k}\)</td><td>\(k\) attempts succeed</td></tr>
-<tr><td>\(\color{#0F6E56}{1/k!}\)</td><td>the order of the \(k\) blocks is not important</td></tr>
-<tr><td>\(\color{#534AB7}{e^{-\lambda}}\)</td><td>all the other attempts fail</td></tr>
+<tr><td>\(\color{#D85A30}{\lambda^k}\)</td><td><i>k</i> attempts succeed</td></tr>
+<tr><td>\(\color{#B83C8A}{1/k!}\)</td><td>the order of the <i>k</i> blocks is not important</td></tr>
+<tr><td>\(\color{#A0662E}{e^{-\lambda}}\)</td><td>all the other attempts fail</td></tr>
 </tbody></table></div>
-<p>Check: for \(k = 0\), \(P(0) = e^{-\lambda}\), the chance of no attacker block. This agrees with Part B.</p></li>
+<p>Check: for <i>k</i> = 0, <i>P</i>(0) = e<sup>&minus;&lambda;</sup>, the chance of no attacker block. This agrees with Part B.</p></li>
 
-<li><p><b>Into the formula of section 11.</b> When the merchant has \(z\) blocks, the attacker has \(k\) blocks:</p>
+<li><p><b>Into the formula of section 11.</b> When the merchant has <i>z</i> blocks, the attacker has <i>k</i> blocks:</p>
 <ul>
-<li>If \(k &gt; z\), the attacker is already in front. His chance to win is 1.</li>
-<li>If \(k \le z\), he is \(z - k\) blocks behind. From gambler's ruin, his chance to catch up is \((q/p)^{z-k}\).</li>
+<li>If <i>k</i> &gt; <i>z</i>, the attacker is already in front. His chance to win is 1.</li>
+<li>If <i>k</i> &le; <i>z</i>, he is <i>z</i> &minus; <i>k</i> blocks behind. From gambler's ruin, his chance to catch up is (<i>q</i>/<i>p</i>)<sup><i>z</i>&minus;<i>k</i></sup>.</li>
 </ul>
 <p>By the law of total probability:</p>
 <div class="m2">\[ P = \sum_{k=0}^{\infty} \frac{\lambda^k e^{-\lambda}}{k!} \cdot \begin{cases} (q/p)^{z-k} &amp; k \le z \\ 1 &amp; k &gt; z \end{cases} \]</div>
-<p>The Poisson chances for all \(k\) add to 1. So the paper writes the infinite sum as a finite sum:</p>
+<p>The Poisson chances for all <i>k</i> add to 1. So the paper writes the infinite sum as a finite sum:</p>
 <div class="m2">\[ P = 1 - \sum_{k=0}^{z} \frac{\lambda^k e^{-\lambda}}{k!} \left(1 - (q/p)^{z-k}\right) \]</div></li>
 </ol>
-<p><b>Note: this is an approximation.</b> The paper uses a fixed \(\lambda\). But the time that the honest chain needs for \(z\) blocks is also random. Thus the Poisson term is an approximation. Grunspan and Pérez-Marco ("Double spend races", 2017) give the exact distribution of the attacker's progress, which is a negative binomial distribution.</p>
+<p><b>Note:</b> the paper uses a fixed &lambda;, so the Poisson term is an approximation. See <a class="note-ref" href="#" data-note="c-corrections">later corrections</a>.</p>
 </details></dd>
 <dt><span class="tw t-d">Why</span> <span class="tw t-e">the power <i>z</i> &minus; <i>k</i></span></dt>
 <dd>If he has <i>k</i> blocks, he is <i>z</i> &minus; <i>k</i> blocks behind now. From now on, the race is the same as in equation (1), only with a smaller gap. So his chance to ever catch up is (<i>q</i>/<i>p</i>)<sup><i>z</i>&minus;<i>k</i></sup>.</dd>
@@ -360,7 +364,7 @@ While the merchant waits for confirmations, the <span style="color:var(--b);font
 </dl>
 
 <details class="der">
-<summary><h2>Derivation and a worked example</h2></summary>
+<summary><h2>Derivation: equation (3), with a worked example</h2></summary>
 <ol class="steps">
 <li><p><b>Find what you do not know.</b> The recipient sees <i>z</i> honest blocks. He does not see the attacker's secret chain, so the attacker's progress <i>k</i> is unknown. It can be 0, 1, 2, and so on.</p></li>
 <li><p><b>Split into cases.</b> Make one case for each value of <i>k</i>. In each moment, exactly one case is true. So the total chance is the sum over all cases of (chance of the case) &times; (chance to succeed in that case):</p>
@@ -391,7 +395,6 @@ While the merchant waits for confirmations, the <span style="color:var(--b);font
 <p>One detail: here &ldquo;catch up&rdquo; means that his chain becomes as long as the honest chain. In practice, his chain must become longer than the honest chain, so this formula gives him slightly better chances than he really has.</p>
 </details>
 
-<p class="hint">Point at or tap a coloured phrase or part of the formula to see the link.</p>
 </div>
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
@@ -416,6 +419,7 @@ While the merchant waits for confirmations, the <span style="color:var(--b);font
 \class{t-b}{\color{#1F9D6B}{\frac{\lambda^{k} e^{-\lambda}}{k!}}}
 \class{t-f}{\color{#0E8FA6}{\left( 1 - \class{t-d}{\color{#8A4FD1}{\left( \frac{q}{p} \right)}}^{\class{t-e}{\color{#C98A00}{(z-k)}}} \right)}}
 \]</div><span class="num">(4)</span></div>
+<p class="hint">Point at or tap a coloured phrase or part of the formula or the code to see the link.</p>
 
 <p class="where">The symbols are the same as in equation (3). This equation gives the same number as equation (3), but it has only <i>z</i> + 1 terms instead of an infinite number.</p>
 
@@ -429,7 +433,7 @@ While the merchant waits for confirmations, the <span style="color:var(--b);font
 </dl>
 
 <details class="der">
-<summary><h2>Derivation from equation (3), the C code, and a worked example</h2></summary>
+<summary><h2>Derivation: from equation (3), with the C code and a worked example</h2></summary>
 <ol class="steps">
 <li><p><b>Split equation (3) into its two cases.</b> The cases where he is not ahead (<i>k</i> &le; <i>z</i>) give a finite sum. The cases where he is ahead (<i>k</i> &gt; <i>z</i>) have the value 1, and they give an infinite sum:</p>
 <div class="m2">\[ \sum_{k=0}^{z} P(k) \left( \frac{q}{p} \right)^{(z-k)} \; + \; \sum_{k=z+1}^{\infty} P(k) \]</div>
@@ -490,7 +494,6 @@ return total</pre></div></div>
 <p>Chance to catch up = 1 &minus; 0.9997572 = <b>0.0002428</b>. This is the same result as equation (3), with 7 terms instead of an infinite number.</p>
 </details>
 
-<p class="hint">Point at or tap a coloured phrase or part of the formula or the code to see the link.</p>
 </div>
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
 </section>
@@ -608,7 +611,7 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 <template data-note="c-block"><h3><span class="kind">Comment:</span> Block</h3><p>Some transactions put together, like in a box, and added to the shared record.</p></template>
 <template data-note="c-world"><h3><span class="kind">Comment:</span> Nodes</h3><p>The nodes are all over the world.</p></template>
 <template data-note="c-confirmations"><h3><span class="kind">Comment:</span> Confirmations</h3><p>Wallets call these "confirmations", but they count the block that holds the payment as the first one.</p></template>
-<template data-note="c-corrections"><h3><span class="kind">Comment:</span> Later corrections</h3><p>The paper assumes that each honest block took exactly the average time. In reality that time is random too, so the attacker&rsquo;s real chance is a bit higher than in the table. Grunspan and P&eacute;rez-Marco found the exact formula. With it, to keep the chance under 0.001 the recipient must wait 6 blocks instead of 5 when <i>q</i> = 0.1, and 32 instead of 24 when <i>q</i> = 0.3.</p><p class="from">Sources: C. Grunspan and R. P&eacute;rez-Marco, <a href="https://arxiv.org/abs/1702.02867" target="_blank" rel="noopener">Double spend races</a> (2017; Int. J. Theor. Appl. Finance, 2018)</p></template>
+<template data-note="c-corrections"><h3><span class="kind">Comment:</span> Later corrections</h3><p>The paper assumes that each honest block took exactly the average time. In reality that time is random too, so his count of blocks follows a negative binomial distribution, not a Poisson one, and his real chance is a bit higher than in the table. Grunspan and P&eacute;rez-Marco found the exact formula. With it, to keep the chance under 0.001 the recipient must wait 6 blocks instead of 5 when <i>q</i> = 0.1, and 32 instead of 24 when <i>q</i> = 0.3.</p><p class="from">Sources: C. Grunspan and R. P&eacute;rez-Marco, <a href="https://arxiv.org/abs/1702.02867" target="_blank" rel="noopener">Double spend races</a> (2017; Int. J. Theor. Appl. Finance, 2018)</p></template>
 </aside>
 
 <script type="module" src="main.js"></script>

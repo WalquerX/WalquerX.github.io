@@ -1,0 +1,42 @@
+<!-- An equation with its coloured explanation: copy this into a post and fill it in.
+     The build checks the house style (README "Writing explanations"). The figure needs figures/equation.js
+     (copy it from posts/bitcoin-section-11-annotated) and the .cz styles of that post's figures.css. -->
+<section class="figure eqfig" id="fig-eq1">
+<h2>Equation (1) <small>what it gives, in a few words</small></h2>
+<div class="eq-plain">
+<div class="eqrow"><div class="math">\[ ... \]</div><span class="num">(1)</span></div>
+</div>
+<div class="cz" hidden>
+<!-- 1. One sentence that reads the equation aloud. Each phrase and its part of the formula share a class t-a ... t-f. -->
+<p class="lead">The <span class="tw t-a">...</span> is <span class="tw t-b">...</span>.</p>
+<!-- 2. The same equation, coloured: \class{t-a}{\color{#D6453D}{...}}. Colours: t-a #D6453D, t-b #1F9D6B,
+     t-c #2F6FDB, t-d #8A4FD1, t-e #C98A00, t-f #0E8FA6. A colour means the same thing everywhere in this equation. -->
+<div class="eqrow"><div class="math">\[ ... \]</div><span class="num">(1)</span></div>
+<!-- 3. The hint, right under the coloured equation (the build checks it). -->
+<p class="hint">Point at or tap a coloured phrase or part of the formula to see the link.</p>
+<!-- 4. What each symbol is. Symbols in the text: <i>k</i>, &lambda;. The math font \( \) only for formulas. -->
+<p class="where">where <i>k</i> is ...</p>
+<!-- 5. One "Why" per coloured part. The answer: one or two short paragraphs.
+        An example or a derivation of that part goes in a fold inside its answer. -->
+<dl class="why">
+<dt><span class="tw t-a">Why ...</span></dt>
+<dd><p>Short answer.</p>
+<details class="der">
+<summary><h2>Example: ...</h2></summary>
+<div class="exbox" data-nosym>
+<p>...</p>
+</div>
+</details></dd>
+</dl>
+<!-- 6. The derivation of the whole equation: last, in one fold named "Derivation: ...". Numbered steps,
+        each starting with a bold sentence: <li><p><b>Name the speeds.</b> ...</p></li>. -->
+<details class="der">
+<summary><h2>Derivation: ...</h2></summary>
+<ol class="steps">
+<li><p><b>First step.</b> ...</p>
+<div class="m2">\[ ... \]</div></li>
+</ol>
+</details>
+</div>
+<div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colour this equation and explain it</button></div>
+</section>

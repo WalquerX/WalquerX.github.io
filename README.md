@@ -95,6 +95,35 @@ export function mount(root, store) {
 - A figure that needs data from another reads it from the store. It never imports another figure.
 - Put maths in `model.js` (plain functions, no DOM) so it can be tested and reused.
 
+## Writing explanations
+
+An equation's explanation (the coloured view behind "Colour this equation and explain it") always has the same shape.
+`posts/_template/explanation.html` is a complete, commented example to copy.
+
+1. **Lead**: one sentence that reads the equation aloud, its phrases coloured like the parts of the formula.
+2. **The coloured equation**, then right under it the **hint** ("Point at or tap…").
+3. **Where**: what each symbol is.
+4. **Why**: one entry per coloured part. The answer is one or two short paragraphs. A longer example or the derivation
+   of that one part goes in a fold inside the answer.
+5. **Derivation** of the whole equation: last, in one fold, as numbered steps that each start with a bold sentence.
+
+House rules:
+
+- **Folds** are named `Derivation: …` or `Example: …` (`Deducción: …`, `Ejemplo: …`).
+- **No inline styles.** Spacing, sizes and colours live in `style.css` / `figures.css`, never in `style="…"`.
+  The explanation's spacing scale is in `figures.css` (".cz"): do not add margins to one block.
+- **Colours** mean one thing per equation: P(k) is green everywhere in equation (3), and so on. A new coloured block uses
+  the equation's colours (`t-a` … `t-f`, listed in the template); a new meaning gets a colour that is not taken yet.
+- **Symbols in the text** are italic: `<i>k</i>`, `<i>P</i>(<i>k</i>)`, and `&lambda;`. The math font, `\( … \)`,
+  is for formulas only. Numbers: `1000`, `1 000 000`, decimals with a point (`0.1`).
+- **Say it once.** If something is explained elsewhere (a derivation, a note), link to it instead of repeating it:
+  `<a class="note-ref" href="#" data-note="id">…</a>` opens a note; "equation (2)" shows equation (2) on hover.
+- **Text sizes**: lead 21px; text 17px; secondary (where-line, tables, labels) 15px; hints 13px.
+
+The build stops when a page breaks these rules: an inline style, a fold with another name, the hint not under the
+coloured equation, a single letter in `\( \)` inside an explanation, a number written `1,000`. It warns (and goes on)
+when a "Why" answer is longer than 120 words outside its folds.
+
 ## Spanish version
 
 Write the post in English first. When it is stable, add its Spanish version at the same path under `es/`:
