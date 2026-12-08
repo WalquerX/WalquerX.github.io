@@ -203,7 +203,7 @@
 <div class="m2">\[ \color{#1F9D6B}{\lambda} = r_a \cdot \frac{\color{#C98A00}{z}}{r_h} = \color{#C98A00}{z} \, \color{#8A4FD1}{\frac{r_a}{r_h}} = \color{#C98A00}{z} \, \color{#8A4FD1}{\frac{q}{p}} \]</div>
 <p>En el ejemplo, con <i>z</i> = 6: &lambda; = 6 &times; 1/9 &asymp; 0.67 bloques.</p></li>
 
-<li><p><b>Di qué tan probable es cada conteo.</b> <a class="note-ref" href="#" data-note="sha256">Minar no tiene memoria</a>: cada intento de hash es un intento nuevo al azar, y los intentos fallidos anteriores no acercan a un <a class="note-ref" href="#" data-note="c-node">minero</a> a la meta. Así que el número de bloques que el atacante encuentra en un tiempo fijo tiene una <a class="note-ref" href="#" data-note="poisson">distribución de Poisson</a>, con media <span class="tw t-b">&lambda;</span>. Haz clic en las palabras subrayadas para ver una nota.</p></li>
+<li><p><b>Di qué tan probable es cada conteo.</b> <a class="note-ref" href="#" data-note="sha256">Minar no tiene memoria</a>: cada intento de hash es un intento nuevo al azar, y los intentos fallidos anteriores no acercan a un <a class="note-ref" href="#" data-note="c-node">minero</a> a la meta. Así que el número de bloques que el atacante encuentra en un tiempo fijo tiene una <a class="note-ref" href="#" data-note="poisson">distribución de Poisson</a>, con media <span class="tw t-b">&lambda;</span>.</p></li>
 </ol>
 <p>Una aproximación: el paper fija el tiempo en su valor promedio. En realidad el tiempo de <i>z</i> bloques honestos también es aleatorio. Si se incluye eso, el conteo del atacante sigue una distribución binomial negativa, no una distribución de Poisson, y las probabilidades del atacante salen algo mayores.</p>
 </details>
