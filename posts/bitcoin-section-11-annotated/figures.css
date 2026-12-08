@@ -43,7 +43,6 @@ table.res td:last-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-s
    "Why" entry: 22px above; fold: 20px above, with a thin rule. The last thing in a block has no space below. */
 .cz p{max-width:none;margin:0 0 .7em}
 .cz .lead{font-size:21px;line-height:1.55;margin:8px 0 12px;text-wrap:pretty}
-.cz .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
 .cz .where{margin:10px 0 0;font-size:15px;color:var(--mute)}
 .cz .where i{color:var(--ink)}
 .cz .why{margin:20px 0 0}

@@ -80,12 +80,8 @@ function checkStyle(page,lang,source,doc,all,cls){
     errs.push('an inline style="..." attribute: give the element a class and style it in style.css or figures.css');
   const text=n=>{const t=[];(function w(x){for(const c of adaptor.childNodes(x)){const k=adaptor.kind(c);if(k==='#text')t.push(adaptor.value(c));else if(k!=='#comment')w(c)}})(n);
     return t.join(' ').replace(/\s+/g,' ').trim()};                /* the text, with a space between elements (table cells!) */
-  const prevEl=n=>{let x=n;do x=adaptor.previous?adaptor.previous(x):null;while(x&&adaptor.kind(x)==='#text');return x};
-  for(const cz of all('div').filter(e=>cls(e,'cz'))){
+    for(const cz of all('div').filter(e=>cls(e,'cz'))){
     const fig=adaptor.getAttribute(adaptor.parent(cz),'id')||'?';
-    /* the hint sits right under the coloured equation */
-    const hint=adaptor.childNodes(cz).find(e=>adaptor.kind(e)==='p'&&cls(e,'hint'));
-    if(hint){const prev=prevEl(hint);if(!prev||!cls(prev,'eqrow'))errs.push(`${fig}: the hint (p.hint) must come right after the coloured equation (div.eqrow)`)}
     /* every fold is named "Derivation: ..." or "Example: ..." */
     const sub=[];(function w(n){for(const c of adaptor.childNodes(n))if(!['#text','#comment'].includes(adaptor.kind(c))){sub.push(c);w(c)}})(cz);
     for(const sm of sub.filter(e=>adaptor.kind(e)==='summary')){
