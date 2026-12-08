@@ -275,26 +275,16 @@
 </div>
 </details></dd>
 <dt><span class="tw t-b">Por qué el término &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!</span></dt>
-<dd><div class="pcc">
-<h2 class="sr">El término de Poisson con cada parte en un color, y una frase que usa los mismos colores.</h2>
-<div class="pcc-eq">
-<span class="c-b"><i>P</i>(<i>k</i>)</span><span>=</span>
-<span class="pcc-frac">
-<span><span class="c-o">λ<sup><i>k</i></sup></span>&nbsp;<span class="c-p">e<sup>−λ</sup></span></span>
-<span class="pcc-bar"></span>
-<span class="c-g"><i>k</i>!</span></span>
-</div>
-<p class="pcc-say">
-Mientras el comerciante espera las confirmaciones, la <span class="c-b">probabilidad de que el atacante encuentre exactamente <i>k</i> bloques</span> es: <span class="c-o">encuentra <i>k</i> bloques, cada uno con λ de probabilidad</span>, <span class="c-g">en cualquier orden</span>, <span class="c-p">y no encuentra ningún otro bloque</span>.
-</p>
-<div class="pcc-grid">
-<span class="c-b pcc-sym"><i>P</i>(<i>k</i>)</span><span class="pcc-def">¿Qué tan probable es que el atacante tenga exactamente <i>k</i> bloques cuando el comerciante acepta?</span>
-<span class="c-o pcc-sym">λ<sup><i>k</i></sup></span><span class="pcc-def">Encuentra <i>k</i> bloques. Cada bloque añade una λ más.</span>
-<span class="c-g pcc-sym"><i>k</i>!</span><span class="pcc-def">Los bloques son idénticos, así que todos los órdenes cuentan como uno.</span>
-<span class="c-p pcc-sym">e<sup>−λ</sup></span><span class="pcc-def">No encuentra ningún otro bloque. Cada intento de hash es una disminución muy pequeña en la probabilidad de cero bloques. Muchas disminuciones muy pequeñas multiplicadas entre sí dan 1/e por cada bloque de promedio, así que un promedio de λ da (1/e)<sup>λ</sup> = e<sup>−λ</sup>.</span>
-</div>
-</div>
-
+<dd><div class="m2">\[ \class{t-b}{\color{#1F9D6B}{P(k)}} = \frac{\class{t-g}{\color{#D85A30}{\lambda^k}}\,\class{t-i}{\color{#A0662E}{e^{-\lambda}}}}{\class{t-h}{\color{#B83C8A}{k!}}} \]</div>
+<p>Mientras el comerciante espera las confirmaciones, la <span class="tw t-b">probabilidad de que el atacante encuentre exactamente <i>k</i> bloques</span> es: <span class="tw t-g">encuentra <i>k</i> bloques, cada uno con λ de probabilidad</span>, <span class="tw t-h">en cualquier orden</span>, <span class="tw t-i">y no encuentra ningún otro bloque</span>.</p>
+<table class="cases">
+<thead><tr><th>Parte</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td>\(\class{t-b}{\color{#1F9D6B}{P(k)}}\)</td><td>¿Qué tan probable es que el atacante tenga exactamente <i>k</i> bloques cuando el comerciante acepta?</td></tr>
+<tr><td>\(\class{t-g}{\color{#D85A30}{\lambda^k}}\)</td><td>Encuentra <i>k</i> bloques. Cada bloque añade una λ más.</td></tr>
+<tr><td>\(\class{t-h}{\color{#B83C8A}{k!}}\)</td><td>Los bloques son idénticos, así que todos los órdenes cuentan como uno.</td></tr>
+<tr><td>\(\class{t-i}{\color{#A0662E}{e^{-\lambda}}}\)</td><td>No encuentra ningún otro bloque. Cada intento de hash es una disminución muy pequeña en la probabilidad de cero bloques. Muchas disminuciones muy pequeñas multiplicadas entre sí dan 1/e por cada bloque de promedio, así que un promedio de λ da (1/e)<sup>λ</sup> = e<sup>−λ</sup>.</td></tr>
+</tbody></table>
 <details class="der">
 <summary><h2>Deducción: el término de Poisson</h2></summary>
 <ol class="steps">

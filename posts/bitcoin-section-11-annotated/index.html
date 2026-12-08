@@ -277,26 +277,16 @@
 </div>
 </details></dd>
 <dt><span class="tw t-b">Why the term &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!</span></dt>
-<dd><div class="pcc">
-<h2 class="sr">The Poisson term with each part in a color, and a sentence that uses the same colors.</h2>
-<div class="pcc-eq">
-<span class="c-b"><i>P</i>(<i>k</i>)</span><span>=</span>
-<span class="pcc-frac">
-<span><span class="c-o">λ<sup><i>k</i></sup></span>&nbsp;<span class="c-p">e<sup>−λ</sup></span></span>
-<span class="pcc-bar"></span>
-<span class="c-g"><i>k</i>!</span></span>
-</div>
-<p class="pcc-say">
-While the merchant waits for confirmations, the <span class="c-b">chance that the attacker finds exactly <i>k</i> blocks</span> is: <span class="c-o">he finds <i>k</i> blocks, each with λ of chance</span>, <span class="c-g">in any order</span>, <span class="c-p">and he finds no other block</span>.
-</p>
-<div class="pcc-grid">
-<span class="c-b pcc-sym"><i>P</i>(<i>k</i>)</span><span class="pcc-def">How likely is it that the attacker has exactly <i>k</i> blocks when the merchant accepts?</span>
-<span class="c-o pcc-sym">λ<sup><i>k</i></sup></span><span class="pcc-def">He finds <i>k</i> blocks. Each block adds one more λ.</span>
-<span class="c-g pcc-sym"><i>k</i>!</span><span class="pcc-def">The blocks are identical, so all the orders count as one.</span>
-<span class="c-p pcc-sym">e<sup>−λ</sup></span><span class="pcc-def">He finds no other block. Each hash attempt is a very small decrease in the chance of zero blocks. Many very small decreases multiplied together give 1/e for each block of average, so an average of λ gives (1/e)<sup>λ</sup> = e<sup>−λ</sup>.</span>
-</div>
-</div>
-
+<dd><div class="m2">\[ \class{t-b}{\color{#1F9D6B}{P(k)}} = \frac{\class{t-g}{\color{#D85A30}{\lambda^k}}\,\class{t-i}{\color{#A0662E}{e^{-\lambda}}}}{\class{t-h}{\color{#B83C8A}{k!}}} \]</div>
+<p>While the merchant waits for confirmations, the <span class="tw t-b">chance that the attacker finds exactly <i>k</i> blocks</span> is: <span class="tw t-g">he finds <i>k</i> blocks, each with λ of chance</span>, <span class="tw t-h">in any order</span>, <span class="tw t-i">and he finds no other block</span>.</p>
+<table class="cases">
+<thead><tr><th>Part</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>\(\class{t-b}{\color{#1F9D6B}{P(k)}}\)</td><td>How likely is it that the attacker has exactly <i>k</i> blocks when the merchant accepts?</td></tr>
+<tr><td>\(\class{t-g}{\color{#D85A30}{\lambda^k}}\)</td><td>He finds <i>k</i> blocks. Each block adds one more λ.</td></tr>
+<tr><td>\(\class{t-h}{\color{#B83C8A}{k!}}\)</td><td>The blocks are identical, so all the orders count as one.</td></tr>
+<tr><td>\(\class{t-i}{\color{#A0662E}{e^{-\lambda}}}\)</td><td>He finds no other block. Each hash attempt is a very small decrease in the chance of zero blocks. Many very small decreases multiplied together give 1/e for each block of average, so an average of λ gives (1/e)<sup>λ</sup> = e<sup>−λ</sup>.</td></tr>
+</tbody></table>
 <details class="der">
 <summary><h2>Derivation: the Poisson term</h2></summary>
 <ol class="steps">

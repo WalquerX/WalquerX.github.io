@@ -2,8 +2,8 @@
    The definitions are SYMBOLS in text.en.js / text.es.js.
    Found automatically: <i>p</i>, <i>q</i>, <i>z</i>, <i>k</i>, <i>q<sub>z</sub></i>, and every λ in plain text.
    Inside MathJax, mark a symbol in the TeX with \class{sym-p}{p} (sym-q, sym-z, ...).
-   Not marked: code, the quiz, the notes panel, the colour-coded Poisson term (.pcc), and anything inside [data-nosym] (where a letter means something else). */
-const SKIP='pre,code,script,template,mjx-container,#fig-check,.notes,.pcc,[data-nosym]';   /* .pcc: the colour-coded Poisson term keeps its own look */
+   Not marked: code, the quiz, the notes panel, and anything inside [data-nosym] (where a letter means something else). */
+const SKIP='pre,code,script,template,mjx-container,#fig-check,.notes,[data-nosym]';
 
 function mark(root){
   root.querySelectorAll('i').forEach(el=>{

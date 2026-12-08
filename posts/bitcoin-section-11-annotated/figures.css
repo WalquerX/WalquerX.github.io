@@ -1,5 +1,5 @@
 /* Styles for this post's figures only. Colours and type come from site.css and post.css.
-   The six term colours (t-a ... t-f) link a phrase to its part of a formula. */
+   The term colours (t-a ... t-i) link a phrase to its part of a formula. */
 :root{--code:var(--soft);--ok:#1F9D6B;--no:#D6453D}
 
 /* ---- the paper's own definitions list */
@@ -87,11 +87,11 @@ table.res td:last-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-s
 
 /* term colours and the hover link */
 .tw{font-weight:700;cursor:default}
-.t-a.tw{color:#D6453D}.t-b.tw{color:#1F9D6B}.t-c.tw{color:#2F6FDB}.t-d.tw{color:#8A4FD1}.t-e.tw{color:#C98A00}.t-f.tw{color:#0E8FA6}
-.t-a{--g:214,69,61}.t-b{--g:31,157,107}.t-c{--g:47,111,219}.t-d{--g:138,79,209}.t-e{--g:201,138,0}.t-f{--g:14,143,166}
+.t-a.tw{color:#D6453D}.t-b.tw{color:#1F9D6B}.t-c.tw{color:#2F6FDB}.t-d.tw{color:#8A4FD1}.t-e.tw{color:#C98A00}.t-f.tw{color:#0E8FA6}.t-g.tw{color:#D85A30}.t-h.tw{color:#B83C8A}.t-i.tw{color:#A0662E}
+.t-a{--g:214,69,61}.t-b{--g:31,157,107}.t-c{--g:47,111,219}.t-d{--g:138,79,209}.t-e{--g:201,138,0}.t-f{--g:14,143,166}.t-g{--g:216,90,48}.t-h{--g:184,60,138}.t-i{--g:160,102,46}
 .cz [class*="t-"]{transition:filter .15s,background .15s,box-shadow .15s}
-.cz[data-hl=a] .t-a,.cz[data-hl=b] .t-b,.cz[data-hl=c] .t-c,.cz[data-hl=d] .t-d,.cz[data-hl=e] .t-e,.cz[data-hl=f] .t-f{filter:brightness(1.35) saturate(1.7) drop-shadow(0 0 2px rgba(var(--g),1)) drop-shadow(0 0 9px rgba(var(--g),.9))}
-.cz[data-hl=a] .tw.t-a,.cz[data-hl=b] .tw.t-b,.cz[data-hl=c] .tw.t-c,.cz[data-hl=d] .tw.t-d,.cz[data-hl=e] .tw.t-e,.cz[data-hl=f] .tw.t-f{filter:none;background:rgba(var(--g),.22);box-shadow:0 0 0 3px rgba(var(--g),.22),0 0 14px rgba(var(--g),.55);border-radius:3px}
+.cz[data-hl=a] .t-a,.cz[data-hl=b] .t-b,.cz[data-hl=c] .t-c,.cz[data-hl=d] .t-d,.cz[data-hl=e] .t-e,.cz[data-hl=f] .t-f,.cz[data-hl=g] .t-g,.cz[data-hl=h] .t-h,.cz[data-hl=i] .t-i{filter:brightness(1.35) saturate(1.7) drop-shadow(0 0 2px rgba(var(--g),1)) drop-shadow(0 0 9px rgba(var(--g),.9))}
+.cz[data-hl=a] .tw.t-a,.cz[data-hl=b] .tw.t-b,.cz[data-hl=c] .tw.t-c,.cz[data-hl=d] .tw.t-d,.cz[data-hl=e] .tw.t-e,.cz[data-hl=f] .tw.t-f,.cz[data-hl=g] .tw.t-g,.cz[data-hl=h] .tw.t-h,.cz[data-hl=i] .tw.t-i{filter:none;background:rgba(var(--g),.22);box-shadow:0 0 0 3px rgba(var(--g),.22),0 0 14px rgba(var(--g),.55);border-radius:3px}
 
 /* ---- notes panel: right third of the page on wide screens, a bottom sheet on narrow screens */
 .notes{font-size:15.5px;line-height:1.6;background:var(--bg)}
@@ -208,27 +208,10 @@ svg.graph{display:block;width:100%;height:auto;font-family:var(--sans);touch-act
 .dots1k{position:relative;width:280px;height:175px;background:radial-gradient(circle,var(--mute) 1.4px,transparent 1.9px) 0 0/7px 7px;margin:2px 0 6px}
 .dots1k i{position:absolute;left:161px;top:77px;width:7px;height:7px;border-radius:50%;background:var(--s2);box-shadow:0 0 0 3px color-mix(in srgb,var(--s2) 30%,transparent)}
 
-/* ---- the Poisson term, colour-coded (equation 3, "Why the term"): green P(k) (the same green as P(k) everywhere in
-   equation 3), orange λ^k, magenta k!, brown e^−λ. Each coloured part has the class c-b, c-o, c-g or c-p;
-   pointing at one lights every part of that colour (figures/equation.js sets data-hl). */
-.pcc{--b:#1F9D6B;--o:#D85A30;--g:#B83C8A;--p:#A0662E;padding:.25rem 0 .5rem;max-width:680px}
-:root[data-theme=dark] .pcc{--g:#E27BBE;--p:#C99A66}   /* magenta and brown are too dark to read on the dark page */
-.pcc .c-b{color:var(--b)}.pcc .c-o{color:var(--o)}.pcc .c-g{color:var(--g)}.pcc .c-p{color:var(--p)}
-.pcc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.pcc-eq{display:flex;align-items:center;justify-content:center;gap:10px;font-size:24px;margin:0 0 .9rem}
-.pcc-frac{display:inline-flex;flex-direction:column;align-items:center}
-.pcc-bar{border-top:1.5px solid var(--ink);width:100%;margin:4px 0}
-.pcc-say span{font-weight:500}
-.pcc-grid{display:grid;grid-template-columns:56px 1fr;gap:6px 12px;font-size:15px;line-height:1.5;align-items:baseline}
-.pcc-sym{font-size:17px}
-.pcc-def{color:var(--mute)}
-/* the derivation's formulas use the same colours; in dark mode the same lighter shades */
-:root[data-theme=dark] #fig-eq3 g[fill="#B83C8A"]{fill:#E27BBE;stroke:#E27BBE}
-:root[data-theme=dark] #fig-eq3 g[fill="#A0662E"]{fill:#C99A66;stroke:#C99A66}
-.pcc :is(.c-b,.c-o,.c-g,.c-p){border-radius:3px;transition:background .15s,box-shadow .15s;cursor:default}
-.pcc[data-hl=b] .c-b,.pcc[data-hl=o] .c-o,.pcc[data-hl=g] .c-g,.pcc[data-hl=p] .c-p
-  {background:color-mix(in srgb,currentColor 16%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,currentColor 16%,transparent)}
-@media(prefers-reduced-motion:reduce){.pcc :is(.c-b,.c-o,.c-g,.c-p){transition:none}}
+/* t-h (magenta) and t-i (brown) are too dark to read on the dark page: lighter shades, in text and in formulas */
+:root[data-theme=dark] .t-h.tw{color:#E27BBE}:root[data-theme=dark] .t-i.tw{color:#C99A66}
+:root[data-theme=dark] .cz g[fill="#B83C8A"]{fill:#E27BBE;stroke:#E27BBE}
+:root[data-theme=dark] .cz g[fill="#A0662E"]{fill:#C99A66;stroke:#C99A66}
 
 /* ---- the coin game as a tree (equation 3, example): flips from left to right, results in the last column */
 .cz .tree{display:block;width:100%;min-width:560px;height:auto;font-family:var(--sans);margin:4px 0 10px}

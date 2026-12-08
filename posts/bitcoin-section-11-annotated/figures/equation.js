@@ -1,7 +1,7 @@
 /* Figure: one equation. A button swaps the plain equation for the coloured explanation.
-   In the coloured view, a phrase and a part of the formula share a class t-a ... t-f.
+   In the coloured view, a phrase and a part of the formula share a class t-a ... t-i.
    Pointing at either one highlights every element with that class. */
-const RGB={a:'214,69,61',b:'31,157,107',c:'47,111,219',d:'138,79,209',e:'201,138,0',f:'14,143,166'};
+const RGB={a:'214,69,61',b:'31,157,107',c:'47,111,219',d:'138,79,209',e:'201,138,0',f:'14,143,166',g:'216,90,48',h:'184,60,138',i:'160,102,46'};
 const NS='http://www.w3.org/2000/svg';
 
 export function mount(root,store,{UI}){
@@ -39,16 +39,9 @@ export function mount(root,store,{UI}){
   const set=k=>{if(k===cur)return;cur=k;if(k)cz.dataset.hl=k;else delete cz.dataset.hl;boxes(k)};
   const pick=e=>{
     const m=e.target.closest('[class*="t-"]');
-    const k=m&&(m.getAttribute('class')||'').match(/(?:^|\s)t-([a-f])(?:\s|$)/);
+    const k=m&&(m.getAttribute('class')||'').match(/(?:^|\s)t-([a-i])(?:\s|$)/);
     set(k?k[1]:null);
   };
-  /* The colour-coded Poisson term (.pcc, equation 3): each coloured part has the class c-b, c-o, c-g or c-p.
-     Pointing at one (or tapping it) lights every part of the same colour in the block. */
-  root.querySelectorAll('.pcc').forEach(pcc=>{
-    const hl=e=>{const m=e.target.closest('.c-b,.c-o,.c-g,.c-p');if(m&&pcc.contains(m))pcc.dataset.hl=m.className.match(/\bc-([bogp])\b/)[1];else delete pcc.dataset.hl};
-    pcc.addEventListener('mouseover',hl);pcc.addEventListener('click',hl);
-    pcc.addEventListener('mouseleave',()=>delete pcc.dataset.hl);
-  });
   cz.addEventListener('mouseover',pick);
   cz.addEventListener('click',pick);
   cz.addEventListener('mouseleave',()=>set(null));

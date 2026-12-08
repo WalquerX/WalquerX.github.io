@@ -2,8 +2,8 @@
    to see that equation in a tooltip. The equation is a copy of the plain one in its figure (#fig-eq1 ... #fig-eq4).
    Found automatically, in both languages, also inside a note when it opens.
    Not marked: code, fold headings (summary) and buttons (a tap there already does something), the quiz,
-   the colour-coded Poisson term, and anything already inside a formula. */
-const SKIP='pre,code,script,template,mjx-container,summary,button,#fig-check,.pcc,.eqref';
+   and anything already inside a formula. */
+const SKIP='pre,code,script,template,mjx-container,summary,button,#fig-check,.eqref';
 const RE=/\b(equation|ecuación)\s+(?:\((\d)\)|(\d))/gi;
 const eqOf=n=>document.querySelector(`#fig-eq${n} .eq-plain .math mjx-container`);
 

@@ -93,11 +93,11 @@ function checkStyle(page,lang,source,doc,all,cls){
     }
     /* numbers: 1000 and 1 000 000, never 1,000 */
     const m=text(cz).match(/\b\d{1,3},\d{3}\b/);if(m)errs.push(`${fig}: write ${m[0]} without the comma (1000, 1 000 000)`);
-    /* a "Why" answer is short; examples and derivations go in a fold under it */
+    /* a "Why" answer is short; examples and derivations go in a fold under it (tables are not counted: they are scanned, not read) */
     for(const dd of sub.filter(e=>adaptor.kind(e)==='dd')){
       let words=0;(function w(n){for(const c of adaptor.childNodes(n)){const k=adaptor.kind(c);
         if(k==='#text')words+=adaptor.value(c).split(/\s+/).filter(Boolean).length;
-        else if(k!=='#comment'&&k!=='details'&&!cls(c,'pcc')&&k!=='mjx-container')w(c)}})(dd);
+        else if(!['#comment','details','mjx-container','table'].includes(k))w(c)}})(dd);
       if(words>120)warnings.push(`${page} ${fig}: a "Why" answer has ${words} words outside folds; keep it short and move the rest into a fold`);
     }
   }

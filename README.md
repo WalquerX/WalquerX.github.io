@@ -113,7 +113,7 @@ House rules:
 - **No inline styles.** Spacing, sizes and colours live in `style.css` / `figures.css`, never in `style="…"`.
   The explanation's spacing scale is in `figures.css` (".cz"): do not add margins to one block.
 - **Colours** mean one thing per equation: P(k) is green everywhere in equation (3), and so on. A new coloured block uses
-  the equation's colours (`t-a` … `t-f`, listed in the template); a new meaning gets a colour that is not taken yet.
+  the equation's colours (`t-a` … `t-i`, listed in the template); a new meaning gets a colour that is not taken yet.
 - **Symbols in the text** are italic: `<i>k</i>`, `<i>P</i>(<i>k</i>)`, and `&lambda;`. The math font, `\( … \)`,
   is for formulas only. Numbers: `1000`, `1 000 000`, decimals with a point (`0.1`).
 - **Say it once.** If something is explained elsewhere (a derivation, a note), link to it instead of repeating it:
