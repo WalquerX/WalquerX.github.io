@@ -8,6 +8,7 @@ import * as notes from './figures/notes.js';
 import * as check from './figures/check.js';
 import * as symbols from './figures/symbols.js';
 import * as graph from './figures/graph.js';
+import * as eqrefs from './figures/eqrefs.js';
 import {RESULTS} from './data.js';
 
 export function start(text){
@@ -23,6 +24,7 @@ export function start(text){
   ];
   for(const[id,figure]of FIGURES)figure.mount(document.getElementById(id),store,text);
   symbols.mount(document.querySelector('main'),store,text);             /* symbol tooltips over the whole text */
+  eqrefs.mount(document.querySelector('main'));                        /* "equation (1)": the equation in a tooltip */
 
   /* Copy buttons: <button data-copy="id"> copies the text of the element with that id. */
   document.addEventListener('click',async e=>{

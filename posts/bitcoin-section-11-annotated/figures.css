@@ -141,6 +141,12 @@ a.note-ref[aria-expanded=true]{text-decoration-style:solid;background:var(--hl,#
   box-shadow:0 4px 16px rgba(0,0,0,.12);font-family:var(--sans);font-size:13px;line-height:1.45;pointer-events:none}
 .symtip-sym{font-family:var(--serif);font-size:15px;margin-right:2px}
 
+/* ---- equation references (figures/eqrefs.js): "equation (1)" shows equation (1) in a tooltip */
+.eqref{cursor:help;border-bottom:1px dotted var(--mute)}
+.eqtip{position:fixed;z-index:60;max-width:calc(100vw - 16px);overflow-x:auto;padding:10px 16px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);
+  box-shadow:0 4px 16px rgba(0,0,0,.12);font-size:17px;pointer-events:none}
+.eqtip mjx-container{margin:0!important}
+
 /* ---- flashcards: "did you know it?" and the To review chip */
 .dgrade{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 2px;font-size:14px;color:var(--mute)}
 .dgrade button{min-height:36px;font-size:14px}
