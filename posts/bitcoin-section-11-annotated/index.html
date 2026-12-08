@@ -585,7 +585,7 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 <ol class="big">
 <li><p><b>1 in 1,000.</b> Out of 1,000 attacks, one works. Each dot is an attack; the red one is the attack that works.</p>
 <div class="dots1k" role="img" aria-label="1,000 dots in a grid, one of them red"><i></i></div></li>
-<li><p><b>What it means in money.</b> Multiply by the amount: on a $1,000 payment, a chance of 0.001 is worth about $1 of risk. It is a way to weigh the chance, not what you lose: if the attack works, you lose the whole $1,000. On $1,000,000, the same chance is worth about $1,000. The more money at stake, the lower <i>P</i> you want.</p></li>
+<li><p><b>What it means in money.</b> Multiply the chance by the amount: on a $1,000 payment, 0.001 &times; $1,000 = $1. That is the fair price of insuring the payment against the attack: if 1000 such payments each pay $1, the $1,000 collected covers the one that the attack takes. You never lose $1: you lose either nothing or the whole $1,000. On $1,000,000, the same insurance would cost $1,000. The more money at stake, the lower <i>P</i> you want.</p></li>
 <li><p><b>What waiting costs.</b> A block takes about 10 minutes. For <i>P</i> &lt; 0.001 an attacker with <i>q</i> = 0.10 needs 5 blocks: about 50 minutes. With <i>q</i> = 0.30 it is 24 blocks: about 4 hours.</p></li>
 <li><p><b>If you repeat it.</b> Suppose an attacker targets every one of a shop's 100 payments a day, and <i>P</i> = 0.001. The shop would lose one about every 10 days. A rare event is not an impossible one.</p></li>
 </ol></template>
