@@ -53,10 +53,23 @@ table.res td:last-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-s
 .cz li{margin:.35em 0}
 .cz .steps>li{margin:.9em 0}
 .cz .m2{overflow-x:auto;text-align:center;font-size:18px;margin:.5em 0 .8em}
-.cz .der{margin-top:20px;border-top:1px solid var(--rule);padding-top:10px}
-.cz .der>summary{color:var(--ink);font-size:16px;min-height:44px}
-.cz .der h2{font-size:17px;margin:0;display:inline}
-.cz .der[open]>summary{margin-bottom:8px}
+/* folds: a box with a bar to click (arrow, name, and "Show"/"Hide" on the right), so they never look like a heading;
+   when open, the content stays inside the box, so it is clear where it ends */
+.cz .der{margin:16px 0 0;padding:0 14px;border:1px solid var(--rule);border-radius:8px}
+.cz .der>summary{margin:0 -14px;min-height:44px;padding:6px 14px;gap:12px;color:var(--ink);font-size:15px;background:var(--soft);border-radius:7px;transition:background .15s}
+.cz .der>summary:hover{background:var(--hl)}
+.cz .der>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.cz .der>summary::before{content:"";flex:none;width:7px;height:7px;margin:0 2px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg);transition:transform .15s}
+.cz .der[open]>summary::before{transform:rotate(45deg)}
+.cz .der>summary::after{content:"Show";flex:none;margin-left:auto;font-family:var(--sans);font-size:13px;color:var(--acc)}
+.cz .der[open]>summary::after{content:"Hide"}
+:lang(es) .cz .der>summary::after{content:"Mostrar"}
+:lang(es) .cz .der[open]>summary::after{content:"Ocultar"}
+.cz .der[open]>summary{border-radius:7px 7px 0 0;border-bottom:1px solid var(--rule)}
+.cz .der h2{font-size:15px;font-weight:600;margin:0;display:inline}
+.cz .der>summary+*{margin-top:12px}
+.cz .der[open]{padding-bottom:12px}
+@media(prefers-reduced-motion:reduce){.cz .der>summary,.cz .der>summary::before{transition:none}}
 .cz :is(dd,li,.der,.exbox)>:last-child{margin-bottom:0}
 .cz .cases{border-collapse:collapse;width:100%;font-size:15px;margin:.5em 0 .8em}
 .cz .cases th,.cz .cases td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
