@@ -248,27 +248,23 @@
 
 <dl class="why">
 <dt><span class="tw t-c">Why a sum over every <i>k</i></span></dt>
-<dd><p>In the real attack, <i>k</i> has one exact value. But nobody knows it, because he mines in secret. So the chance that you can give is a <b>weighted average</b> of the catch-up chance over every value that <i>k</i> could have. Each value counts with its own chance <i>P</i>(<i>k</i>). The weights add up to 1, so the sum is an average, even though it does not divide by anything. (A normal average is the special case where all weights are equal.)</p>
-<p>The sum goes up to infinity because <i>k</i> could be any number. Large values are very unlikely, so their terms are very small.</p>
-<p><b>Note:</b> the average of the catch-up chance is not the catch-up chance at the average <i>k</i>. With <i>q</i> = 0.1 and <i>z</i> = 6, if you put <i>k</i> = &lambda; &asymp; 0.67 into equation (1), you get 0.0000081. The sum gives 0.0002428, 30 times larger. The rare large head starts count much more than the common small ones.</p>
+<dd><p>The result is one probability: the chance that this one attack succeeds. In this attack <i>k</i> has one real value, but nobody knows it, because he mines in secret. So split the success into the ways it can happen: he has 0 blocks and catches up from there, or he has 1 block and catches up from there, or 2, and so on. Exactly one of these is what really happens, so their chances add up. The chance of each way is (the chance that he has <i>k</i> blocks) &times; (his chance to catch up from there), and that is one term of the sum.</p>
+<p>The same thing as a count: imagine this moment many times. Group the times by how many blocks he has. Count how many times he catches up in each group, and add the groups. That total, out of all the times, is his chance.</p>
+<p>The sum goes up to infinity because there is no largest number of blocks he could have found. Each hash try can succeed, whatever happened before, so with enough luck he could find any number of blocks in that time. Each extra block is much less likely, so the terms for large <i>k</i> are tiny.</p>
 <div class="exbox" data-nosym>
-<p><b>Simple example.</b> Flip a fair coin until it shows heads. Let <i>k</i> be the number of tails before the first heads. <i>k</i> can be 0, 1, 2, &hellip; with no upper limit, like the attacker's blocks. Its chances are 1/2, 1/4, 1/8, &hellip;, and they add up to 1.</p>
-<p>Now use a rule with the same shape as equation (3): with <i>k</i> = 0 you win with chance 0, with <i>k</i> = 1 with chance 1/2, and with <i>k</i> &ge; 2 you win for certain.</p>
+<p><b>Simple example.</b> A game you play once. A coin is flipped until it shows heads, out of your sight. Let <i>k</i> be the number of tails before the first heads: 0 with chance 1/2, 1 with chance 1/4, 2 or more with chance 1/4. You win with this rule, which has the same shape as equation (3): with <i>k</i> = 0 you lose, with <i>k</i> = 1 you win half of the time, and with <i>k</i> &ge; 2 you always win. What is your chance to win?</p>
+<p>Imagine the game played 1000 times, and group the games by <i>k</i>:</p>
 <div class="scroll"><table class="cases ex">
-<thead><tr><th><i>k</i></th><th>Chance of <i>k</i></th><th>Chance to win</th><th>Product</th></tr></thead>
+<thead><tr><th><i>k</i></th><th>Games with this <i>k</i></th><th>Of those, games you win</th></tr></thead>
 <tbody>
-<tr><td>0</td><td>1/2</td><td>0</td><td>0</td></tr>
-<tr><td>1</td><td>1/4</td><td>1/2</td><td>1/8</td></tr>
-<tr><td>2</td><td>1/8</td><td>1</td><td>1/8</td></tr>
-<tr><td>3</td><td>1/16</td><td>1</td><td>1/16</td></tr>
-<tr><td>4</td><td>1/32</td><td>1</td><td>1/32</td></tr>
-<tr><td>&hellip;</td><td>&hellip;</td><td>1</td><td>&hellip;</td></tr>
-<tr class="sum"><td>Sum</td><td>1</td><td></td><td>3/8</td></tr>
+<tr><td>0</td><td>500</td><td>0</td></tr>
+<tr><td>1</td><td>250</td><td>125 (half)</td></tr>
+<tr><td>2 or more</td><td>250</td><td>250 (all)</td></tr>
+<tr class="sum"><td>Total</td><td>1000</td><td>375</td></tr>
 </tbody></table></div>
-<p>The rows for <i>k</i> &ge; 2 never end, but together they add up to 1/8 + 1/16 + 1/32 + &hellip; = 1/4. So the total is 0 + 1/8 + 1/4 = <b>3/8</b>.</p>
-<p>You play only once, and <i>k</i> gets one value. But before you look, your chance to win is 3/8: the weighted average over all the values that <i>k</i> could get.</p>
-<p>The trap again: the average <i>k</i> is 1 (0&middot;1/2 + 1&middot;1/4 + 2&middot;1/8 + &hellip; = 1). At <i>k</i> = 1 the chance to win is 1/2, not 3/8.</p>
-</div></dd>
+<p>You win 375 of the 1000 games, so the chance to win the one game you play is 375/1000 = <b>3/8</b>. Written as a sum over <i>k</i>, it is 1/2 &times; 0 + 1/4 &times; 1/2 + 1/4 &times; 1 = 3/8: each value of <i>k</i>, its chance, times the chance to win from there. Equation (3) is the same sum, with the Poisson chances for <i>k</i> and the catch-up chances of equation (1).</p>
+</div>
+<p><b>A trap:</b> do not put the average <i>k</i> into equation (1) instead. In the game, the average <i>k</i> is 1, and at <i>k</i> = 1 the chance to win is 1/2, not 3/8. In the attack, with <i>q</i> = 0.1 and <i>z</i> = 6, putting <i>k</i> = &lambda; &asymp; 0.67 into equation (1) gives 0.0000081, but the sum gives 0.0002428, 30 times larger. The rare large head starts count much more than the common small ones.</p></dd>
 <dt><span class="tw t-b">Why the term &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!</span></dt>
 <dd>It is the Poisson chance of exactly <i>k</i> blocks, with the mean &lambda; from equation (2). Example: with <i>q</i> = 0.1 and <i>z</i> = 6, &lambda; &asymp; 0.67, and the chance of <i>k</i> = 0 is about 0.51, of <i>k</i> = 1 about 0.34, of <i>k</i> = 2 about 0.11.</dd>
 <dt><span class="tw t-d">Why</span> <span class="tw t-e">the power <i>z</i> &minus; <i>k</i></span></dt>
