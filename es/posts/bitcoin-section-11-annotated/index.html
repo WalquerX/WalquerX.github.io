@@ -580,7 +580,7 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 <ol class="big">
 <li><p><b>1 de cada 1000.</b> De 1000 ataques, uno funciona. Cada punto es un ataque; el rojo es el ataque que funciona.</p>
 <div class="dots1k" role="img" aria-label="1000 puntos en una cuadrícula, uno de ellos rojo"><i></i></div></li>
-<li><p><b>Lo que esperas perder.</b> Multiplica por el monto. Si un atacante apunta a un pago de 1000 dólares, esperas perder alrededor de 1 dólar. Con 1 000 000 de dólares, son alrededor de 1000 dólares. Cuanto más dinero está en juego, menor es la <i>P</i> que quieres.</p></li>
+<li><p><b>Lo que significa en dinero.</b> Multiplica por el monto: en un pago de 1000 dólares, una probabilidad de 0.001 equivale a cerca de 1 dólar de riesgo. Es una forma de medir la probabilidad, no lo que pierdes: si el ataque funciona, pierdes los 1000 dólares completos. Con 1 000 000 de dólares, la misma probabilidad equivale a cerca de 1000 dólares. Cuanto más dinero está en juego, menor es la <i>P</i> que quieres.</p></li>
 <li><p><b>Lo que cuesta esperar.</b> Un bloque tarda unos 10 minutos. Para <i>P</i> &lt; 0.001, un atacante con <i>q</i> = 0.10 necesita 5 bloques: unos 50 minutos. Con <i>q</i> = 0.30 son 24 bloques: unas 4 horas.</p></li>
 <li><p><b>Si lo repites.</b> Supón que un atacante apunta a cada uno de los 100 pagos diarios de una tienda, y <i>P</i> = 0.001. La tienda perdería uno más o menos cada 10 días. Un evento raro no es un evento imposible.</p></li>
 </ol></template>
