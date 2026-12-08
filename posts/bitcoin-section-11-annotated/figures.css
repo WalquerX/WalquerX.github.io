@@ -112,8 +112,8 @@ table.res td:last-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-s
 @media(min-width:1200px){.notes{left:calc(50% + var(--col,720px)/2 - var(--shift,200px) + 28px);padding-right:0}}
 @media(max-width:899px){
   .notes{position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow-y:auto;padding:18px max(5vw,18px) 22px;border-top:1px solid var(--rule);
-    box-shadow:0 -8px 24px rgba(0,0,0,.12);transform:translateY(110%);transition:transform .2s;z-index:40}
-  .notes.open{transform:none}
+    box-shadow:0 -8px 24px rgba(0,0,0,.12);transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility 0s linear .2s;z-index:40}
+  .notes.open{transform:none;visibility:visible;transition:transform .2s}   /* closed, it is fully hidden: no shadow peeking in, nothing to tab into */
   .notes.open .note-close{display:inline-block;float:right;margin:0 0 8px 12px;min-height:32px}
 }
 @media(prefers-reduced-motion:reduce){.notes{transition:none}}
@@ -189,7 +189,7 @@ table.res td.live{color:var(--acc)}
 table.res tbody tr{cursor:pointer}
 table.res tbody tr:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
 table.res tbody tr.sel td{background:color-mix(in srgb,var(--c) 22%,transparent);font-weight:700}
-.scale-word{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;font-weight:700}
+.scale-word{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;font-weight:700;min-height:0;line-height:inherit;vertical-align:baseline}
 .scale-word:hover,.scale-word:focus-visible{color:var(--acc)}
 #fig-results[data-scale=log] .v-lin,#fig-results[data-scale=linear] .v-log{display:none}
 .gbox{position:relative}
@@ -217,10 +217,10 @@ svg.graph{display:block;width:100%;height:auto;font-family:var(--sans);touch-act
 /* ---- the coin game as a tree (equation 3, example): flips from left to right, results in the last column */
 .cz .tree{display:block;width:100%;min-width:560px;height:auto;font-family:var(--sans);margin:4px 0 10px}
 .tree text{font-size:13px;fill:var(--ink)}
-.tree .h{font-size:11.5px;fill:var(--mute)}
+.tree .h{font-size:12px;fill:var(--mute)}
 .tree .b{font-weight:600}
 .tree .k{fill:var(--mute)}
-.tree .n{font-size:11px;font-style:italic;fill:var(--mute)}
+.tree .n{font-size:12px;font-style:italic;fill:var(--mute)}
 .tree .win{fill:var(--ok);font-weight:600}
 .tree .lose{fill:var(--mute)}
 .tree path{fill:none;stroke:var(--mute);stroke-width:1.2}
@@ -230,3 +230,9 @@ svg.graph{display:block;width:100%;height:auto;font-family:var(--sans);touch-act
 /* the button under an open explanation: a plain link-like button with space above it, so it does not read as a fold */
 .eqfig .cz:not([hidden])+.row{margin-top:28px}
 .eqfig .cz:not([hidden])+.row .eq-toggle{min-height:32px;padding:0;border:0;background:none;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+
+/* ---- phones */
+@media(max-width:600px){
+  .cz .tree{min-width:700px}                         /* the tree at full size (13px text), scrolled sideways, not shrunk to 9px */
+}
+h2 a.note-ref{display:inline-block;padding:3px 0}    /* a link in a heading: big enough to tap */

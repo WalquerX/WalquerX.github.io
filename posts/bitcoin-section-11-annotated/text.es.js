@@ -48,7 +48,7 @@ export const UI={
     xAxis:'<tspan font-style="italic">z</tspan>: bloques que espera el receptor',
     yAxis:'<tspan font-style="italic">P</tspan>: probabilidad de que el atacante alcance',
     scale:lin=>`escala ${lin?'lineal':'logarítmica'}`,
-    legend:pct=>`el atacante tiene el ${pct} % del poder de cómputo`,
+    line:(q,pct)=>`<tspan font-style="italic">q</tspan> = ${q} · ${pct} %`,
     paperDots:'los valores del paper (haz clic en uno para encontrar su fila)'
   },
   check:{

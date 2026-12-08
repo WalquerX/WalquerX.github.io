@@ -48,7 +48,7 @@ export const UI={
     xAxis:'<tspan font-style="italic">z</tspan>: blocks the receiver waits',
     yAxis:'<tspan font-style="italic">P</tspan>: chance the attacker catches up',
     scale:lin=>`${lin?'linear':'logarithmic'} scale`,
-    legend:pct=>`the attacker has ${pct}% of the hash power`,
+    line:(q,pct)=>`<tspan font-style="italic">q</tspan> = ${q} · ${pct}%`,
     paperDots:"the paper's values (click one to find its table row)"
   },
   check:{

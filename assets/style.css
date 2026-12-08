@@ -51,10 +51,10 @@ nav.back{display:flex;align-items:center;gap:12px;min-height:32px;font-family:va
 nav.back>*{white-space:nowrap}
 .theme-toggle{margin-left:auto;width:32px;height:32px;min-height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--mute);display:grid;place-items:center;cursor:pointer}
 .theme-toggle:hover{color:var(--ink);background:var(--soft)}
-nav.back a{color:var(--mute);text-decoration:none}
+nav.back a{display:inline-flex;align-items:center;min-height:32px;color:var(--mute);text-decoration:none}   /* tall enough to tap */
 nav.back a:hover,nav.back a:focus-visible{color:var(--acc);text-decoration:underline}
 /* the link to the same page in the other language (added by the build, see assets/lang.js); the buttons follow it on the right */
-.lang-switch{margin-left:auto}
+.lang-switch{margin-left:auto;min-width:32px;justify-content:center}
 .lang-switch~.gloss-toggle,.lang-switch~.theme-toggle{margin-left:0}
 
 /* ---- title block */
@@ -142,3 +142,4 @@ ul.posts .pt{display:block;font-size:24px;font-weight:600;line-height:1.2;margin
 ul.posts .pd{display:block;font-size:16px;color:var(--mute);line-height:1.5}
 ul.posts a:hover .pt,ul.posts a:focus-visible .pt{color:var(--acc);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 footer.site{font-family:var(--sans);font-size:13px;color:var(--mute);margin-top:40px}
+footer.site a{display:inline-block;padding:6px 0}   /* tall enough to tap */

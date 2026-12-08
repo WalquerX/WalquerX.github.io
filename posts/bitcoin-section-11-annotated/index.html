@@ -291,7 +291,9 @@
 <p>Note the direction: the difficulty target gives <i>s</i>, and &lambda; is a consequence. In the derivation we write <i>s</i> as &lambda;/<i>n</i> only to make the limit easy.</p></li>
 
 <li><p><b>Exactly <i>k</i> wins in <i>n</i> attempts.</b></p>
-<p><b>One specific pattern.</b> Example with <i>n</i> = 5 and <i>k</i> = 2: the pattern W W L L L has chance \(s \cdot s \cdot (1-s)(1-s)(1-s) = s^2 (1-s)^3\). The pattern L W L L W has the same chance. In general, each pattern with <i>k</i> wins has chance</p>
+<p><b>One specific pattern.</b> Example with <i>n</i> = 5 and <i>k</i> = 2: the pattern W W L L L has chance</p>
+<div class="m2">\[ s \cdot s \cdot (1-s)(1-s)(1-s) = s^2 (1-s)^3 \]</div>
+<p>The pattern L W L L W has the same chance. In general, each pattern with <i>k</i> wins has chance</p>
 <div class="m2">\[ s^k (1-s)^{n-k} \]</div>
 <p><b>The number of patterns.</b> Select a position for the first win: <i>n</i> options. For the second win: <i>n</i> &minus; 1 options. For <i>k</i> wins, the ordered count is \(n(n-1)\cdots(n-k+1)\). The wins are identical, so the ordered count includes each pattern <i>k</i>! times (the number of ways to put <i>k</i> items in order). Thus</p>
 <div class="m2">\[ \binom{n}{k} = \frac{n(n-1)\cdots(n-k+1)}{k!} \]</div>

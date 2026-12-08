@@ -3,12 +3,22 @@
    Hollow dots: the paper's own values. They stay put, so a line moved away from them shows the change.
    y is a linear scale by default (gridlines 0, 0.2 ... 1). The log scale has a gridline at every power of ten, labelled with plain decimals.
    store.scale is 'log' or 'linear': the reader switches it by clicking the y-axis label or the word in the note under the graph.
+   Each line is labelled directly (q and the attacker's share of the hash power); the legend only explains the dots.
    Pointing shows the values at one z. Clicking a dot selects that row (store.sel = {t, z}); clicking a table row selects its dot. */
 import {RESULTS} from '../data.js';
 import {attackerP,samePoint} from '../model.js';
 import {text} from '../../../assets/lib/chart.js';
 
-const W=700,H=460,m={l:84,r:72,t:30,b:50},ZMAX=50,LMIN=-7;   /* y from 1 down to 0.0000001 */
+const ZMAX=50,LMIN=-7;                                        /* y from 1 down to 0.0000001 */
+/* Size: on wide screens a 700 x 460 drawing scaled to fit. On narrow screens it is drawn at the real width,
+   so its text keeps its real size (a scaled-down drawing had 6px text on a phone). Set at each draw. */
+const WIDE={W:700,H:460,m:{l:84,r:72,t:30,b:50}};
+let W=WIDE.W,H=WIDE.H,m=WIDE.m,narrow=false;
+const size=svg=>{
+  const w=Math.round(svg.getBoundingClientRect().width);
+  narrow=w>0&&w<560;
+  if(narrow){W=w;H=Math.round(Math.max(380,w*1.25));m={l:84,r:14,t:30,b:50}}else({W,H,m}=WIDE);
+};
 const PAPER=Object.entries(RESULTS);                          /* [[q, rows], ...] in table order */
 const sx=z=>m.l+z/ZMAX*(W-m.l-m.r);
 let lin=false;                                                /* set at the start of each draw from store.scale */
@@ -19,10 +29,10 @@ const T=(x,y,s,o)=>text(x,y,s,{size:13,...o});   /* the shared text helper, a li
 
 export function mount(root,store,{UI:{graph:G}}){
   const svg=root.querySelector('svg.graph'),tip=root.querySelector('.gtip'),legend=root.querySelector('.glegend');
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
 
   const scaleWord=root.querySelector('.scale-word');
   const draw=()=>{
+    size(svg);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
     const {rq,sel,scale}=store.get();
     const picked=sel?samePoint(sel.t,sel.z):[];   /* all the results at the selected point */
     lin=scale==='linear';root.dataset.scale=scale;
@@ -35,7 +45,7 @@ export function mount(root,store,{UI:{graph:G}}){
       g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" style="stroke:var(--rule)"/>`+T(m.l-8,sy(v)+4,label,{anchor:'end'});
     for(let z=0;z<=ZMAX;z+=10)g+=T(sx(z),H-m.b+20,z,{anchor:'middle'});
     g+=T((m.l+W-m.r)/2,H-8,G.xAxis,{anchor:'middle',fill:'var(--ink)'});
-    g+=`<text transform="translate(16 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="13" style="fill:var(--ink)"><title>${tip2}</title>${G.yAxis} · <tspan class="scale-toggle" text-decoration="underline" style="cursor:pointer">${G.scale(lin)}</tspan></text>`;
+    g+=`<text transform="translate(16 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" font-size="${narrow?12:13}" style="fill:var(--ink)"><title>${tip2}</title>${G.yAxis} · <tspan class="scale-toggle" text-decoration="underline" style="cursor:pointer">${G.scale(lin)}</tspan></text>`;
     PAPER.forEach(([q0,rows],i)=>{
       const q=rq[i],pts=[];
       for(let z=0;z<=ZMAX;z++){const P=attackerP(q,z);if(!visible(P))break;pts.push([z,P])}
@@ -45,15 +55,17 @@ export function mount(root,store,{UI:{graph:G}}){
         g+=`<circle cx="${sx(z)}" cy="${sy(+P)}" r="${on?7:4.5}" stroke-width="${on?2.5:1.5}" style="fill:${on?`var(--s${i+1})`:'var(--bg)'};stroke:var(--s${i+1})"/>`;
         if(on&&sel.t===i)g+=T(sx(z)+(z>ZMAX*0.6?-12:12),sy(+P)-12,`<tspan font-style="italic">z</tspan> = ${z}, <tspan font-style="italic">P</tspan> = ${P}`,{anchor:z>ZMAX*0.6?'end':'start',fill:'var(--ink)',weight:700});
       }
-      /* direct label. Log: at the end of the line. Linear: both lines end at the bottom, so label where the line is still high (P below 0.25). */
-      const[zl,Pl]=lin?pts.find(([,P])=>P<0.25)||pts[pts.length-1]:pts[pts.length-1];
-      g+=T(sx(zl)+8,sy(Pl)+(lin?-8:zl===ZMAX?4:-6),   /* log, at the right edge: beside the end; at the bottom: above the end, clear of the z labels */
-        `<tspan font-style="italic">q</tspan> = ${+q.toFixed(2)}`,{anchor:'start',fill:'var(--ink)'});
+      /* direct label. Log: at the end of the line. Linear: both lines end at the bottom, so label where the line is still high (P below 0.25, 0.5). */
+      const[zl,Pl]=lin?pts.find(([,P])=>P<0.25+0.25*i)||pts[pts.length-1]:pts[pts.length-1];   /* linear: each line labelled at a different height, so labels never stack */
+      const label=G.line(+q.toFixed(2),Math.round(q*100));
+      if(narrow&&sx(zl)>W/2)   /* narrow: no room on the right, so the label ends at the line, above it */
+        g+=T(sx(zl)-4,sy(Pl)-10,label,{anchor:'end',fill:'var(--ink)'});
+      else g+=T(sx(zl)+8,sy(Pl)+(lin?-8:zl===ZMAX?4:-6),   /* log, at the right edge: beside the end; at the bottom: above the end, clear of the z labels */
+        label,{anchor:'start',fill:'var(--ink)'});
     });
     g+=`<line class="gx" y1="${m.t}" y2="${H-m.b}" style="stroke:var(--mute)" visibility="hidden"/><rect class="ghit" x="${m.l}" y="0" width="${W-m.l-m.r}" height="${H}" fill="transparent"/>`;
     svg.innerHTML=g;
-    legend.innerHTML=PAPER.map((_,i)=>`<span><i class="sw" style="background:var(--s${i+1})"></i><i>q</i> = ${+rq[i].toFixed(2)}: ${G.legend(Math.round(rq[i]*100))}</span>`).join('')
-      +`<span><i class="dot"></i>${G.paperDots}</span>`;
+    legend.innerHTML=`<span><i class="dot"></i>${G.paperDots}</span>`;   /* the lines carry their own labels */
   };
 
   /* pointing: a vertical line at the nearest z, and the values there */
@@ -90,5 +102,8 @@ export function mount(root,store,{UI:{graph:G}}){
   svg.addEventListener('pointerleave',hide);
 
   store.subscribe(['rq','sel','scale'],draw);
+  /* redraw when the width changes (phone turned) or the fold opens (closed, the graph has no width) */
+  let lastW=0;
+  new ResizeObserver(()=>{const w=Math.round(svg.getBoundingClientRect().width);if(w&&w!==lastW){lastW=w;draw()}}).observe(svg);
   draw();
 }
