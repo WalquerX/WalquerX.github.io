@@ -137,7 +137,8 @@ Write the post in English first. When it is stable, add its Spanish version at t
   `main.js` and `main.es.js` each pass their language to `app.js`: `start(text)`, and every figure gets it as
   a third argument, `mount(root, store, text)`. A post without a Spanish version can keep the words in its figures.
 - The build links the two versions to each other (a link in the top bar, `hreflang` for search engines) only when both exist.
-  The reader's choice is remembered: after clicking it, pages open in that language when they have it.
+  The reader's choice only steers moves inside the blog: coming from a page in the chosen language, a page that
+  also exists in it opens in it. A link opened from outside (shared, pasted, a search) opens in the language of its address.
 - The build stops if the two versions differ in structure: figures (`section.figure` ids), notes and note links,
   summaries (`aside.gloss`), sections (`h2.sec`) or the number of formulas. So a figure or note added in English
   must be added in Spanish too, before publishing. The words themselves are not checked.
