@@ -89,7 +89,7 @@
 \end{cases}</pre></div></details>
 </div>
 <div class="cz" hidden>
-<p class="lead">La <span class="tw t-a">probabilidad de que el atacante alcance alguna vez la cadena desde <i>z</i> bloques atrás</span> es <span class="tw t-b">certeza</span> si <span class="tw t-c">él encuentra bloques al menos tan seguido como los nodos honestos</span>. Si <span class="tw t-f">los nodos honestos son más rápidos</span>, la probabilidad total es <span class="tw t-d">su probabilidad de recuperar alguna vez un bloque</span>, <span class="tw t-e">una vez por cada bloque que va atrás</span>, todas multiplicadas entre sí.</p>
+<p class="lead">La probabilidad de que el atacante <span class="tw t-a">alcance alguna vez la cadena</span> desde <i>z</i> bloques atrás es <span class="tw t-b">certeza</span> si él encuentra bloques <span class="tw t-c">al menos tan seguido</span> como los nodos honestos. Si los nodos honestos son <span class="tw t-f">más rápidos</span>, la probabilidad total es su probabilidad de <span class="tw t-d">recuperar alguna vez un bloque</span>, <span class="tw t-e">una vez por cada bloque</span> que va atrás, todas multiplicadas entre sí.</p>
 
 <div class="eqrow"><div class="math">\[
 \class{t-a}{\color{#D6453D}{q_z}} =
@@ -161,7 +161,7 @@
 <details class="src"><summary>Código LaTeX</summary><div class="tex"><button type="button" data-copy="tex-2">Copiar</button><pre id="tex-2">\lambda = z \, \frac{q}{p}</pre></div></details>
 </div>
 <div class="cz" hidden>
-<p class="lead">El <span class="tw t-b">número de bloques que se espera que el atacante haya encontrado hasta ahora</span> es <span class="tw t-e">el número de bloques que han encontrado los nodos honestos</span>, por <span class="tw t-d">sus probabilidades a favor de encontrar el siguiente bloque</span>.</p>
+<p class="lead">El número de bloques que <span class="tw t-b">se espera que el atacante haya encontrado</span> hasta ahora es el número de bloques que <span class="tw t-e">han encontrado los nodos honestos</span>, por <span class="tw t-d">sus probabilidades a favor</span> de encontrar el siguiente bloque.</p>
 
 <div class="eqrow"><div class="math">\[
 \class{t-b}{\color{#1F9D6B}{\lambda}} = \class{t-e}{\color{#C98A00}{z}} \, \class{t-d}{\color{#8A4FD1}{\frac{q}{p}}}
@@ -229,7 +229,7 @@
 \end{cases}</pre></div></details>
 </div>
 <div class="cz" hidden>
-<p class="lead">La probabilidad de que el atacante todavía pueda alcanzar la cadena ahora es la suma, <span class="tw t-c">sobre cada número <i>k</i> de bloques que puede haber encontrado hasta ahora</span>, de <span class="tw t-b">la probabilidad de que haya encontrado exactamente <i>k</i> bloques</span> por su probabilidad de alcanzarla desde ahí. Esa probabilidad es <span class="tw t-d">su probabilidad de alcanzar de la ecuación (1)</span> <span class="tw t-e">para los <i>z</i> &minus; <i>k</i> bloques que todavía va atrás</span>, <span class="tw t-f">si no ha pasado a la cadena honesta</span>, y es <span class="tw t-a">certeza, si ya la pasó</span>.</p>
+<p class="lead">La probabilidad de que el atacante todavía pueda alcanzar la cadena ahora es la suma, sobre <span class="tw t-c">cada número <i>k</i></span> de bloques que puede haber encontrado hasta ahora, de la probabilidad de que haya encontrado <span class="tw t-b">exactamente <i>k</i> bloques</span> por su probabilidad de alcanzarla desde ahí. Esa probabilidad es <span class="tw t-d">su probabilidad de alcanzar</span> de la ecuación (1) para los <span class="tw t-e"><i>z</i> &minus; <i>k</i> bloques</span> que todavía va atrás, si <span class="tw t-f">no ha pasado</span> a la cadena honesta, y es <span class="tw t-a">certeza</span>, si ya la pasó.</p>
 
 <div class="eqrow"><div class="math">\[
 \mathop{\class{t-c}{\color{#2F6FDB}{\sum}}}\limits_{\class{t-c}{\color{#2F6FDB}{k=0}}}^{\class{t-c}{\color{#2F6FDB}{\infty}}}
@@ -274,12 +274,12 @@
 <dt><span class="tw t-b">Por qué el término &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!</span></dt>
 <dd><div class="m2">\[ \class{t-b}{\color{#1F9D6B}{P(k)}} = \frac{\class{t-g}{\color{#D85A30}{\lambda^k}}\,\class{t-i}{\color{#A0662E}{e^{-\lambda}}}}{\class{t-h}{\color{#B83C8A}{k!}}} \]</div>
 <p>Mientras el comerciante espera las confirmaciones, la <span class="tw t-b">probabilidad de que el atacante encuentre exactamente <i>k</i> bloques</span> es: <span class="tw t-g">encuentra <i>k</i> bloques, cada uno con λ de probabilidad</span>, <span class="tw t-h">en cualquier orden</span>, <span class="tw t-i">y no encuentra ningún otro bloque</span>.</p>
+<details class="der">
+<summary><h2>Deducción: el término de Poisson</h2></summary>
 <p>\(\class{t-b}{\color{#1F9D6B}{P(k)}}\): ¿Qué tan probable es que el atacante tenga exactamente <i>k</i> bloques cuando el comerciante acepta?</p>
 <p>\(\class{t-g}{\color{#D85A30}{\lambda^k}}\): Encuentra <i>k</i> bloques. Cada bloque añade una λ más.</p>
 <p>\(\class{t-h}{\color{#B83C8A}{k!}}\): Los bloques son idénticos, así que todos los órdenes cuentan como uno.</p>
 <p>\(\class{t-i}{\color{#A0662E}{e^{-\lambda}}}\): No encuentra ningún otro bloque. Cada intento de hash es una disminución muy pequeña en la probabilidad de cero bloques. Muchas disminuciones muy pequeñas multiplicadas entre sí dan 1/e por cada bloque de promedio, así que un promedio de λ da (1/e)<sup>λ</sup> = e<sup>−λ</sup>.</p>
-<details class="der">
-<summary><h2>Deducción: el término de Poisson</h2></summary>
 <ol class="steps">
 <li><p><b>El promedio, &lambda;.</b> Mientras el comerciante espera <i>z</i> bloques honestos, el atacante encuentra &lambda; bloques en promedio. La ecuación (2) lo da, y su explicación muestra por qué:</p>
 <div class="m2">\[ \lambda = z \frac{q}{p} \]</div></li>
@@ -392,7 +392,7 @@
 \left( 1 - \left( \frac{q}{p} \right)^{(z-k)} \right)</pre></div></details>
 </div>
 <div class="cz" hidden>
-<p class="lead">La probabilidad de que el atacante todavía pueda alcanzar la cadena ahora es <span class="tw t-a">1 menos la probabilidad de que fracase</span>. Solo puede fracasar <span class="tw t-c">si no ha pasado a la cadena honesta, o sea para <i>k</i> de 0 a <i>z</i></span>. Sobre esos casos, suma <span class="tw t-b">la probabilidad de que haya encontrado exactamente <i>k</i> bloques</span> por <span class="tw t-f">su probabilidad de no alcanzarla nunca</span> <span class="tw t-e">desde los <i>z</i> &minus; <i>k</i> bloques que todavía va atrás</span>.</p>
+<p class="lead">La probabilidad de que el atacante todavía pueda alcanzar la cadena ahora es <span class="tw t-a">1 menos</span> la probabilidad de que fracase. Solo puede fracasar si no ha pasado a la cadena honesta, o sea <span class="tw t-c">para <i>k</i> de 0 a <i>z</i></span>. Sobre esos casos, suma la probabilidad de que haya encontrado <span class="tw t-b">exactamente <i>k</i> bloques</span> por su probabilidad de <span class="tw t-f">no alcanzarla nunca</span> desde los <span class="tw t-e"><i>z</i> &minus; <i>k</i> bloques</span> que todavía va atrás.</p>
 
 <div class="eqrow"><div class="math">\[
 \class{t-a}{\color{#D6453D}{1 -}}

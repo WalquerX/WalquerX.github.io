@@ -5,23 +5,38 @@
    Not marked: code, the quiz, the notes panel, and anything inside [data-nosym] (where a letter means something else). */
 const SKIP='pre,code,script,template,mjx-container,#fig-check,.notes,[data-nosym]';
 
+/* Every symbol gets its tooltip (data-sym). Only the first one of each kind in a paragraph gets the dotted line
+   (data-sym-u), and none in headings: a dotted line on every k would be noise. */
+const HEAD='dt,summary,h1,h2,h3,h4';
+const BLOCK='p,li,dd,dt,td,th,figcaption';
 function mark(root){
+  const seen=new WeakMap();
+  const tag=(el,name)=>{
+    el.dataset.sym=name;
+    if(el.closest(HEAD))return;
+    const block=el.closest(BLOCK)||root;
+    let s=seen.get(block);if(!s)seen.set(block,s=new Set());
+    if(!s.has(name)){s.add(name);el.dataset.symU=''}
+  };
+  const found=[];
   root.querySelectorAll('i').forEach(el=>{
     if(el.closest(SKIP))return;
     const t=el.textContent.trim();
-    if(t==='qz'&&el.querySelector('sub'))el.dataset.sym='qz';                       /* <i>q<sub>z</sub></i> */
-    else if(!el.children.length&&['p','q','z','k'].includes(t))el.dataset.sym=t;    /* <i>p</i> ... */
+    if(t==='qz'&&el.querySelector('sub'))found.push([el,'qz']);                     /* <i>q<sub>z</sub></i> */
+    else if(!el.children.length&&['p','q','z','k'].includes(t))found.push([el,t]);   /* <i>p</i> ... */
   });
   const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes('λ')&&!n.parentElement.closest(SKIP)?1:3});
   const nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
   for(const n of nodes){
     const frag=document.createDocumentFragment();
     n.nodeValue.split('λ').forEach((s,i)=>{
-      if(i){const sp=document.createElement('span');sp.dataset.sym='lambda';sp.textContent='λ';frag.append(sp)}
+      if(i){const sp=document.createElement('span');sp.textContent='λ';frag.append(sp);found.push([sp,'lambda'])}
       if(s)frag.append(s);
     });
     n.replaceWith(frag);
   }
+  /* in reading order, so "first" is the first one the reader meets */
+  found.sort(([a],[b])=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1).forEach(([el,name])=>tag(el,name));
 }
 
 const symOf=el=>{

@@ -118,7 +118,9 @@ House rules:
   is for formulas only. Numbers: `1000`, `1 000 000`, decimals with a point (`0.1`).
 - **Say it once.** If something is explained elsewhere (a derivation, a note), link to it instead of repeating it:
   `<a class="note-ref" href="#" data-note="id">…</a>` opens a note; "equation (2)" shows equation (2) on hover.
-- **Text sizes**: lead 21px; text 17px; secondary (where-line, tables, labels) 15px; small print 13px.
+- **Text sizes**: text 17px (the lead too); secondary (where-line, tables, labels) 15px; small print 13px.
+- **Colour, not weight.** A coloured phrase is a few key words in normal weight, not a whole clause in bold.
+  "Why" headings are in ink with a small swatch of their colour.
 
 The build stops when a page breaks these rules: an inline style, a fold with another name, a single letter in `\( \)` inside an explanation, a number written `1,000`. It warns (and goes on)
 when a "Why" answer is longer than 120 words outside its folds.

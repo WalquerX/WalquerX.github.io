@@ -42,11 +42,13 @@ table.res td:last-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-s
    paragraph and list: .7em below; list item: .35em; numbered step: .9em; formula: .5em above, .8em below;
    "Why" entry: 22px above; fold: 20px above, with a thin rule. The last thing in a block has no space below. */
 .cz p{max-width:none;margin:0 0 .7em}
-.cz .lead{font-size:21px;line-height:1.55;margin:8px 0 12px;text-wrap:pretty}
+.cz .lead{margin:8px 0 12px;text-wrap:pretty}
 .cz .where{margin:10px 0 0;font-size:15px;color:var(--mute)}
 .cz .where i{color:var(--ink)}
 .cz .why{margin:20px 0 0}
-.cz .why dt{margin:22px 0 0;font-weight:400}.cz .why dt:first-child{margin-top:0}
+.cz .why dt{margin:22px 0 0;font-weight:600}
+.cz .why dt .tw{color:var(--ink)}
+.cz .why dt .tw:first-child::before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.5em;border-radius:2px;background:rgb(var(--g))}.cz .why dt:first-child{margin-top:0}
 .cz .why dd{margin:4px 0 0}
 .cz ol,.cz ul{margin:0 0 .7em;padding-left:1.3em}
 .cz li{margin:.35em 0}
@@ -85,7 +87,7 @@ table.res td:last-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-s
 }
 
 /* term colours and the hover link */
-.tw{font-weight:700;cursor:default}
+.tw{cursor:default}
 .t-a.tw{color:#D6453D}.t-b.tw{color:#1F9D6B}.t-c.tw{color:#2F6FDB}.t-d.tw{color:#8A4FD1}.t-e.tw{color:#C98A00}.t-f.tw{color:#0E8FA6}.t-g.tw{color:#D85A30}.t-h.tw{color:#B83C8A}.t-i.tw{color:#A0662E}
 .t-a{--g:214,69,61}.t-b{--g:31,157,107}.t-c{--g:47,111,219}.t-d{--g:138,79,209}.t-e{--g:201,138,0}.t-f{--g:14,143,166}.t-g{--g:216,90,48}.t-h{--g:184,60,138}.t-i{--g:160,102,46}
 .cz [class*="t-"]{transition:filter .15s,background .15s,box-shadow .15s}
@@ -152,7 +154,7 @@ a.note-ref[aria-expanded=true]{text-decoration-style:solid;background:var(--hl,#
 .notes h3 .kind{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);margin-right:4px}
 
 /* ---- symbol tooltips (figures/symbols.js): a faint dotted line under p, q, z, k, λ; point or tap to see the definition */
-[data-sym]{cursor:help;border-bottom:1px dotted var(--mute)}
+[data-sym]{cursor:help}[data-sym-u]{border-bottom:1px dotted var(--mute)}
 [class*="sym-"]{cursor:help}
 .symtip{position:fixed;z-index:60;max-width:min(300px,calc(100vw - 16px));padding:7px 10px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);
   box-shadow:0 4px 16px rgba(0,0,0,.12);font-family:var(--sans);font-size:13px;line-height:1.45;pointer-events:none}
@@ -224,3 +226,7 @@ svg.graph{display:block;width:100%;height:auto;font-family:var(--sans);touch-act
 .tree path{fill:none;stroke:var(--mute);stroke-width:1.2}
 .tree .dash{stroke-dasharray:3 4}
 .tree .sum{stroke:var(--ink)}
+
+/* the button under an open explanation: a plain link-like button with space above it, so it does not read as a fold */
+.eqfig .cz:not([hidden])+.row{margin-top:28px}
+.eqfig .cz:not([hidden])+.row .eq-toggle{min-height:32px;padding:0;border:0;background:none;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
