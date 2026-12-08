@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La sección 11 del artículo de Bitcoin, anotada</title>
+<title>La sección 11 del paper de Bitcoin, anotada</title>
 <meta name="description" content="La carrera del atacante detrás del riesgo de doble gasto en Bitcoin.">
 <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../assets/style.css">
@@ -17,22 +17,22 @@
 <body><main>
 <nav class="back"><a href="../../">&larr; Entradas</a></nav>
 <header class="post">
-<p class="kicker">Artículo anotado</p>
-<h1>La sección 11 del artículo de Bitcoin, anotada</h1>
+<p class="kicker">Paper anotado</p>
+<h1>La sección 11 del paper de Bitcoin, anotada</h1>
 <p class="byline">El texto citado es la sección 11 de Satoshi Nakamoto, <a href="https://bitcoin.org/bitcoin.pdf">Bitcoin: A Peer-to-Peer Electronic Cash System</a> (2008), en traducción propia</p>
 <p class="dates">Publicado el <time datetime="2026-11-30">30 nov 2026</time> &middot; Actualizado el <time datetime="2026-12-05">5 dic 2026</time> &middot; Traducido el <time datetime="2026-12-08">8 dic 2026</time></p>
 </header>
 <h2 class="sec">Un poco de contexto</h2>
 <aside class="gloss">Mis pagos se caían de los bloques hasta que otros seis bloques se apilaban encima.</aside>
-<p>En un trabajo anterior, escribí la parte de Bitcoin de una billetera. Como parte de eso envié muchos pagos en <a class="note-ref" href="#" data-note="c-testnet">Testnet</a>, que es una copia de Bitcoin, pero gratis. Después de unos minutos, un pago solía aparecer en un <a class="note-ref" href="#" data-note="c-block">bloque</a>, solo para ser expulsado y quedar esperando otra vez. La primera vez que pasó, pensé que algo andaba mal con mi programa y que la transacción había sido rechazada. También me pareció raro que una transacción que ya estaba en un bloque pudiera ser devuelta a la cola así sin más. Pronto me acostumbré a esperar seis bloques más encima del que tenía mi pago antes de darlo por "hecho". Lo aprendí solo por experiencia: veía la transacción con un bloque encima, revisaba mi saldo, y nada. Con dos, todo bien. Luego seguía probando y se revertía. Solo con 5 o 6 bloques encima todo estaba bien, así que entonces simplemente esperaba. Pero eso significaba 45 minutos en promedio cada vez que tenía que probar, y probaba unas 10 veces en un día de trabajo.</p>
+<p>En un trabajo anterior, escribí la parte de Bitcoin de una billetera. Como parte de eso envié muchos pagos en <a class="note-ref" href="#" data-note="c-testnet">Testnet</a>, que es una copia de Bitcoin, pero gratis. Después de unos minutos, un pago solía aparecer en un <a class="note-ref" href="#" data-note="c-block">bloque</a>, solo para ser expulsado y quedar esperando otra vez. La primera vez que pasó, pensé que algo andaba mal con mi programa y que la transacción había sido rechazada. También me pareció raro que una transacción que ya estaba en un bloque pudiera ser devuelta a la cola así sin más. Pronto me acostumbré a esperar seis bloques más encima del que tenía mi pago antes de darlo por "finalizado". Lo aprendí solo por experiencia: veía la transacción con un bloque encima, revisaba mi saldo, y nada. Con dos, todo bien. Luego seguía probando y se revertía. Solo con 5 o 6 bloques encima todo estaba bien, así que entonces simplemente esperaba. Pero eso significaba 45 minutos en promedio cada vez que tenía que probar, y probaba unas 10 veces en un día de trabajo.</p>
 
-<p>Más tarde, investigando, aprendí por qué eso era normal y esperable:</p>
+<p>Más tarde, investigando, aprendí por qué eso era normal:</p>
 
-<aside class="gloss">Muchas computadoras comparten una sola historia, y todas están mirando, así que nadie puede cambiarla sin que se note.</aside>
+<aside class="gloss">Muchas computadoras comparten una sola historia, y todas están vigilando, así que nadie puede cambiarla sin que se note.</aside>
 <p>Todo lo digital es fácil de copiar. Bitcoin es un tipo de dinero digital de <a class="note-ref" href="#" data-note="c-money">propósito específico</a>. Al ser digital, tiene el mismo problema: sin un registro compartido y confiable, alguien podría gastar las mismas monedas dos veces. Bitcoin no tiene un dueño central, así que muchas computadoras independientes, llamadas <a class="note-ref" href="#" data-note="c-node">nodos</a>, deben ponerse de acuerdo en una sola historia, u orden de los hechos: una sola cadena de bloques. Así nadie puede cambiarla solo.</p>
 
 <aside class="gloss">La votación puede entenderse, de forma imperfecta, como un concurso de aplausos.</aside>
-<p>Cuando no hay una autoridad, un acuerdo entre muchos suele resolverse con una votación. Incluso Satoshi, en el artículo de Bitcoin, llama a la respuesta "una CPU, un voto", aunque no es una elección normal. Como cualquiera puede crear identidades digitales falsas gratis, no podemos contar nodos. En cambio, Bitcoin cuenta trabajo: la cadena más pesada es la que tiene más trabajo detrás. Para mí fue una idea muy difícil de captar. Satoshi decidió que quería una moneda digital sin preguntarles su nombre a los participantes, y sin saber cuántos son. ¿¡Cómo haces una elección cuando no sabes quién vota, ni cuántos votantes hay!? Una analogía muy útil, aunque incompleta, que me ayudó fue: decidamos aplaudiendo. Es una elección por aplausos. Imagina que estamos en una sala tratando de decidir algo. Somos mucha gente, pero no sabemos cuántos ni quiénes somos; solo sabemos que somos un montón de personas. Decidamos aplaudiendo: quien reciba más aplausos gana el concurso. Ingenioso.</p>
+<p>Cuando no hay una autoridad, un acuerdo entre muchos suele resolverse con una votación. Incluso Satoshi, en el paper de Bitcoin, llama a la respuesta "una CPU, un voto", aunque no es una elección normal. Como cualquiera puede crear identidades digitales falsas gratis, no podemos contar nodos. En cambio, Bitcoin cuenta trabajo: la cadena más pesada es la que tiene más trabajo detrás. Para mí fue una idea muy difícil de captar. Satoshi decidió que quería una moneda digital sin preguntarles su nombre a los participantes, y sin saber cuántos son. ¿¡Cómo haces una elección cuando no sabes quién vota, ni cuántos votantes hay!? Una analogía muy útil, aunque incompleta, que me ayudó fue: decidamos aplaudiendo. Es una elección por aplausos. Imagina que estamos en una sala tratando de decidir algo. Somos mucha gente, pero no sabemos cuántos ni quiénes somos; solo sabemos que somos un montón de personas. Decidamos aplaudiendo: quien reciba más aplausos gana el concurso. Ingenioso.</p>
 
 <aside class="gloss">Aplaudir cuesta energía; ese es el trabajo de la prueba de trabajo.</aside>
 <p>Y se puede extender un poco: por eso se llama prueba de trabajo. Al aplaudir estás pagando tu voto con energía, o trabajando por él, y de alguna forma estás gastando energía para votar. Pero, como dije, es una analogía útil pero imperfecta.</p>
@@ -40,21 +40,21 @@
 <aside class="gloss">A diferencia del aplauso, en cada ronda decide la suerte: el primero que saca un seis elige el siguiente paso.</aside>
 <p>Es imperfecta porque el lado con más aplausos siempre gana. En Bitcoin también interviene la suerte: en realidad se parece más a tirar dados hasta sacar un seis, y entonces empiezas a moverte. Los nodos trabajan al mismo tiempo, pero no minan el mismo bloque juntos. En cada ronda solo uno gana, y ese nodo decide el siguiente paso solo, así que es una decisión continua.</p>
 
-<aside class="gloss">Como hormigas en el rastro más fuerte, los nodos siguen la cadena más pesada.</aside>
-<p>Las hormigas resuelven un problema parecido. Cuando se mueven no hay líder, y aun así se ponen de acuerdo en un solo camino hacia la comida. Cada hormiga sigue el rastro más fuerte y lo refuerza, mientras los rastros más débiles se desvanecen. Los nodos de Bitcoin hacen lo mismo con las cadenas: cada nodo sigue la cadena más pesada y trabaja para extenderla, y las ramas rivales se abandonan.</p>
+<aside class="gloss">Como las hormigas siguen el rastro más fuerte, los nodos siguen la cadena más pesada.</aside>
+<p>Las hormigas resuelven un problema similar. Cuando se mueven no hay líder, y aun así se ponen de acuerdo en un solo camino hacia la comida. Cada hormiga sigue el rastro más fuerte y lo refuerza, mientras los rastros más débiles se desvanecen. Los nodos de Bitcoin hacen lo mismo con las cadenas: cada nodo sigue la cadena más pesada y trabaja para extenderla, y las ramas rivales se abandonan.</p>
 
 <p>Una muy buena imagen para esto sería: cada nodo tiene un dado y lo tira una y otra vez. Cuando alguien saca un seis, ese nodo tiene el derecho de elegir el siguiente paso del camino, y luego todos vuelven a tirar.</p>
 
-<aside class="gloss">Cuando dos cadenas crecen lado a lado, los nodos saltan a la más pesada, y mi pago se cayó.</aside>
-<p>En cada paso todos los nodos deberían actualizar su versión de la cadena de bloques. Los bloques nuevos tardan en llegar a todos los <a class="note-ref" href="#" data-note="c-world">nodos</a>, así que a veces ven versiones de la historia que compiten entre sí. Cuando dos cadenas crecen lado a lado, los nodos se cambian a la más pesada. En este punto encontré por qué mis transacciones eran expulsadas. Durante unos minutos, los nodos siguieron una cadena que contenía mi pago; luego una cadena más pesada sin él tomó la delantera, y se pasaron a ella. Pero así es como funciona el sistema.</p>
+<aside class="gloss">Cuando dos cadenas crecen lado a lado, los nodos pasan a la más pesada, y es cuando mi pago es expulsado.</aside>
+<p>En cada paso todos los nodos deben actualizar su versión de la cadena de bloques. Los bloques nuevos tardan en llegar a todos los <a class="note-ref" href="#" data-note="c-world">nodos</a>, así que a veces ven versiones de la historia que compiten entre sí. Cuando dos cadenas crecen lado a lado, los nodos se cambian a la más pesada. En este punto entendí por qué mis transacciones eran expulsadas. Durante unos minutos, los nodos siguieron una cadena que contenía mi pago; luego una cadena más pesada sin él tomó la delantera, y se pasaron a ella. Así es como funciona el sistema.</p>
 
 <aside class="gloss">Un atacante querría expulsar su transacción a propósito.</aside>
 <p>Ahora supón que alguien quiere que ese cambio ocurra a propósito. Un atacante querría pagar, recibir la mercancía, y luego construir en secreto una cadena más pesada, una que deje fuera su pago. Entonces, cuando su cadena sea la más pesada, los nodos se pasan a ella y el pago desaparece. Gana la elección. Aquí la analogía de las hormigas deja de ayudar. Ninguna hormiga gana nada con un rastro falso, pero un atacante sí. Para resolverlo, cada bloque cuesta trabajo real, y una cadena falsa cuesta tanto como una verdadera.</p>
 
-<aside class="gloss">El atacante empieza atrás. ¿Cuántos bloques debe esperar el receptor?</aside>
-<p>Y esto convierte el ataque en una carrera, porque el atacante empieza atrás. El receptor del pago espera a que se añadan unos cuantos <a class="note-ref" href="#" data-note="c-confirmations">bloques</a> más encima del pago antes de entregar la mercancía. La cadena del atacante debe alcanzar a la honesta y pasarla. Y entonces aparece la pregunta: ¿cuántos bloques debe esperar el receptor? ¿Solo seis, como hice yo? La sección 11 del artículo la responde con un cálculo.</p>
+<aside class="gloss">El atacante inicia con desventaja. ¿Cuántos bloques debe esperar el receptor?</aside>
+<p>Y esto convierte el ataque en una carrera, porque el atacante inicia en desventaja. El receptor del pago espera a que se añadan unos cuantos <a class="note-ref" href="#" data-note="c-confirmations">bloques</a> más encima del pago antes de entregar la mercancía. La cadena del atacante debe alcanzar a la honesta y pasarla. Y entonces aparece la pregunta: ¿cuántos bloques debe esperar el receptor? ¿Solo seis, como hice yo? La sección 11 del paper la responde con un cálculo.</p>
 
-<p class="dates">Abajo está el texto de la sección 11 tal como lo da el artículo. Cada ecuación tiene un botón que la colorea y la explica, con una deducción que puedes abrir. Las frases subrayadas abren una nota breve. Al final hay un cuestionario y tarjetas de repaso.</p>
+<p class="dates">Abajo está el texto de la sección 11 tal como lo da el paper. Cada ecuación tiene un botón que la colorea y la explica, con una deducción que puedes abrir. Las frases subrayadas abren una nota breve. Al final hay un cuestionario y tarjetas de repaso.</p>
 
 <h2 class="sec">11. Cálculos</h2>
 
@@ -65,8 +65,8 @@
 <aside class="gloss">Los resultados de la carrera se comportan como una serie de lanzamientos de una moneda cargada.</aside>
 <p>La carrera entre la cadena honesta y la cadena de un atacante puede caracterizarse como un paseo aleatorio binomial. El evento de éxito es que la cadena honesta se extienda en un bloque, aumentando su ventaja en \(+1\), y el evento de fracaso es que la cadena del atacante se extienda en un bloque, reduciendo la brecha en \(-1\).</p>
 
-<aside class="gloss">La probabilidad de que un atacante que va atrás alcance la cadena es análoga al problema de la ruina del jugador.</aside>
-<p>La probabilidad de que un atacante alcance la cadena desde un déficit dado es análoga al problema de la ruina del jugador. Supón que un jugador con crédito ilimitado empieza con un déficit y juega potencialmente un número infinito de rondas para tratar de quedar a mano. Podemos calcular la probabilidad de que alguna vez quede a mano, o de que un atacante alguna vez alcance la cadena honesta, de la siguiente manera <a class="note-ref" href="#" data-note="ref-8">[8]</a>:</p>
+<aside class="gloss">La probabilidad de que un atacante que va atrás alcance la cadena es análoga al problema de la ruina del apostador.</aside>
+<p>La probabilidad de que un atacante alcance la cadena desde un déficit dado es análoga al problema de la ruina del apostador. Supón que un apostador con crédito ilimitado empieza con un déficit y juega potencialmente un número infinito de rondas para tratar de quedar a mano. Podemos calcular la probabilidad de que alguna vez quede a mano, o de que un atacante alguna vez alcance la cadena honesta, de la siguiente manera <a class="note-ref" href="#" data-note="ref-8">[8]</a>:</p>
 
 <dl>
 <dt>\(p\)</dt><dd>probabilidad de que un nodo honesto encuentre el siguiente bloque</dd>
@@ -149,10 +149,10 @@
 <aside class="gloss">¿Cuánto debe esperar el receptor para confiar en un pago? El atacante paga primero, luego intenta reemplazar ese pago por uno a sí mismo, con la esperanza de que el receptor se dé cuenta demasiado tarde.</aside>
 <p>Ahora consideramos cuánto tiempo necesita esperar el receptor de una transacción nueva antes de estar suficientemente seguro de que el remitente no puede cambiar la transacción. Suponemos que el remitente es un atacante que quiere hacer creer al receptor que le pagó durante un tiempo, y luego cambiarla para pagarse a sí mismo después de que haya pasado algo de tiempo. El receptor será alertado cuando eso ocurra, pero el remitente espera que sea demasiado tarde.</p>
 
-<aside class="gloss">El receptor crea un par de claves nuevo justo antes de firmar, así el atacante no puede tomar ventaja por adelantado.</aside>
-<p>El receptor genera un par de claves nuevo y le da la clave pública al remitente poco antes de firmar. Esto impide que el remitente prepare una cadena de bloques por adelantado, trabajando en ella continuamente hasta que tenga la suerte de ir lo bastante adelante, y ejecutando la transacción en ese momento. Una vez enviada la transacción, el remitente deshonesto empieza a trabajar en secreto en una cadena paralela que contiene una versión alternativa de su transacción.</p>
+<aside class="gloss">El receptor crea una key pair justo antes de firmar, así el atacante no puede tomar ventaja por adelantado.</aside>
+<p>El receptor genera un par de llaves nuevo y le da la llave pública al remitente poco antes de firmar. Esto impide que el remitente prepare una cadena de bloques por adelantado, trabajando en ella continuamente hasta que tenga la suerte de ir lo bastante adelante, y ejecutar la transacción en ese momento. Una vez enviada la transacción, el remitente deshonesto empieza a trabajar en secreto en una cadena paralela que contiene una versión alternativa de su transacción.</p>
 
-<aside class="gloss">El receptor espera hasta que unos cuantos bloques pesen sobre su pago. No puede ver el avance del atacante, pero puede estimarlo con la velocidad promedio de un atacante.</aside>
+<aside class="gloss">El receptor espera hasta que unos cuantos bloques se apilen sobre su pago. No puede ver el avance del atacante, pero puede estimarlo con la velocidad promedio de un atacante.</aside>
 <p>El receptor espera hasta que la transacción haya sido añadida a un bloque y se hayan enlazado \(\class{sym-z}{z}\) bloques después de ella. No sabe exactamente cuánto ha avanzado el atacante, pero suponiendo que los bloques honestos tardaron el tiempo promedio esperado por bloque, el avance potencial del atacante será una distribución de Poisson con valor esperado:</p>
 
 <section class="figure eqfig" id="fig-eq2">
@@ -172,11 +172,11 @@
 
 <dl class="why">
 <dt><span class="tw t-e">Por qué <i>z</i></span></dt>
-<dd>El receptor espera hasta que se añadan <i>z</i> bloques después de su transacción. El artículo supone que cada bloque honesto tardó el tiempo promedio. Así que el tiempo que pasó es el tiempo que los nodos honestos necesitan, en promedio, para encontrar <i>z</i> bloques.</dd>
+<dd>El receptor espera hasta que se añadan <i>z</i> bloques después de su transacción. El paper supone que cada bloque honesto tardó el tiempo promedio. Así que el tiempo que pasó es el tiempo que los nodos honestos necesitan, en promedio, para encontrar <i>z</i> bloques.</dd>
 <dt><span class="tw t-d">Por qué <i>q</i>/<i>p</i></span></dt>
 <dd><i>q</i>/<i>p</i> son las probabilidades a favor del atacante para el siguiente bloque: su probabilidad <i>q</i> dividida entre la probabilidad de que no lo encuentre, 1 &minus; <i>q</i> = <i>p</i>. También son su velocidad de minado dividida entre la velocidad de minado de los nodos honestos (mira la deducción). Ejemplo: con <i>q</i> = 0.1 y <i>p</i> = 0.9, las probabilidades a favor son 1 a 9. Es 9 veces más lento, así que mientras los nodos honestos encuentran 9 bloques, él encuentra más o menos 1. En la ecuación (1), las mismas probabilidades a favor dan su probabilidad de recuperar alguna vez un bloque.</dd>
 <dt><span class="tw t-b">Por qué "esperado"</span></dt>
-<dd>El atacante encuentra bloques en momentos aleatorios, así que su número real de bloques puede ser mayor o menor que <span class="tw t-b">&lambda;</span>. El artículo usa una distribución de Poisson con media <span class="tw t-b">&lambda;</span> para ese número. Por eso la ecuación (3) suma todos los números posibles <i>k</i>.</dd>
+<dd>El atacante encuentra bloques en momentos aleatorios, así que su número real de bloques puede ser mayor o menor que <span class="tw t-b">&lambda;</span>. El paper usa una distribución de Poisson con media <span class="tw t-b">&lambda;</span> para ese número. Por eso la ecuación (3) suma todos los números posibles <i>k</i>.</dd>
 </dl>
 
 <details class="der">
@@ -205,7 +205,7 @@
 
 <li><p><b>Di qué tan probable es cada conteo.</b> <a class="note-ref" href="#" data-note="sha256">Minar no tiene memoria</a>: cada intento de hash es un intento nuevo al azar, y los intentos fallidos anteriores no acercan a un <a class="note-ref" href="#" data-note="c-node">minero</a> a la meta. Así que el número de bloques que el atacante encuentra en un tiempo fijo tiene una <a class="note-ref" href="#" data-note="poisson">distribución de Poisson</a>, con media <span class="tw t-b">&lambda;</span>. Haz clic en las palabras subrayadas para ver una nota.</p></li>
 </ol>
-<p>Una aproximación: el artículo fija el tiempo en su valor promedio. En realidad el tiempo de <i>z</i> bloques honestos también es aleatorio. Si se incluye eso, el conteo del atacante sigue una distribución binomial negativa, no una distribución de Poisson, y las probabilidades del atacante salen algo mayores.</p>
+<p>Una aproximación: el paper fija el tiempo en su valor promedio. En realidad el tiempo de <i>z</i> bloques honestos también es aleatorio. Si se incluye eso, el conteo del atacante sigue una distribución binomial negativa, no una distribución de Poisson, y las probabilidades del atacante salen algo mayores.</p>
 </details>
 
 <p class="hint">Señala o toca una frase coloreada o una parte de la fórmula para ver la relación.</p>
@@ -213,7 +213,7 @@
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colorear esta ecuación y explicarla</button></div>
 </section>
 
-<aside class="gloss">Nadie sabe dónde va el atacante en la carrera. Así que para cada punto posible, el artículo multiplica la probabilidad de que esté ahí por su probabilidad de alcanzar la cadena honesta desde ahí.</aside>
+<aside class="gloss">Nadie sabe dónde va el atacante en la carrera. Así que para cada punto posible, el paper multiplica la probabilidad de que esté ahí por su probabilidad de alcanzar la cadena honesta desde ahí.</aside>
 <p>Para obtener la probabilidad de que el atacante todavía pueda alcanzar la cadena ahora, multiplicamos la densidad de Poisson para cada cantidad de avance que podría haber logrado por la probabilidad de que pueda alcanzarla desde ese punto:</p>
 
 <section class="figure eqfig" id="fig-eq3">
@@ -267,7 +267,7 @@
 <p>Juegas solo una vez, y <i>k</i> toma un solo valor. Pero antes de mirar, tu probabilidad de ganar es 3/8: el promedio ponderado sobre todos los valores que <i>k</i> podría tomar.</p>
 <p>La trampa otra vez: la <i>k</i> promedio es 1 (0&middot;1/2 + 1&middot;1/4 + 2&middot;1/8 + &hellip; = 1). En <i>k</i> = 1 la probabilidad de ganar es 1/2, no 3/8.</p>
 </div></dd>
-<dt><span class="tw t-b">Por qué este término</span></dt>
+<dt><span class="tw t-b">Por qué el término &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!</span></dt>
 <dd>Es la probabilidad de Poisson de exactamente <i>k</i> bloques, con la media &lambda; de la ecuación (2). Ejemplo: con <i>q</i> = 0.1 y <i>z</i> = 6, &lambda; &asymp; 0.67, y la probabilidad de <i>k</i> = 0 es de unos 0.51, la de <i>k</i> = 1 de unos 0.34, la de <i>k</i> = 2 de unos 0.11.</dd>
 <dt><span class="tw t-d">Por qué</span> <span class="tw t-e">la potencia <i>z</i> &minus; <i>k</i></span></dt>
 <dd>Si tiene <i>k</i> bloques, ahora va <i>z</i> &minus; <i>k</i> bloques atrás. De aquí en adelante, la carrera es la misma que en la ecuación (1), solo que con una brecha menor. Así que su probabilidad de alcanzar alguna vez la cadena es (<i>q</i>/<i>p</i>)<sup><i>z</i>&minus;<i>k</i></sup>.</dd>
@@ -302,8 +302,8 @@
 <tr><td>7 o más</td><td>0.0000065</td><td>1</td><td>0.0000065</td></tr>
 <tr class="sum"><td>Suma</td><td></td><td></td><td>0.0002428</td></tr>
 </tbody></table></div>
-<p>La suma, 0.0002428, es el valor de la tabla del artículo para <i>q</i> = 0.1, <i>z</i> = 6. Aquí <i>z</i> = 6 son los seis bloques de la introducción. Un atacante con el 10 % del trabajo de minado tiene una probabilidad de alrededor de 0.024 % de alcanzar la cadena.</p>
-<p>Mira de dónde viene el total. Los casos probables (<i>k</i> = 0, 1, 2) no aportan casi nada, porque desde ahí la brecha es demasiado grande. La mayor parte del total viene de <i>k</i> = 4, 5 y 6: ventajas improbables, pero desde las que alcanzar es fácil. Este es el &ldquo;golpe de suerte temprano&rdquo; que describe el texto del artículo.</p>
+<p>La suma, 0.0002428, es el valor de la tabla del paper para <i>q</i> = 0.1, <i>z</i> = 6. Aquí <i>z</i> = 6 son los seis bloques de la introducción. Un atacante con el 10 % del trabajo de minado tiene una probabilidad de alrededor de 0.024 % de alcanzar la cadena.</p>
+<p>Mira de dónde viene el total. Los casos probables (<i>k</i> = 0, 1, 2) no aportan casi nada, porque desde ahí la brecha es demasiado grande. La mayor parte del total viene de <i>k</i> = 4, 5 y 6: ventajas improbables, pero desde las que alcanzar es fácil. Este es el &ldquo;golpe de suerte temprano&rdquo; que describe el texto del paper.</p>
 <p>Un detalle: aquí &ldquo;alcanzar&rdquo; significa que su cadena llega a ser tan larga como la cadena honesta. En la práctica, su cadena debe llegar a ser más larga que la cadena honesta, así que esta fórmula le da probabilidades un poco mejores de las que realmente tiene.</p>
 </details>
 
@@ -339,7 +339,7 @@
 <dt><span class="tw t-a">Por qué &ldquo;1 menos&rdquo;</span></dt>
 <dd>En cada caso el atacante o alcanza la cadena o fracasa. Así que la probabilidad de que la alcance es 1 menos la probabilidad de que fracase. Los fracasos son más fáciles de sumar, porque solo ocurren en unos pocos casos.</dd>
 <dt><span class="tw t-c">Por qué solo hasta <i>z</i></span></dt>
-<dd>Si <i>k</i> &gt; <i>z</i>, ya pasó a la cadena honesta, así que su probabilidad de fracasar es 0. Todos esos términos son 0, y la cola infinita de la ecuación (3) desaparece. Esto es lo que el artículo quiere decir con &ldquo;reordenando para evitar sumar la cola infinita&rdquo;. Ahora una computadora puede calcular el resultado exacto con un ciclo corto.</dd>
+<dd>Si <i>k</i> &gt; <i>z</i>, ya pasó a la cadena honesta, así que su probabilidad de fracasar es 0. Todos esos términos son 0, y la cola infinita de la ecuación (3) desaparece. Esto es lo que el paper quiere decir con &ldquo;reordenando para evitar sumar la cola infinita&rdquo;. Ahora una computadora puede calcular el resultado exacto con un ciclo corto.</dd>
 <dt><span class="tw t-f">Por qué 1 &minus; (<i>q</i>/<i>p</i>)<sup><i>z</i>&minus;<i>k</i></sup></span></dt>
 <dd>(<span class="tw t-d"><i>q</i>/<i>p</i></span>)<sup><span class="tw t-e"><i>z</i>&minus;<i>k</i></span></sup> es su probabilidad de alcanzar alguna vez la cadena desde <i>z</i> &minus; <i>k</i> bloques atrás (ecuación 1). Así que 1 menos eso es su probabilidad de no alcanzarla nunca.</dd>
 </dl>
@@ -357,7 +357,7 @@
 <p>Esta es la ecuación (4).</p></li>
 </ol>
 
-<p><b>La misma ecuación en el código en C del artículo</b> (también en Rust y Python). Cada color muestra la parte de la ecuación (4) que calcula la línea:</p>
+<p><b>La misma ecuación en el código en C del paper</b> (también en Rust y Python). Cada color muestra la parte de la ecuación (4) que calcula la línea:</p>
 <div class="langs"><div class="ltabs" role="tablist" aria-label="Lenguaje de programación"><button type="button" role="tab" data-lang="c" aria-selected="true">C</button><button type="button" role="tab" data-lang="rust" aria-selected="false">Rust</button><button type="button" role="tab" data-lang="py" aria-selected="false">Python</button></div><div class="tex"><pre data-lang="c">double p = 1.0 - q;
 double lambda = z * (q / p);
 <span class="tw t-a">double sum = 1.0;</span>
@@ -411,10 +411,10 @@ return total</pre></div></div>
 <div class="row"><button type="button" class="eq-toggle" aria-pressed="false">Colorear esta ecuación y explicarla</button></div>
 </section>
 
-<aside class="gloss">El artículo da una función corta en C que calcula el resultado.</aside>
+<aside class="gloss">El paper da una función corta en C que calcula el resultado.</aside>
 <p>Convirtiéndolo a código en C...</p>
 <section class="figure" id="fig-code">
-<h2>El código del artículo <small>en C, con la misma función en Rust y Python</small></h2>
+<h2>El código del paper <small>en C, con la misma función en Rust y Python</small></h2>
 <div class="langs"><div class="ltabs" role="tablist" aria-label="Lenguaje de programación"><button type="button" role="tab" data-lang="c" aria-selected="true">C</button><button type="button" role="tab" data-lang="rust" aria-selected="false">Rust</button><button type="button" role="tab" data-lang="py" aria-selected="false">Python</button></div><div class="tex"><button type="button" class="cp" data-copy="ccode">Copiar</button><pre id="ccode" data-lang="c">#include &lt;math.h&gt;
 double AttackerSuccessProbability(double q, int z)
 {
@@ -460,13 +460,13 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 <aside class="gloss">La probabilidad de éxito cae exponencialmente a medida que el receptor espera más bloques.</aside>
 <p>Calculando algunos resultados, podemos ver que la probabilidad cae exponencialmente con \(\class{sym-z}{z}\).</p>
 <section class="figure" id="fig-results" data-table="results">
-<h2>Probabilidad de éxito del atacante P <small>del artículo</small></h2>
+<h2>Probabilidad de éxito del atacante P <small>del paper</small></h2>
 <div class="tables"></div>
 <details class="gwrap">
 <summary><span class="when-closed">Mostrar como gráfica</span><span class="when-open">Ocultar la gráfica</span></summary>
 <div class="glegend"></div>
 <div class="gbox"><svg class="graph" role="img" aria-label="P (la probabilidad de que el atacante alcance la cadena) frente a z (bloques esperados) para cada tabla. Los mismos números están en las tablas de arriba."></svg><div class="gtip" hidden></div></div>
-<p class="gnote"><b>Qué observar.</b> Cada línea cae a medida que crece <i>z</i>: cada bloque más que espera el receptor hace el ataque menos probable. La línea con la <i>q</i> más grande (un atacante más fuerte) cae más despacio, así que necesita unas cinco veces más bloques para llegar a la misma probabilidad diminuta. La escala vertical es <button type="button" class="scale-word"><span class="v-log">logarítmica</span><span class="v-lin">lineal</span></button><span class="v-log">: cada línea de la cuadrícula es diez veces menor que la de arriba, así que una línea que se ve casi recta se encoge por el mismo factor en cada paso.</span><span class="v-lin">: cada línea de la cuadrícula está a la misma distancia de la siguiente, así que ves la curva real, una caída fuerte al principio y luego una cola larga y plana cerca de cero.</span> Los puntos huecos son los valores del propio artículo: haz clic en uno, o en una fila de una tabla, para ver dónde está en la otra.</p>
+<p class="gnote"><b>Qué observar.</b> Cada línea cae a medida que crece <i>z</i>: cada bloque más que espera el receptor hace el ataque menos probable. La línea con la <i>q</i> más grande (un atacante más fuerte) cae más despacio, así que necesita unas cinco veces más bloques para llegar a la misma probabilidad diminuta. La escala vertical es <button type="button" class="scale-word"><span class="v-log">logarítmica</span><span class="v-lin">lineal</span></button><span class="v-log">: cada línea de la cuadrícula es diez veces menor que la de arriba, así que una línea que se ve casi recta se encoge por el mismo factor en cada paso.</span><span class="v-lin">: cada línea de la cuadrícula está a la misma distancia de la siguiente, así que ves la curva real, una caída fuerte al principio y luego una cola larga y plana cerca de cero.</span> Los puntos huecos son los valores del propio paper: haz clic en uno, o en una fila de una tabla, para ver dónde está en la otra.</p>
 </details>
 </section>
 
@@ -474,7 +474,7 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 <aside class="gloss">Esta tabla muestra cuántos bloques debe esperar el receptor para que la probabilidad del atacante sea menor que 0.1 %, según cuánto poder tenga el atacante.</aside>
 <p><a class="note-ref" href="#" data-note="c-corrections">Resolviendo para \(P\) menor que 0.1 %...</a></p>
 <section class="figure" id="fig-solve" data-table="solve">
-<h2>Bloques por esperar para P &lt; <a class="note-ref" href="#" data-note="how-big">0.001</a> <small>del artículo</small></h2>
+<h2>Bloques por esperar para P &lt; <a class="note-ref" href="#" data-note="how-big">0.001</a> <small>del paper</small></h2>
 <div class="tables"></div>
 </section>
 
@@ -506,7 +506,7 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 <p>Los resultados:</p>
 <ul><li>el tiempo hasta el siguiente bloque tiene una distribución exponencial,</li><li>el número de bloques en un tiempo fijo tiene una distribución de Poisson,</li><li>la probabilidad de un minero de encontrar el siguiente bloque es su parte de la velocidad total (paso 3).</li></ul>
 <p>Un límite: no está demostrado que SHA-256 sea aleatorio. Esto es un modelo (el modelo del oráculo aleatorio). Coincide con todos los resultados conocidos en la práctica.</p><p class="from">Fuente: <a href="https://es.wikipedia.org/wiki/Sistema_de_prueba_de_trabajo">Wikipedia</a></p></template>
-<template data-note="ref-8"><h3>Referencia [8]</h3><p class="from">W. Feller, &ldquo;<a href="https://bitcoinwords.github.io/assets/papers/an-introduction-to-probability-theory-and-its-applications.pdf" target="_blank" rel="noopener">An introduction to probability theory and its applications</a>,&rdquo; 1957. (La referencia [8] del artículo; en español, <i>Introducción a la teoría de probabilidades y sus aplicaciones</i>).</p></template>
+<template data-note="ref-8"><h3>Referencia [8]</h3><p class="from">W. Feller, &ldquo;<a href="https://bitcoinwords.github.io/assets/papers/an-introduction-to-probability-theory-and-its-applications.pdf" target="_blank" rel="noopener">An introduction to probability theory and its applications</a>,&rdquo; 1957. (La referencia [8] del paper; en español, <i>Introducción a la teoría de probabilidades y sus aplicaciones</i>).</p></template>
 <template data-note="how-big"><h3>¿Qué tan grande es 0.001?</h3>
 <ol class="big">
 <li><p><b>1 de cada 1000.</b> De 1000 ataques, uno funciona. Cada punto es un ataque; el rojo es el ataque que funciona.</p>
@@ -517,11 +517,11 @@ def attacker_success_probability(q: float, z: int) -&gt; float:
 </ol></template>
 <template data-note="c-node"><h3><span class="kind">Comentario:</span> Nodo y minero</h3><p>Un nodo guarda una copia de la cadena, revisa cada transacción y cada bloque, y sigue la cadena válida más pesada. Un minero es un nodo que además intenta encontrar bloques nuevos. En las fórmulas, <i>p</i> y <i>q</i> son partes del trabajo de minado, no del número de nodos.</p></template>
 <template data-note="c-testnet"><h3><span class="kind">Comentario:</span> Míralo en vivo</h3><p>En esta página puedes ver cómo las transacciones nuevas esperan y luego se incluyen en un bloque.</p><p class="from"><a href="https://mempool.space/testnet4" target="_blank" rel="noopener">mempool.space/testnet4</a></p></template>
-<template data-note="c-money"><h3><span class="kind">Comentario:</span> ¿Dinero?</h3><p>Bitcoin es un dinero digital de propósito específico. Es específico porque no tiene todas las características del dinero. Las tarjetas de regalo son otro ejemplo: funcionan como dinero, pero no son "dinero dinero".</p></template>
+<template data-note="c-money"><h3><span class="kind">Comentario:</span> ¿Dinero?</h3><p>Bitcoin es un dinero digital de propósito específico. Es específico porque no tiene todas las características del dinero. Las gift cards son otro ejemplo: funcionan como dinero, pero no son "dinero dinero".</p></template>
 <template data-note="c-block"><h3><span class="kind">Comentario:</span> Bloque</h3><p>Algunas transacciones juntas, como en una caja, y añadidas al registro compartido.</p></template>
 <template data-note="c-world"><h3><span class="kind">Comentario:</span> Nodos</h3><p>Los nodos están por todo el mundo.</p></template>
 <template data-note="c-confirmations"><h3><span class="kind">Comentario:</span> Confirmaciones</h3><p>Las billeteras las llaman "confirmaciones", pero cuentan como la primera el bloque que contiene el pago.</p></template>
-<template data-note="c-corrections"><h3><span class="kind">Comentario:</span> Correcciones posteriores</h3><p>El artículo supone que cada bloque honesto tardó exactamente el tiempo promedio. En realidad ese tiempo también es aleatorio, así que la probabilidad real del atacante es un poco mayor que la de la tabla. Grunspan y P&eacute;rez-Marco encontraron la fórmula exacta. Con ella, para mantener la probabilidad por debajo de 0.001 el receptor debe esperar 6 bloques en lugar de 5 cuando <i>q</i> = 0.1, y 32 en lugar de 24 cuando <i>q</i> = 0.3.</p><p class="from">Fuentes: C. Grunspan y R. P&eacute;rez-Marco, <a href="https://arxiv.org/abs/1702.02867" target="_blank" rel="noopener">Double spend races</a> (2017; Int. J. Theor. Appl. Finance, 2018)</p></template>
+<template data-note="c-corrections"><h3><span class="kind">Comentario:</span> Correcciones posteriores</h3><p>El paper supone que cada bloque honesto tardó exactamente el tiempo promedio. En realidad ese tiempo también es aleatorio, así que la probabilidad real del atacante es un poco mayor que la de la tabla. Grunspan y P&eacute;rez-Marco encontraron la fórmula exacta. Con ella, para mantener la probabilidad por debajo de 0.001 el receptor debe esperar 6 bloques en lugar de 5 cuando <i>q</i> = 0.1, y 32 en lugar de 24 cuando <i>q</i> = 0.3.</p><p class="from">Fuentes: C. Grunspan y R. P&eacute;rez-Marco, <a href="https://arxiv.org/abs/1702.02867" target="_blank" rel="noopener">Double spend races</a> (2017; Int. J. Theor. Appl. Finance, 2018)</p></template>
 </aside>
 
 <script type="module" src="../../../posts/bitcoin-section-11-annotated/main.es.js"></script>

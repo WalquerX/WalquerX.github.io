@@ -64,7 +64,7 @@ const isPage=f=>PAGES.includes(f)||PAGES.includes(join(f,'index.html'));
 const addressOf=page=>SITE+'/'+(dirname(page)==='.'?'':dirname(page)+'/');
 
 /* ---- languages: English pages anywhere, their Spanish versions at the same path under es/ */
-const LANGS={en:'English',es:'Español'};
+const LANGS={en:['EN','English'],es:['ES','Español']};   /* the switch shows the code; screen readers and the tooltip get the name */
 const langOf=page=>page.startsWith('es/')?'es':'en';
 const twinOf=page=>{const t=langOf(page)==='es'?page.slice(3):'es/'+page;return PAGES.includes(t)?t:null};
 const shapes=new Map();                              /* page -> its structure, to compare a page with its twin */
@@ -150,7 +150,7 @@ async function build(page){
     let bar=all('nav').find(e=>cls(e,'back'));
     if(!bar){bar=adaptor.node('nav',{class:'back'});const main=all('main')[0]||adaptor.body(d);adaptor.insert(bar,adaptor.firstChild(main))}
     const tl=langOf(twin);
-    adaptor.append(bar,adaptor.node('a',{class:'lang-switch',href:url(dir,dirname(twin))+'/',hreflang:tl,lang:tl},[adaptor.text(LANGS[tl])]));
+    adaptor.append(bar,adaptor.node('a',{class:'lang-switch',href:url(dir,dirname(twin))+'/',hreflang:tl,lang:tl,title:LANGS[tl][1],'aria-label':LANGS[tl][1]},[adaptor.text(LANGS[tl][0])]));
   }else for(const s of adaptor.tags(head,'script'))if(/(^|\/)assets\/lang\.js$/.test(adaptor.getAttribute(s,'src')||''))adaptor.remove(s);
 
   /* the scripts that block drawing (in <head>, without defer): one file instead of several */
