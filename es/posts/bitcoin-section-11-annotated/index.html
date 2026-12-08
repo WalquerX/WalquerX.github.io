@@ -250,22 +250,25 @@
 <p>Lo mismo como un conteo: imagina este momento muchas veces. Agrupa las veces según cuántos bloques tiene. Cuenta cuántas veces alcanza la cadena en cada grupo, y suma los grupos. Ese total, sobre todas las veces, es su probabilidad.</p>
 <p>La suma llega hasta infinito porque no hay un número máximo de bloques que pueda haber encontrado. Cada intento de hash puede tener éxito, pase lo que pase antes, así que con suficiente suerte podría encontrar cualquier número de bloques en ese tiempo. Cada bloque más es mucho menos probable, así que los términos para <i>k</i> grandes son diminutos.</p>
 <div class="exbox" data-nosym>
-<p><b>Ejemplo.</b> Un juego que juegas una sola vez, en dos partes. Para ganar necesitas 2 puntos.</p>
+<p><b>Ejemplo.</b> Un juego que juegas una sola vez. Para ganar necesitas 2 puntos.</p>
 <ol>
-<li>Sin que lo veas, alguien lanza una moneda hasta que sale cara y cuenta las cruces que salieron antes. Ese número es <i>k</i>, y te da <i>k</i> puntos. <i>k</i> = 0 con probabilidad 1/2, <i>k</i> = 1 con probabilidad 1/4, y 2 o más con probabilidad 1/4.</li>
-<li>Después tú lanzas la moneda una sola vez: si sale cara, sumas 1 punto.</li>
+<li>Sin que lo veas, alguien lanza una moneda hasta que sale cara. Cada cruz que sale antes de esa cara te da 1 punto. Llamamos <i>k</i> a esos puntos.</li>
+<li>Después tú lanzas la moneda una sola vez. Si sale cara, ganas 1 punto más.</li>
 </ol>
-<p>Con <i>k</i> = 0 pierdes, porque con un solo lanzamiento llegas como mucho a 1 punto. Con <i>k</i> = 1 ganas si tu lanzamiento sale cara: la mitad de las veces. Con <i>k</i> &ge; 2 ya ganaste. Tiene la misma forma que la ecuación (3): <i>k</i> es una ventaja que no ves, como los bloques secretos del atacante, y tu probabilidad de ganar depende de ella. ¿Cuál es tu probabilidad de ganar, antes de saber <i>k</i>?</p>
-<p>Imagina el juego jugado 1000 veces, y agrupa los juegos según <i>k</i>:</p>
+<p>Ganas si llegas a 2 puntos. Así que con <i>k</i> = 0 no puedes ganar, con <i>k</i> = 1 ganas si tu lanzamiento sale cara, y con <i>k</i> de 2 o más ya ganaste. Es la misma forma que el ataque: <i>k</i> es una ventaja que no ves, como los bloques secretos del atacante, y lo que pase después depende de ella.</p>
+<p><b>¿Qué tan probable es ganar, antes de saber <i>k</i>?</b> Cuenta. Imagina el juego jugado 1000 veces. En la mitad, 500, la primera moneda ya sale cara: <i>k</i> = 0. En la mitad de las otras 500, o sea 250, sale cruz y luego cara: <i>k</i> = 1. En las 250 restantes salen al menos dos cruces: <i>k</i> de 2 o más. Ahora cuenta las victorias en cada grupo:</p>
 <div class="scroll"><table class="cases ex">
 <thead><tr><th><i>k</i></th><th>Juegos con esta <i>k</i></th><th>De esos, juegos que ganas</th></tr></thead>
 <tbody>
-<tr><td>0</td><td>500</td><td>0</td></tr>
-<tr><td>1</td><td>250</td><td>125 (la mitad)</td></tr>
-<tr><td>2 o más</td><td>250</td><td>250 (todos)</td></tr>
+<tr><td>0</td><td>500</td><td>0 (no puedes llegar a 2)</td></tr>
+<tr><td>1</td><td>250</td><td>125 (los que sacan cara)</td></tr>
+<tr><td>2 o más</td><td>250</td><td>250 (ya tenían 2)</td></tr>
 <tr class="sum"><td>Total</td><td>1000</td><td>375</td></tr>
 </tbody></table></div>
-<p>Ganas 375 de los 1000 juegos, así que la probabilidad de ganar el único juego que juegas es 375/1000 = <b>3/8</b>. Escrita como una suma sobre <i>k</i>, es 1/2 &times; 0 + 1/4 &times; 1/2 + 1/4 &times; 1 = 3/8: cada valor de <i>k</i>, su probabilidad, por la probabilidad de ganar desde ahí. La ecuación (3) es la misma suma, con las probabilidades de Poisson para <i>k</i> y las probabilidades de alcanzar de la ecuación (1).</p>
+<p>Ganas 375 de los 1000 juegos, así que la probabilidad de ganar el único juego que juegas es 375/1000 = <b>3/8</b>.</p>
+<p><b>Por qué es lo mismo que la ecuación (3).</b> Divide el conteo de cada grupo entre 1000 y aparecen las dos piezas de cada término:</p>
+<div class="m2">\[ \frac{375}{1000} = \frac{500}{1000} \cdot \frac{0}{500} + \frac{250}{1000} \cdot \frac{125}{250} + \frac{250}{1000} \cdot \frac{250}{250} = \frac{1}{2} \cdot 0 + \frac{1}{4} \cdot \frac{1}{2} + \frac{1}{4} \cdot 1 \]</div>
+<p>La primera fracción de cada término (500/1000, 250/1000, 250/1000) es qué parte de los juegos tiene esa <i>k</i>: ese es el peso, como <i>P</i>(<i>k</i>) en la ecuación (3). La segunda (0/500, 125/250, 250/250) es qué parte de ese grupo gana: como la probabilidad de alcanzar la cadena desde <i>k</i>. Sumar peso &times; probabilidad de ganar sobre todas las <i>k</i> es lo mismo que contar todas las victorias y dividir entre todos los juegos.</p>
 </div>
 <p><b>Una trampa:</b> no pongas la <i>k</i> promedio en la ecuación (1) en su lugar. En el juego, la <i>k</i> promedio es 1, y en <i>k</i> = 1 la probabilidad de ganar es 1/2, no 3/8. En el ataque, con <i>q</i> = 0.1 y <i>z</i> = 6, poner <i>k</i> = &lambda; &asymp; 0.67 en la ecuación (1) da 0.0000081, pero la suma da 0.0002428, 30 veces más. Las ventajas grandes y raras pesan mucho más que las pequeñas y comunes.</p></dd>
 <dt><span class="tw t-b">Por qué el término &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!</span></dt>
