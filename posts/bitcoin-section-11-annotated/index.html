@@ -279,14 +279,10 @@
 <dt><span class="tw t-b">Why the term &lambda;<sup><i>k</i></sup>e<sup>&minus;&lambda;</sup>/<i>k</i>!</span></dt>
 <dd><div class="m2">\[ \class{t-b}{\color{#1F9D6B}{P(k)}} = \frac{\class{t-g}{\color{#D85A30}{\lambda^k}}\,\class{t-i}{\color{#A0662E}{e^{-\lambda}}}}{\class{t-h}{\color{#B83C8A}{k!}}} \]</div>
 <p>While the merchant waits for confirmations, the <span class="tw t-b">chance that the attacker finds exactly <i>k</i> blocks</span> is: <span class="tw t-g">he finds <i>k</i> blocks, each with λ of chance</span>, <span class="tw t-h">in any order</span>, <span class="tw t-i">and he finds no other block</span>.</p>
-<table class="cases">
-<thead><tr><th>Part</th><th>Meaning</th></tr></thead>
-<tbody>
-<tr><td>\(\class{t-b}{\color{#1F9D6B}{P(k)}}\)</td><td>How likely is it that the attacker has exactly <i>k</i> blocks when the merchant accepts?</td></tr>
-<tr><td>\(\class{t-g}{\color{#D85A30}{\lambda^k}}\)</td><td>He finds <i>k</i> blocks. Each block adds one more λ.</td></tr>
-<tr><td>\(\class{t-h}{\color{#B83C8A}{k!}}\)</td><td>The blocks are identical, so all the orders count as one.</td></tr>
-<tr><td>\(\class{t-i}{\color{#A0662E}{e^{-\lambda}}}\)</td><td>He finds no other block. Each hash attempt is a very small decrease in the chance of zero blocks. Many very small decreases multiplied together give 1/e for each block of average, so an average of λ gives (1/e)<sup>λ</sup> = e<sup>−λ</sup>.</td></tr>
-</tbody></table>
+<p>\(\class{t-b}{\color{#1F9D6B}{P(k)}}\): How likely is it that the attacker has exactly <i>k</i> blocks when the merchant accepts?</p>
+<p>\(\class{t-g}{\color{#D85A30}{\lambda^k}}\): He finds <i>k</i> blocks. Each block adds one more λ.</p>
+<p>\(\class{t-h}{\color{#B83C8A}{k!}}\): The blocks are identical, so all the orders count as one.</p>
+<p>\(\class{t-i}{\color{#A0662E}{e^{-\lambda}}}\): He finds no other block. Each hash attempt is a very small decrease in the chance of zero blocks. Many very small decreases multiplied together give 1/e for each block of average, so an average of λ gives (1/e)<sup>λ</sup> = e<sup>−λ</sup>.</p>
 <details class="der">
 <summary><h2>Derivation: the Poisson term</h2></summary>
 <ol class="steps">
