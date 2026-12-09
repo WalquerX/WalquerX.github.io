@@ -1,6 +1,7 @@
 /* Figure: the results tables as a graph, in a fold-out under them.
    One line per table: P from equation (4) for z = 0 ... 50, at the q that table's caption shows now (store.rq).
    Hollow dots: the paper's own values. They stay put, so a line moved away from them shows the change.
+   A selected row is marked where the table's value is now: on the paper's dot, or on the moved line if q was changed.
    y is a linear scale by default (gridlines 0, 0.2 ... 1). The log scale has a gridline at every power of ten, labelled with plain decimals.
    store.scale is 'log' or 'linear': the reader switches it by clicking the y-axis label or the word in the note under the graph.
    Each line is labelled directly (q and the attacker's share of the hash power); the legend only explains the dots.
@@ -50,10 +51,16 @@ export function mount(root,store,{UI:{graph:G}}){
       const q=rq[i],pts=[];
       for(let z=0;z<=ZMAX;z++){const P=attackerP(q,z);if(!visible(P))break;pts.push([z,P])}
       g+=`<path d="${pts.map(([z,P],j)=>(j?'L':'M')+sx(z).toFixed(1)+' '+sy(P).toFixed(1)).join('')}" fill="none" stroke-width="2" stroke-linejoin="round" style="stroke:var(--s${i+1})"/>`;
-      for(const[z,P]of rows)if(visible(+P)){
-        const on=picked.some(([t,zz])=>t===i&&zz===z);
-        g+=`<circle cx="${sx(z)}" cy="${sy(+P)}" r="${on?7:4.5}" stroke-width="${on?2.5:1.5}" style="fill:${on?`var(--s${i+1})`:'var(--bg)'};stroke:var(--s${i+1})"/>`;
-        if(on&&sel.t===i)g+=T(sx(z)+(z>ZMAX*0.6?-12:12),sy(+P)-12,`<tspan font-style="italic">z</tspan> = ${z}, <tspan font-style="italic">P</tspan> = ${P}`,{anchor:z>ZMAX*0.6?'end':'start',fill:'var(--ink)',weight:700});
+      const moved=q!==+q0;                                      /* the reader changed this table's q */
+      for(const[z,P]of rows){
+        const on=picked.some(([t,zz])=>t===i&&zz===z),big=on&&!moved;
+        if(visible(+P))g+=`<circle cx="${sx(z)}" cy="${sy(+P)}" r="${big?7:4.5}" stroke-width="${big?2.5:1.5}" style="fill:${big?`var(--s${i+1})`:'var(--bg)'};stroke:var(--s${i+1})"/>`;
+        if(!on)continue;
+        /* the selected point is where the table's value is now: the paper's dot, or, if q was changed, a point on the moved line */
+        const v=moved?attackerP(q,z):+P,shown=moved?v.toFixed(7):P;
+        if(!visible(v))continue;
+        if(moved)g+=`<circle cx="${sx(z)}" cy="${sy(v)}" r="7" stroke-width="2.5" style="fill:var(--s${i+1});stroke:var(--s${i+1})"/>`;
+        if(sel.t===i)g+=T(sx(z)+(z>ZMAX*0.6?-12:12),sy(v)-12,`<tspan font-style="italic">z</tspan> = ${z}, <tspan font-style="italic">P</tspan> = ${shown}`,{anchor:z>ZMAX*0.6?'end':'start',fill:'var(--ink)',weight:700});
       }
       /* direct label. Log: at the end of the line. Linear: both lines end at the bottom, so label where the line is still high (P below 0.25, 0.5). */
       const[zl,Pl]=lin?pts.find(([,P])=>P<0.25+0.25*i)||pts[pts.length-1]:pts[pts.length-1];   /* linear: each line labelled at a different height, so labels never stack */
@@ -79,13 +86,15 @@ export function mount(root,store,{UI:{graph:G}}){
     const left=sx(z)/W*r.width;
     tip.style.left=Math.min(Math.max(0,left+12),r.width-tip.offsetWidth)+'px';
   });
-  /* the paper's dot nearest to a pointer position, within reach (or null) */
+  /* the table point nearest to a pointer position, within reach (or null): the paper's dot, or the point on a moved line */
   const dotAt=e=>{
     const r=svg.getBoundingClientRect(),k=W/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
     let best=null,d2=16*16;
-    PAPER.forEach(([,rows],t)=>rows.forEach(([z,P])=>{
-      if(!visible(+P))return;
-      const d=(sx(z)-x)**2+(sy(+P)-y)**2;
+    const rq=store.get().rq;
+    PAPER.forEach(([q0,rows],t)=>rows.forEach(([z,P])=>{
+      const v=rq[t]===+q0?+P:attackerP(rq[t],z);   /* the point of this table row as the table shows it now */
+      if(!visible(v))return;
+      const d=(sx(z)-x)**2+(sy(v)-y)**2;
       if(d<d2){d2=d;best={t,z}}
     }));
     return best;
